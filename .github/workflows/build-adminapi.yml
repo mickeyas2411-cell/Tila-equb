@@ -1,10 +1,6 @@
 name: Build Tilla Admin API bundle
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'adminapi/**'
-      - '.github/workflows/build-adminapi.yml'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
