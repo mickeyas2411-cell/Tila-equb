@@ -71,6 +71,17 @@ export default {
     }
     if (!["GET", "POST", "PATCH", "DELETE"].includes(request.method)) return json({ error: "Method not allowed" }, 405);
 
+    if (path === "/auth/lookup" && request.method === "POST") {
+      try {
+        const body = await request.json();
+        const username = typeof body.username === "string" ? body.username.trim() : "";
+        if (!username) return json({ error: "Invalid login" }, 400);
+        const result = await pool.query("SELECT email FROM admin_users WHERE lower(username)=lower($1) AND is_active=true LIMIT 1", [username]);
+        if (!result.rowCount) return json({ error: "Invalid login" }, 404);
+        return json({ email: result.rows[0].email });
+      } catch { return json({ error: "Invalid login" }, 400); }
+    }
+
     try {
       const admin = await authenticate(request);
 
