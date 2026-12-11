@@ -187,9 +187,12 @@ form.addEventListener("submit",async e=>{
   const access=await response.json();
   if(!response.ok) throw new Error(access.error==="admin_access_denied"?"ይህ መለያ የAdmin ፈቃድ የለውም።": "የAdmin ፈቃድ ማረጋገጫ አልተሳካም።");
   if(!["master_admin","main_admin","sub_admin"].includes(access.admin?.role)) throw new Error("የAdmin ፈቃድ አልተገኘም.");
-  const overviewResponse=await fetch("https://br-gentle-shape-bg8nznul-adminapi.compute.c-9.eu-central-1.aws.neon.tech/admin/overview",{headers:{Authorization:"Bearer "+bearer}});
-  const overview=await overviewResponse.json();
-  if(!overviewResponse.ok) throw new Error("የዳሽቦርድ መረጃን ማምጣት አልተቻለም።");
+  let overview={overview:{}};
+  if(access.admin.role==="master_admin" || access.admin.permissions?.overview){
+   const overviewResponse=await fetch("https://br-gentle-shape-bg8nznul-adminapi.compute.c-9.eu-central-1.aws.neon.tech/admin/overview",{headers:{Authorization:"Bearer "+bearer}});
+   overview=await overviewResponse.json();
+   if(!overviewResponse.ok) throw new Error("የዳሽቦርድ መረጃን ማምጣት አልተቻለም።");
+  }
   const stats=overview.overview||overview.stats||{};
   const labels=[["members_total","ጠቅላላ አባላት"],["members_active","ንቁ አባላት"],["plans_total","የእቁብ ዕቅዶች"],["groups_total","የእቁብ ቡድኖች"],["memberships_active","ንቁ ተሳትፎዎች"],["payments_pending","በመጠባበቅ ላይ ክፍያዎች"],["payments_verified_total","የተረጋገጡ ክፍያዎች (ብር)"],["expenses_total","ጠቅላላ ወጪ (ብር)"],["draws_total","የተካሄዱ ዕጣዎች"]];
   document.getElementById("stats").innerHTML=labels.map(([key,label])=>'<div class="stat"><span>'+label+'</span><b>'+Number(stats[key]||0).toLocaleString("en-US",{maximumFractionDigits:2})+'</b></div>').join("");
@@ -246,11 +249,12 @@ function switchView(id){
 }
 function adminMessage(msg,type="info"){const el=document.getElementById("adminsStatus");el.textContent=msg;el.className="status show "+type}
 function updateAdminForm(){
- const role=document.getElementById("newAdminRole").value, me=window.currentAdmin||{};
+ const me=window.currentAdmin||{};
  const isMaster=me.role==="master_admin";
  const roleSelect=document.getElementById("newAdminRole");
  roleSelect.querySelector('option[value="main_admin"]').disabled=!isMaster;
  if(!isMaster) roleSelect.value="sub_admin";
+ const role=roleSelect.value;
  document.getElementById("parentAdminField").style.display=role==="sub_admin"&&isMaster?"block":"none";
  document.getElementById("createSubToggle").style.display=role==="main_admin"&&isMaster?"block":"none";
 }
