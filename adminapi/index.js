@@ -112,6 +112,10 @@ export default {
         if (![auth_user_id,username,full_name,email].every(v => typeof v === "string" && v.trim()) ||
             !["main_admin","sub_admin"].includes(role)) return json({ error: "Invalid admin fields" }, 400);
         if (admin.role === "main_admin" && role !== "sub_admin") return json({ error: "Main Admin can only create Sub Admin" }, 403);
+        const authRecord = await pool.query('SELECT id FROM neon_auth."user" WHERE id=$1 AND lower(email)=lower($2) AND COALESCE(banned,false)=false LIMIT 1',[auth_user_id.trim(),email.trim()]);
+        if (!authRecord.rowCount) return json({ error: "Auth user and email do not match" }, 400);
+        const existingAdmin = await pool.query("SELECT 1 FROM admin_users WHERE lower(username)=lower($1) OR lower(email)=lower($2) OR auth_user_id=$3 LIMIT 1",[username.trim(),email.trim(),auth_user_id.trim()]);
+        if (existingAdmin.rowCount) return json({ error: "Username or email is already assigned to an admin" }, 409);
         let parentId = null;
         if (role === "main_admin") {
           if (admin.role !== "master_admin") return json({ error: "Only Master Admin can create Main Admin" }, 403);
