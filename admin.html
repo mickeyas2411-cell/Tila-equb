@@ -131,7 +131,8 @@ const neonAuth = createInternalNeonAuth("https://ep-empty-unit-bgdbm2by.neonauth
 const auth = neonAuth.adapter;
 const form=document.getElementById("login"), submit=document.getElementById("submit"), statusBox=document.getElementById("status");
 const show=(message,type="info")=>{statusBox.textContent=message;statusBox.className="status show "+type};
-const masterEmail="menfesu12345@gmail.com";\nlet currentAuthEmail=null; let currentAuthPassword=null;
+const masterEmail="menfesu12345@gmail.com";
+let currentAuthEmail=null; let currentAuthPassword=null;
 let adminBearer=null;
 document.getElementById("toggle").addEventListener("click",()=>{const p=document.getElementById("password");p.type=p.type==="password"?"text":"password";document.getElementById("toggle").textContent=p.type==="password"?"አሳይ":"ደብቅ"});
 document.getElementById("forgot").addEventListener("click",async()=>{
