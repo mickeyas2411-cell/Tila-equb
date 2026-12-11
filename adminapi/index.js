@@ -50,7 +50,7 @@ export default {
   async fetch(request) {
     const origin = request.headers.get("origin");
     if (origin && origin !== allowedOrigin) return new Response("Forbidden origin", { status: 403 });
-    if (request.method === "OPTIONS") return json({}, 204);
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": allowedOrigin, "access-control-allow-methods": "GET, OPTIONS", "access-control-allow-headers": "authorization, content-type", "vary": "Origin" } });
     if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
     const path = new URL(request.url).pathname.replace(/\/$/, "") || "/";
     try {
