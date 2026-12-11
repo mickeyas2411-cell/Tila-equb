@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4A071A">
+<title>Tilla Equb | ጥላ እቁብ</title>
+<style>
+:root{
+ --burgundy-dark:#30040f;--burgundy-deep:#4a071a;--burgundy:#6d0f2b;
+ --burgundy-rich:#8c1739;--burgundy-light:#a92149;
+ --gold-dark:#a96f13;--gold:#d9a441;--gold-light:#f2c45f;--gold-soft:#f8dda0;
+ --ivory:#fbf7ee;--cream:#f5eddf;--white:#fff;--text:#241a1d;--muted:#796e71;
+ --line:#eadfce;--success:#19835d;--danger:#b33b45;
+ --burgundy-gradient:linear-gradient(145deg,#350411 0%,#5a0a22 45%,#811435 100%);
+ --burgundy-gradient-soft:linear-gradient(135deg,#52081e,#851536);
+ --gold-gradient:linear-gradient(135deg,#f7d77d 0%,#d9a441 55%,#bd7f18 100%);
+ --premium-gradient:linear-gradient(135deg,#3d0515 0%,#700e2d 55%,#9c1940 100%);
+ --shadow:0 15px 40px rgba(75,7,27,.14);--shadow-small:0 7px 20px rgba(75,7,27,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:#eee7dc}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Ethiopic",Arial,sans-serif;color:var(--text)}
+button,input,select{font:inherit}button{border:0;cursor:pointer}
+.app{width:100%;max-width:430px;min-height:100dvh;margin:auto;background:var(--ivory);position:relative;overflow:hidden;box-shadow:0 0 55px #0002}
+.screen{display:none;min-height:100dvh;background:var(--ivory);padding-bottom:95px}.screen.active{display:block}
+.topbar{min-height:75px;padding:calc(18px + env(safe-area-inset-top)) 17px 15px;background:var(--burgundy-gradient);color:white;display:flex;align-items:center;gap:12px}
+.topbar h2{flex:1;text-align:center;margin-right:42px;font-size:17px}
+.back,.bell{width:42px;height:42px;border-radius:13px;background:#ffffff1c;color:white;font-size:25px}
+.page{padding:18px 16px 110px}.card{background:white;border:1px solid #e8dccaD9;border-radius:20px;box-shadow:var(--shadow-small)}
+.primary{width:100%;min-height:54px;border-radius:16px;background:var(--burgundy-gradient-soft);color:white;font-weight:800;box-shadow:0 11px 25px #5b092233}
+.gold-btn{background:var(--gold-gradient);color:var(--burgundy-deep)}
+.section-title{margin:23px 2px 12px;display:flex;justify-content:space-between;align-items:center}
+.section-title h3{font-size:16px}.section-title span{color:var(--burgundy);font-size:11px;font-weight:700}
+.muted{color:var(--muted)}.small{font-size:11px;line-height:1.55}
+.pill{display:inline-flex;align-items:center;padding:6px 9px;border-radius:30px;background:#fff0c6;color:#80560c;font-size:9px;font-weight:900}
+.field{width:100%;height:49px;padding:0 13px;border:1px solid var(--line);border-radius:13px;background:white;outline:none}
+.field:focus{border-color:var(--burgundy-rich);box-shadow:0 0 0 3px #8c17391a}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}
+/* splash */
+#splash{padding:0;background:radial-gradient(circle at 83% 13%,#f2c45f38,transparent 24%),radial-gradient(circle at 10% 88%,#d9a44122,transparent 25%),var(--burgundy-gradient);color:white}
+.splash{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px 28px;position:relative;overflow:hidden}
+.decor-ring{position:absolute;width:500px;height:160px;border:1px solid #f2c45f59;border-radius:50%;transform:rotate(-35deg);top:65px;left:-170px}.decor-ring.two{top:auto;bottom:60px;left:70px}
+.logo{width:112px;height:112px;border-radius:50%;padding:5px;background:var(--gold-gradient);box-shadow:0 17px 45px #0004;position:relative;z-index:2}
+.logo-inner{width:100%;height:100%;border-radius:50%;background:var(--burgundy-gradient);display:grid;place-items:center;position:relative}
+.logo-inner:before{content:"";width:47px;height:47px;border:11px solid var(--gold-light);border-top-color:transparent;border-radius:50%;transform:rotate(-38deg)}
+.logo-dot{position:absolute;top:28px;width:17px;height:17px;border-radius:50%;background:var(--gold-soft)}
+.splash h1{margin-top:18px;font-size:39px;letter-spacing:-1px}.splash .amh{color:var(--gold-light);font-size:25px;font-weight:800}
+.tag{margin-top:12px;opacity:.8;text-align:center;line-height:1.55;font-size:12px}.powered{position:absolute;bottom:25px;font-size:10px;opacity:.65}
+/* auth */
+.auth{padding:calc(30px + env(safe-area-inset-top)) 22px 40px}
+.auth-back{width:42px;height:42px;border-radius:13px;background:#f3eadc;color:var(--burgundy);font-size:25px}
+.auth-brand{display:flex;align-items:center;gap:11px;margin-top:45px}
+.auth-brand-icon{width:50px;height:50px;border-radius:50%;background:var(--burgundy-gradient);color:var(--gold-light);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:var(--shadow-small)}
+.auth-brand h2{color:var(--burgundy-deep);font-size:23px}
+.auth h1{margin-top:32px;color:var(--burgundy-deep);font-size:27px}
+.auth p{color:var(--muted);font-size:13px;line-height:1.6;margin-top:9px}
+.phone{height:59px;display:flex;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:25px}
+.prefix{min-width:94px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);font-weight:700}
+.phone input{flex:1;min-width:0;border:0;outline:0;padding:0 14px;font-size:17px}
+.auth .primary{margin-top:18px}.legal{text-align:center;font-size:10px!important;margin-top:20px!important}
+.otp-row{display:flex;gap:7px;margin-top:28px}.otp{width:100%;min-width:0;height:55px;border:1px solid var(--line);border-radius:13px;background:white;outline:0;text-align:center;font-size:22px;font-weight:800}
+.otp:focus{border-color:var(--burgundy-rich);box-shadow:0 0 0 3px #8c17391a}
+/* home */
+.home-header{padding:calc(39px + env(safe-area-inset-top)) 17px 68px;background:radial-gradient(circle at 90% 0,#f2c45f30,transparent 27%),var(--burgundy-gradient);color:white}
+.user-row{display:flex;align-items:center;gap:11px}.avatar{width:49px;height:49px;border-radius:50%;background:var(--gold-gradient);color:var(--burgundy-deep);display:grid;place-items:center;font-weight:900;border:2px solid #ffffffb3}
+.user-row h3{font-size:15px}.user-row small{color:var(--gold-soft);font-size:10px}
+.home-body{padding:0 16px 110px;margin-top:-42px;position:relative}
+.id-mini{padding:14px;display:flex;align-items:center;gap:12px}.id-icon{width:46px;height:46px;border-radius:14px;background:#f8ead2;color:var(--burgundy);display:grid;place-items:center;font-size:21px}
+.id-mini h4{font-size:13px}.id-mini p{color:var(--muted);font-size:10px;margin-top:3px}.verified{margin-left:auto;padding:6px 8px;border-radius:20px;background:#fff0c6;color:#80560c;font-size:9px;font-weight:900}
+.balance-card{margin-top:12px;padding:16px;color:white;background:var(--premium-gradient);border:1px solid #d9a44180;position:relative;overflow:hidden}
+.balance-card:after{content:"";position:absolute;width:130px;height:130px;border:18px solid #ffffff0d;border-radius:50%;right:-45px;top:-55px}
+.balance-label{font-size:10px;color:#f8dda0}.balance-amount{font-size:27px;font-weight:900;margin-top:5px}.balance-foot{font-size:10px;color:#ffffffb8;margin-top:5px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.hero{min-height:153px;border-radius:21px;padding:15px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero.regular{background:linear-gradient(145deg,#3c0514,#6a0e29)}.hero.special{background:radial-gradient(circle at 100% 0,#f4c8634d,transparent 35%),linear-gradient(145deg,#5b0921,#97183d)}
+.hero.item{background:linear-gradient(145deg,#68400b,#a96f13)}
+.hero-icon{width:43px;height:43px;border-radius:13px;background:#ffffff20;color:var(--gold-light);display:grid;place-items:center;font-size:21px}
+.hero h3{margin-top:12px;font-size:15px}.hero p{margin-top:5px;font-size:10px;line-height:1.45;opacity:.82}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.quick{min-height:87px;border-radius:17px;background:white;border:1px solid #eee4d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#403235;font-size:10px;font-weight:700;box-shadow:0 5px 15px #460f1e0b}
+.quick-icon{width:36px;height:36px;border-radius:12px;background:#f8ead3;color:var(--burgundy);display:grid;place-items:center;font-size:17px}
+.nav{position:absolute;bottom:0;left:0;right:0;min-height:79px;padding:8px 6px max(8px,env(safe-area-inset-bottom));background:#fffffff7;border-top:1px solid #eee3d5;display:flex;justify-content:space-around;z-index:50}
+.nav button{min-width:55px;background:transparent;color:#8d8285;font-size:9px}.nav button b{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:var(--burgundy);font-weight:800}
+/* catalog */
+.search{height:48px;border:1px solid var(--line);border-radius:14px;background:white;padding:0 13px;display:flex;align-items:center;gap:7px}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent}
+.tabs{display:flex;padding:4px;margin-top:12px;border-radius:14px;background:#f0e7da;gap:3px}
+.tabs button{flex:1;padding:9px 4px;border-radius:11px;background:transparent;font-size:10px;color:#66585c}
+.tabs button.on{background:var(--burgundy);color:white}
+.group{margin-top:11px;padding:14px;display:flex;align-items:center;gap:11px}.group-icon{width:45px;height:45px;border-radius:14px;background:#f8ead4;color:var(--burgundy);display:grid;place-items:center;font-size:20px}
+.group-info{flex:1;min-width:0}.group-info h4{font-size:13px}.group-info p{margin-top:3px;color:var(--muted);font-size:9px}
+.join{padding:9px 12px;border-radius:11px;background:var(--burgundy);color:white;font-size:10px;font-weight:800;white-space:nowrap}
+.package{padding:16px;margin-bottom:12px;position:relative;overflow:hidden}.package.featured{color:white;border:0;background:radial-gradient(circle at 95% 5%,#f2c45f42,transparent 32%),var(--premium-gradient)}
+.package-top{display:flex;align-items:center;gap:11px}.package-icon{width:45px;height:45px;border-radius:14px;background:#f8e7bd;color:var(--burgundy);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.package h3{font-size:14px}.package p{margin-top:4px;color:var(--muted);font-size:10px;line-height:1.45}.package.featured p{color:#ffffffbf}
+.package-row{display:flex;justify-content:space-between;gap:10px;margin-top:13px;font-size:11px}.package-row strong{font-size:13px}
+.amount-card{padding:19px}.amount-label{color:var(--muted);font-size:11px}.amount{margin:4px 0 7px;font-size:29px;font-weight:900;color:var(--burgundy-deep)}
+.info{min-height:51px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee4d6;font-size:11px;gap:10px}.info:last-child{border:0}.info span{color:var(--muted)}.info b{color:var(--burgundy-deep);text-align:right}
+.requirements{margin-top:14px;padding:16px}.req{margin-top:12px;display:flex;align-items:center;gap:9px;font-size:11px}.check{width:22px;height:22px;border-radius:50%;background:#e1f2ea;color:var(--success);display:grid;place-items:center;font-weight:900}
+/* common list */
+.action{padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:11px}.action-icon{width:43px;height:43px;border-radius:13px;background:#f8ead3;color:var(--burgundy);display:grid;place-items:center;font-size:18px;flex-shrink:0}.action-copy{flex:1;min-width:0}.action h4{font-size:12px}.action p{margin-top:3px;color:var(--muted);font-size:9px}
+.input-label{display:block;font-size:11px;font-weight:800;color:var(--burgundy-deep);margin:14px 0 7px}
+/* draw */
+#draw{background:radial-gradient(circle at center,#d9a44124,transparent 40%),linear-gradient(160deg,#24020c,#52081d 55%,#6d0f2b);color:white}
+.draw-content{padding:15px 16px 110px}.wheel-wrap{width:310px;max-width:88vw;aspect-ratio:1;margin:25px auto;position:relative}
+.pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-bottom:33px solid var(--gold-light);z-index:5}
+.wheel{width:100%;height:100%;border-radius:50%;border:8px solid var(--gold);background:conic-gradient(#fff6e5 0 30deg,#d8b979 30deg 60deg,#fff6e5 60deg 90deg,#d8b979 90deg 120deg,#fff6e5 120deg 150deg,#d8b979 150deg 180deg,#fff6e5 180deg 210deg,#d8b979 210deg 240deg,#fff6e5 240deg 270deg,#d8b979 270deg 300deg,#fff6e5 300deg 330deg,#d8b979 330deg 360deg);transition:transform 3.2s cubic-bezier(.14,.74,.16,1);box-shadow:0 0 45px #d9a4413d}
+.spin{position:absolute;width:116px;height:116px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--burgundy-gradient);color:white;border:4px solid var(--gold-light);font-weight:900;z-index:3}
+.result{padding:15px;color:var(--text);text-align:center}
+/* scanner */
+#scanner{background:#090708;color:white}.scan-head{padding:calc(20px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center}.scan-head h3{flex:1;text-align:center;margin-right:42px}
+.scan-frame{height:370px;margin:20px 17px;border-radius:24px;background:linear-gradient(145deg,#262122,#0e0c0d);display:grid;place-items:center;position:relative}
+.document{width:82%;height:210px;padding:17px;border-radius:12px;background:#e7deca}.doc-title{height:34px;background:#cec1a8;border-radius:7px}.doc-body{display:flex;gap:12px;margin-top:15px}.doc-photo{width:65px;height:80px;border-radius:6px;background:#aaa297}.doc-lines{flex:1}.doc-lines i{display:block;height:7px;margin-bottom:9px;border-radius:20px;background:#b9ae99}
+.corner{position:absolute;width:42px;height:42px;border-style:solid;border-color:var(--gold-light)}.c1{left:18px;top:18px;border-width:3px 0 0 3px}.c2{right:18px;top:18px;border-width:3px 3px 0 0}.c3{left:18px;bottom:18px;border-width:0 0 3px 3px}.c4{right:18px;bottom:18px;border-width:0 3px 3px 0}
+.scan-types{padding:0 17px;display:flex;gap:8px;overflow:auto}.scan-types button{white-space:nowrap;padding:9px 13px;border-radius:20px;background:#1d181a;color:#aaa;font-size:10px}.scan-types button.on{background:var(--gold);color:var(--burgundy-deep);font-weight:800}
+.shutter{width:68px;height:68px;border-radius:50%;border:5px solid white;background:transparent;padding:5px;display:block;margin:22px auto}.shutter:after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:white}
+/* digital id/profile */
+.digital-card{padding:21px;border-radius:24px;color:white;border:1px solid var(--gold);background:radial-gradient(circle at 87% 10%,#f2c45f3b,transparent 28%),var(--burgundy-gradient);box-shadow:0 18px 42px #48061a40}
+.id-top{display:flex;justify-content:space-between;color:var(--gold-soft);font-size:10px;font-weight:800}.id-person{display:flex;gap:13px;align-items:center;margin-top:23px}.id-photo{width:65px;height:65px;border-radius:50%;background:var(--gold-gradient);color:var(--burgundy-deep);display:grid;place-items:center;font-size:24px;font-weight:900;border:2px solid var(--gold-soft)}
+.id-person h3{font-size:17px}.id-person p{margin-top:4px;font-size:10px;opacity:.72}
+.qr{width:92px;height:92px;margin:22px auto 7px;border:8px solid white;border-radius:7px;background:repeating-conic-gradient(#30040f 0 25%,#fff 0 50%) 0/12px 12px}
+.profile-head{padding:20px;text-align:center}.big-avatar{width:80px;height:80px;margin:auto;border-radius:50%;background:var(--gold-gradient);color:var(--burgundy-deep);display:grid;place-items:center;font-size:29px;font-weight:900;border:3px solid white}.profile-head h3{margin-top:10px}.profile-head p{color:var(--muted);font-size:10px;margin-top:4px}
+.menu{margin-top:13px;overflow:hidden}.menu button{width:100%;min-height:55px;padding:0 15px;display:flex;align-items:center;gap:11px;background:white;border-bottom:1px solid #eee4d6;text-align:left}.menu button:last-child{border:0}.menu .mi{width:29px;color:var(--burgundy);font-size:17px}.menu b{flex:1;font-size:12px}
+.toast{position:fixed;z-index:200;bottom:100px;left:50%;transform:translateX(-50%) translateY(25px);background:#26151b;color:white;border:1px solid #d9a44159;border-radius:25px;padding:11px 16px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:90vw}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:11px}
+@media(min-width:700px){body{padding:25px 0}.app{min-height:850px;border-radius:30px}.screen,.splash{min-height:850px}}
+</style>
+</head>
+<body>
+<div class="app">
+<section id="splash" class="screen active"><div class="splash">
+ <div class="decor-ring"></div><div class="decor-ring two"></div>
+ <div class="logo"><div class="logo-inner"><span class="logo-dot"></span></div></div>
+ <h1>Tilla Equb</h1><div class="amh">ጥላ እቁብ</div>
+ <div class="tag">Save Together<br>Grow Together</div>
+ <button class="primary gold-btn" style="max-width:320px;margin-top:55px" onclick="go('login')">ይጀምሩ →</button>
+ <div class="powered">Powered by Kodov Softwares</div>
+</div></section>
+
+<section id="login" class="screen auth">
+ <button class="auth-back" onclick="go('splash')">‹</button>
+ <div class="auth-brand"><div class="auth-brand-icon">T</div><div><h2>Tilla Equb</h2><div style="color:var(--gold-dark);font-weight:800">ጥላ እቁብ</div></div></div>
+ <h1>እንኳን ደህና መጡ</h1><p>ለመቀጠል የስልክ ቁጥርዎን ያስገቡ።</p>
+ <div class="phone"><div class="prefix">🇪🇹 +251</div><input id="phone" type="tel" inputmode="numeric" maxlength="9" placeholder="9 12 34 56 78"></div>
+ <button class="primary" onclick="sendOTP()">ቀጥል →</button>
+ <p class="legal">በመቀጠል Terms & Privacy Policy ተቀብለዋል።</p>
+</section>
+
+<section id="otp" class="screen auth">
+ <button class="auth-back" onclick="go('login')">‹</button><h1 style="margin-top:65px">ስልክዎን ያረጋግጡ</h1>
+ <p>ወደ <b id="otpPhone">+251 9••••••••</b> የተላከውን 6 አሃዝ ኮድ ያስገቡ።</p>
+ <div class="otp-row"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"></div>
+ <p class="small" style="text-align:center;margin-top:17px">ይህ የማሳያ ስሪት ነው፤ እውነተኛ OTP ማረጋገጫ ከBackend ጋር ይገናኛል።</p>
+ <button class="primary" style="margin-top:22px" onclick="verifyDemoOTP()">ወደ መተግበሪያው ግባ</button>
+</section>
+
+<section id="home" class="screen">
+ <div class="home-header"><div class="user-row"><div class="avatar">M</div><div><h3>ሰላም፣ Mickeyas 👋</h3><small>የTilla Equb አባል</small></div><button class="bell" style="margin-left:auto" onclick="toast('ምንም አዲስ ማሳወቂያ የለም')">♧</button></div></div>
+ <div class="home-body">
+  <div class="id-mini card" onclick="go('digitalId')"><div class="id-icon">▣</div><div><h4>Tilla Equb Member ID</h4><p>TE-2026-004581</p></div><div class="verified">MEMBER</div></div>
+  <div class="balance-card card"><div class="balance-label">የአባል ሂሳብ ማጠቃለያ · Demo</div><div class="balance-amount">0.00 Br</div><div class="balance-foot">እውነተኛ ቀሪ ሂሳብ ከአገልጋይ ጋር ሲገናኝ ይታያል።</div></div>
+  <div class="section-title"><h3>የእቁብ አገልግሎቶች</h3><span>EXPLORE</span></div>
+  <div class="hero-grid">
+   <div class="hero regular" onclick="go('regular')"><div class="hero-icon">👥</div><h3>መደበኛ እቁብ</h3><p>የቀን፣ ሳምንታዊ፣ 10 ቀን እና ወርሃዊ</p></div>
+   <div class="hero special" onclick="go('special')"><div class="hero-icon">⚡</div><h3>ልዩ እቁብ</h3><p>የተለያዩ የ45 ቀን ዕቅዶች</p></div>
+   <div class="hero item" onclick="go('item')"><div class="hero-icon">🎁</div><h3>የእቃ እቁብ</h3><p>የቤት ቁሳቁስ፣ መኪና እና ሌሎች</p></div>
+   <div class="hero regular" onclick="go('myEqub')"><div class="hero-icon">📋</div><h3>የእኔ እቁብ</h3><p>የተቀላቀሉባቸውን እቁቦች ይከታተሉ</p></div>
+  </div>
+  <div class="section-title"><h3>ፈጣን አገልግሎት</h3></div>
+  <div class="quick-grid">
+   <button class="quick" onclick="go('draw')"><span class="quick-icon">🏆</span>ዕጣ ማውጫ</button>
+   <button class="quick" onclick="go('myEqub')"><span class="quick-icon">👥</span>የእኔ እቁብ</button>
+   <button class="quick" onclick="go('payments')"><span class="quick-icon">Br</span>ክፍያዎች</button>
+   <button class="quick" onclick="go('scanner')"><span class="quick-icon">⌗</span>ሰነድ ስካን</button>
+   <button class="quick" onclick="go('documents')"><span class="quick-icon">▤</span>ሰነዶች</button>
+   <button class="quick" onclick="go('profile')"><span class="quick-icon">○</span>ፕሮፋይል</button>
+  </div>
+ </div>
+ <nav class="nav"><button class="active" onclick="go('home')"><b>⌂</b>Home</button><button onclick="go('regular')"><b>👥</b>Equb</button><button onclick="go('draw')"><b>🏆</b>Draw</button><button onclick="go('payments')"><b>Br</b>Pay</button><button onclick="go('profile')"><b>○</b>Profile</button></nav>
+</section>
+
+<section id="regular" class="screen"><div class="topbar"><button class="back" onclick="go('home')">‹</button><h2>መደበኛ እቁብ</h2></div><div class="page">
+ <div class="search">🔎 <input id="groupSearch" placeholder="እቁብ ይፈልጉ..." oninput="filterGroups()"></div>
+ <div class="tabs" id="regularTabs"><button class="on" onclick="setRegularType('ሁሉም',this)">ሁሉም</button><button onclick="setRegularType('የቀን',this)">የቀን</button><button onclick="setRegularType('ሳምንታዊ',this)">ሳምንታዊ</button><button onclick="setRegularType('10 ቀን',this)">10 ቀን</button><button onclick="setRegularType('ወርሃዊ',this)">ወርሃዊ</button></div>
+ <div id="groupList"></div>
+ <p class="small muted" style="margin-top:14px">የሚታዩት እቁቦች ለማሳያ የተቀመጡ ናሙናዎች ናቸው።</p>
+</div></section>
+
+<section id="item" class="screen"><div class="topbar"><button class="back" onclick="go('home')">‹</button><h2>የእቃ እቁብ</h2></div><div class="page">
+ <div class="package card" onclick="openItem('የቤት ቁሳቁስ','ሶፋ፣ ቴሌቪዥን፣ ፍሪጅ እና ሌሎች የቤት እቃዎች')"><div class="package-top"><div class="package-icon">🏠</div><div><h3>የቤት ቁሳቁስ</h3><p>በእቁብ የቤት እቃዎችን ያግኙ።</p></div></div></div>
+ <div class="package card" onclick="openItem('የመኪና እቁብ','የመኪና እቁብ ዕቅድና የአባልነት መስፈርቶች')"><div class="package-top"><div class="package-icon">🚗</div><div><h3>የመኪና እቁብ</h3><p>ለተለያዩ የመኪና አይነቶች የተዘጋጀ እቅድ።</p></div></div></div>
+ <div class="package card" onclick="openItem('ሌሎች እቃዎች','ሌሎች የተመረጡ እቃዎችን በእቁብ ያግኙ።')"><div class="package-top"><div class="package-icon">🎁</div><div><h3>ሌሎች</h3><p>ሌሎች የእቃ እቁብ አማራጮች።</p></div></div></div>
+ <div class="card" style="padding:14px;margin-top:15px"><b style="color:var(--burgundy);font-size:12px">ማስታወሻ</b><p class="small muted" style="margin-top:6px">የእቃ ዋጋ፣ የክፍያ መጠንና የማስረከቢያ ደንቦች በአድሚን ይወሰናሉ።</p></div>
+</div></section>
+
+<section id="itemDetails" class="screen"><div class="topbar"><button class="back" onclick="go('item')">‹</button><h2>የእቃ እቁብ ዝርዝር</h2></div><div class="page"><div class="amount-card card"><div id="itemTitle" class="amount-label">የቤት ቁሳቁስ</div><h2 style="color:var(--burgundy);margin-top:9px">የእቁብ መረጃ</h2><p id="itemDescription" class="small muted" style="margin-top:8px"></p><div class="info" style="margin-top:12px"><span>የክፍያ ዕቅድ</span><b>በአድሚን ይወሰናል</b></div><div class="info"><span>የአባልነት ሁኔታ</span><b>ማመልከቻ ይፈልጋል</b></div></div><button class="primary" style="margin-top:16px" onclick="toast('የእቃ እቁብ ማመልከቻ በBackend ሲገናኝ ይሰራል')">ለመቀላቀል ያመልክቱ</button></div></section>
+
+<section id="special" class="screen"><div class="topbar"><button class="back" onclick="go('home')">‹</button><h2>45 ቀን ልዩ እቁብ</h2></div><div class="page">
+ <div class="card" style="padding:14px;margin-bottom:14px"><b style="color:var(--burgundy);font-size:12px">የ45 ቀን ልዩ እቁብ</b><p class="small muted" style="margin-top:5px">ከታች ያሉትን የክፍያ ዕቅዶች ይምረጡ። የመጨረሻ ውሎችና ብቁነት በድርጅቱ ይረጋገጣሉ።</p></div>
+ <div class="package card" onclick="openPackage('45 ቀን ልዩ እቁብ · 1,000','100,000 Br','1,000 Br','45 ቀን','በአድሚን ይረጋገጣል')"><div class="package-top"><div class="package-icon">✦</div><div><h3>45 ቀን · 1,000 Br</h3><p>የቀን ክፍያ 1,000 Br</p></div></div><div class="package-row"><span>የሚቀበሉት መጠን</span><strong>100,000 Br</strong></div></div>
+ <div class="package card featured" onclick="openPackage('45 ቀን ልዩ እቁብ · 2,000','200,000 Br','2,000 Br','45 ቀን','በአድሚን ይረጋገጣል')"><div class="package-top"><div class="package-icon">✦</div><div><h3>45 ቀን · 2,000 Br</h3><p>የቀን ክፍያ 2,000 Br</p></div></div><div class="package-row"><span>የሚቀበሉት መጠን</span><strong>200,000 Br</strong></div></div>
+ <div class="package card" onclick="openPackage('45 ቀን ልዩ እቁብ · 3,000','300,000 Br','3,000 Br','45 ቀን','በአድሚን ይረጋገጣል')"><div class="package-top"><div class="package-icon">✦</div><div><h3>45 ቀን · 3,000 Br</h3><p>የቀን ክፍያ 3,000 Br</p></div></div><div class="package-row"><span>የሚቀበሉት መጠን</span><strong>300,000 Br</strong></div></div>
+</div></section>
+
+<section id="packageDetails" class="screen"><div class="topbar"><button class="back" onclick="go('special')">‹</button><h2>የእቅድ ዝርዝር</h2></div><div class="page">
+ <div class="amount-card card"><div id="packageTitle" class="amount-label">45 ቀን ልዩ እቁብ</div><div id="packageAmount" class="amount">200,000 Br</div>
+ <div class="info"><span>የቀን ክፍያ</span><b id="packageDaily">2,000 Br</b></div><div class="info"><span>የክፍያ ጊዜ</span><b id="packagePayout">45 ቀን</b></div><div class="info"><span>ጠቅላላ ጊዜ</span><b id="packageTotal">በአድሚን ይረጋገጣል</b></div></div>
+ <div class="requirements card"><h3 style="font-size:14px">የሚያስፈልጉ ሰነዶች</h3><div class="req"><div class="check">✓</div>Fayda / ትክክለኛ መታወቂያ</div><div class="req"><div class="check">✓</div>ቼክ / ዋስትና ካስፈለገ</div><div class="req"><div class="check">✓</div>የንብረት ማስረጃ ካስፈለገ</div><div class="req"><div class="check">✓</div>ዋስትና ሰጪ ካስፈለገ</div></div>
+ <button class="primary" style="margin-top:17px" onclick="go('application')">ማመልከቻ ጀምር</button>
+</div></section>
+
+<section id="application" class="screen"><div class="topbar"><button class="back" onclick="go('packageDetails')">‹</button><h2>ማመልከቻ</h2></div><div class="page">
+ <div class="section-title"><h3>የሚያስፈልጉ ሰነዶች</h3></div>
+ <div class="action card"><div class="action-icon">▣</div><div class="action-copy"><h4>Fayda / National ID</h4><p>ፊትና ጀርባ</p></div><button class="join" onclick="setScanReturn('application');go('scanner')">Scan</button></div>
+ <div class="action card"><div class="action-icon">🚗</div><div class="action-copy"><h4>የንብረት ማስረጃ</h4><p>Vehicle / Property / Cheque</p></div><button class="join" onclick="setScanReturn('application');go('scanner')">Scan</button></div>
+ <div class="action card"><div class="action-icon">👤</div><div class="action-copy"><h4>ዋስትና ሰጪ</h4><p>ID & Supporting Documents</p></div><button class="join" onclick="setScanReturn('application');go('scanner')">Scan</button></div>
+ <button class="primary" style="margin-top:18px" onclick="submitApplication()">ማመልከቻ አስገባ</button>
+ <p class="small muted" style="margin-top:10px">ይህ የማሳያ ሂደት ነው፤ ማመልከቻ በእውነት አይላክም።</p>
+</div></section>
+
+<section id="draw" class="screen"><div class="topbar" style="background:transparent"><button class="back" onclick="go('home')">‹</button><h2>የዕጣ ማሳያ</h2></div><div class="draw-content">
+ <div class="wheel-wrap"><div class="pointer"></div><div id="wheel" class="wheel"></div><button class="spin" onclick="spinWheel()">🏆<br><span id="spinText">ዕጣ አውጣ</span></button></div>
+ <div class="card result"><b style="color:var(--burgundy)">የTilla Equb ዕጣ ማሳያ</b><p class="small muted" style="margin-top:6px">ይህ የእይታ ማሳያ ብቻ ነው። እውነተኛ ዕጣ በአገልጋይ የሚቆጣጠር፣ ሊመረመር የሚችል ስርዓት ይፈልጋል።</p></div>
+</div></section>
+
+<section id="scanner" class="screen"><div class="scan-head"><button class="back" onclick="go(scanReturn)">‹</button><h3>Document Scanner</h3></div>
+ <div class="scan-frame"><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><div class="document"><div class="doc-title"></div><div class="doc-body"><div class="doc-photo"></div><div class="doc-lines"><i style="width:90%"></i><i style="width:65%"></i><i style="width:82%"></i><i style="width:55%"></i><i style="width:75%"></i></div></div></div></div>
+ <div class="scan-types"><button class="on">ID Card</button><button>Cheque</button><button>Vehicle Libre</button><button>Property</button><button>Guarantor</button></div>
+ <button class="shutter" onclick="captureDocument()"></button><div style="text-align:center;color:#999;font-size:10px">ይህ የካሜራ ማሳያ ነው፤ እውነተኛ Camera Access አልተገናኘም።</div>
+</section>
+
+<section id="myEqub" class="screen"><div class="topbar"><button class="back" onclick="go('home')">‹</button><h2>የእኔ እቁብ</h2></div><div class="page">
+ <div class="card" style="padding:20px;text-align:center"><div style="font-size:32px">📋</div><h3 style="color:var(--burgundy);margin-top:8px">ገና ንቁ እቁብ የለም</h3><p class="small muted" style="margin-top:6px">እቁብ ሲቀላቀሉ የክፍያ ሁኔታዎና የዕጣ መረጃዎ እዚህ ይታያል።</p></div>
+ <button class="primary" style="margin-top:15px" onclick="go('regular')">እቁብ ይፈልጉ</button>
+</div></section>
+
+<section id="payments" class="screen"><div class="topbar"><button class="back" onclick="go('home')">‹</button><h2>ክፍያዎች</h2></div><div class="page">
+ <div class="card" style="padding:15px;margin-bottom:14px"><div class="small muted">የክፍያ ሂሳብ</div><div class="amount">0.00 Br</div><div class="small muted">Demo balance · እውነተኛ ሂሳብ አልተገናኘም</div></div>
+ <div class="action card" onclick="toast('Deposit ከክፍያ አገልግሎት ጋር ሲገናኝ ይሰራል')"><div class="action-icon">↓</div><div class="action-copy"><h4>ገንዘብ አስገባ</h4><p>የእቁብ ክፍያ ይፈጽሙ</p></div>›</div>
+ <div class="action card" onclick="toast('Payout ከBackend ጋር ሲገናኝ ይሰራል')"><div class="action-icon">↑</div><div class="action-copy"><h4>ገንዘብ ተቀበል</h4><p>የሚወስዱትን ገንዘብ ይመልከቱ</p></div>›</div>
+ <div class="action card" onclick="toast('የክፍያ ታሪክ ገና አልተገናኘም')"><div class="action-icon">▤</div><div class="action-copy"><h4>የክፍያ ታሪክ</h4><p>ያለፉ ክፍያዎች</p></div>›</div>
+</div></section>
+
+<section id="documents" class="screen"><div class="topbar"><button class="back" onclick="go('home')">‹</button><h2>ሰነዶቼ</h2></div><div class="page">
+ <div class="action card"><div class="action-icon">▣</div><div class="action-copy"><h4>Fayda / ID</h4><p>ገና አልተጫነም</p></div><button class="join" onclick="setScanReturn('documents');go('scanner')">ጨምር</button></div>
+ <div class="action card"><div class="action-icon">🚗</div><div class="action-copy"><h4>Vehicle Libre</h4><p>ሰነድ የለም</p></div><button class="join" onclick="setScanReturn('documents');go('scanner')">ጨምር</button></div>
+ <div class="action card"><div class="action-icon">⌂</div><div class="action-copy"><h4>Property Document</h4><p>ሰነድ የለም</p></div><button class="join" onclick="setScanReturn('documents');go('scanner')">ጨምር</button></div>
+</div></section>
+
+<section id="digitalId" class="screen"><div class="topbar"><button class="back" onclick="go('home')">‹</button><h2>የአባልነት መታወቂያ</h2></div><div class="page">
+ <div class="digital-card"><div class="id-top"><span>TILLA EQUB</span><span>MEMBER CARD</span></div><div class="id-person"><div class="id-photo">M</div><div><h3>Mickeyas Minda</h3><p>ID: TE-2026-004581</p><p>Ethiopia</p></div></div><div class="qr"></div><div style="text-align:center;font-size:9px;opacity:.7">QR verification will be connected to the server</div></div>
+ <p class="small muted" style="margin-top:12px">ይህ የአባልነት ካርድ የእይታ ናሙና ነው፤ የQR ማረጋገጫ አሁን አይሰራም።</p>
+</div></section>
+
+<section id="profile" class="screen"><div class="topbar"><button class="back" onclick="go('home')">‹</button><h2>የእኔ ፕሮፋይል</h2></div><div class="page">
+ <div class="profile-head card"><div class="big-avatar">M</div><h3>Mickeyas Minda</h3><p>+251 9•• ••• •••</p><div style="margin-top:10px"><span class="pill">TILLA EQUB MEMBER</span></div></div>
+ <div class="menu card">
+  <button onclick="toast('የግል መረጃ ከBackend ጋር ይገናኛል')"><span class="mi">○</span><b>የግል መረጃ</b>›</button>
+  <button onclick="go('digitalId')"><span class="mi">▣</span><b>የአባልነት መታወቂያ</b>›</button>
+  <button onclick="go('documents')"><span class="mi">▤</span><b>ሰነዶቼ</b>›</button>
+  <button onclick="toast('የደህንነት ባህሪያት ከBackend ጋር ይገናኛሉ')"><span class="mi">♢</span><b>ደህንነትና ግላዊነት</b>›</button>
+  <button onclick="toast('የማሳወቂያ ቅንብሮች')"><span class="mi">♧</span><b>ማሳወቂያዎች</b>›</button>
+ </div>
+ <button class="primary" style="margin-top:15px;background:#fff;color:var(--danger);border:1px solid #edd5d8;box-shadow:none" onclick="go('splash')">ውጣ</button>
+</div></section>
+
+<div id="toast" class="toast"></div>
+</div>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+function go(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo(0,0)}
+function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+function sendOTP(){const p=document.getElementById('phone').value.replace(/\D/g,'');if(p.length!==9||!p.startsWith('9')){toast('ትክክለኛ 9 አሃዝ የስልክ ቁጥር ያስገቡ');return}document.getElementById('otpPhone').textContent='+251 '+p;go('otp')}
+const otpInputs=[...document.querySelectorAll('.otp')];
+otpInputs.forEach((input,i)=>{input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,1);if(input.value&&otpInputs[i+1])otpInputs[i+1].focus()});input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&otpInputs[i-1])otpInputs[i-1].focus()})});
+function verifyDemoOTP(){if(otpInputs.some(i=>!i.value)){toast('6 አሃዝ ኮዱን ያስገቡ');return}toast('Demo sign-in · እውነተኛ OTP አልተረጋገጠም');setTimeout(()=>go('home'),500)}
+const groups=[
+ {name:'Bole Equb',area:'Bole • Addis Ababa',amount:'100 Br',frequency:'የቀን',members:12},
+ {name:'Ayat Equb',area:'Ayat • Addis Ababa',amount:'200 Br',frequency:'የቀን',members:15},
+ {name:'Saris Equb',area:'Saris • Addis Ababa',amount:'150 Br',frequency:'የቀን',members:10},
+ {name:'Weekly Growth Equb',area:'Addis Ababa',amount:'500 Br',frequency:'ሳምንታዊ',members:20},
+ {name:'Ten-Day Unity Equb',area:'Addis Ababa',amount:'1,000 Br',frequency:'10 ቀን',members:18},
+ {name:'Monthly Family Equb',area:'Addis Ababa',amount:'2,000 Br',frequency:'ወርሃዊ',members:25}
+];
+let selectedFrequency='ሁሉም';
+function renderGroups(){const q=(document.getElementById('groupSearch')?.value||'').toLowerCase();const list=groups.filter(g=>(selectedFrequency==='ሁሉም'||g.frequency===selectedFrequency)&&(g.name+' '+g.area).toLowerCase().includes(q));document.getElementById('groupList').innerHTML=list.length?list.map((g,i)=>`<div class="group card"><div class="group-icon">👥</div><div class="group-info"><h4>${g.name}</h4><p>${g.area}</p><p>${g.amount} / ${g.frequency} · ${g.members} አባላት</p></div><button class="join" onclick="joinGroup(this)">ጠይቅ</button></div>`).join(''):'<div class="empty">የተመረጠው አይነት እቁብ አልተገኘም።</div>'}
+function filterGroups(){renderGroups()}
+function setRegularType(type,button){selectedFrequency=type;document.querySelectorAll('#regularTabs button').forEach(b=>b.classList.remove('on'));button.classList.add('on');renderGroups()}
+function joinGroup(button){button.textContent='ተጠይቋል';button.disabled=true;button.style.background='#d9a441';button.style.color='#4a071a';toast('የመቀላቀል ጥያቄ የDemo ማሳያ ነው')}
+function openPackage(title,amount,daily,payout,total){document.getElementById('packageTitle').textContent=title;document.getElementById('packageAmount').textContent=amount;document.getElementById('packageDaily').textContent=daily;document.getElementById('packagePayout').textContent=payout;document.getElementById('packageTotal').textContent=total;go('packageDetails')}
+function openItem(title,description){document.getElementById('itemTitle').textContent=title;document.getElementById('itemDescription').textContent=description;go('itemDetails')}
+let rotation=0,drawing=false;
+function spinWheel(){if(drawing)return;drawing=true;const wheel=document.getElementById('wheel'),label=document.getElementById('spinText');label.textContent='በመዞር ላይ...';rotation+=1440+Math.floor(Math.random()*360);wheel.style.transform=`rotate(${rotation}deg)`;setTimeout(()=>{label.textContent='Demo Result';toast('የማሳያ ዕጣ ውጤት ብቻ ነው');drawing=false},3300)}
+let scanReturn='application';function setScanReturn(id){scanReturn=id}
+function captureDocument(){toast('የሰነድ ስካን እውነተኛ ካሜራ አልተገናኘም');setTimeout(()=>go(scanReturn),700)}
+function submitApplication(){toast('የማመልከቻ ማሳያ ተጠናቋል፤ አልተላከም');}
+document.querySelectorAll('.scan-types button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.scan-types button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+renderGroups();
+</script>
+</body>
+</html>
