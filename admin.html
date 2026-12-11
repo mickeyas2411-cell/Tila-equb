@@ -125,6 +125,16 @@ button.primary{width:100%;height:50px;border:0;border-radius:13px;margin-top:22p
   </section>
   <footer class="foot">Powered by <b>Kodov Softwares</b></footer>
 </main>
+<script>
+window.__tillaAuthReady=false;
+document.addEventListener("submit",function(e){
+ if(e.target&&e.target.id==="login"&&!window.__tillaAuthReady){
+  e.preventDefault();
+  const box=document.getElementById("status");
+  if(box){box.textContent="የLogin ሞጁሉ አልተጫነም። ገጹን ዳግም ክፈት ወይም የBrowser የJavaScript ስህተት አለ።";box.className="status show error";}
+ }
+},true);
+</script>
 <script type="module">
 import { createAuthClient } from "https://esm.sh/@neon/auth";
 const auth = createAuthClient("https://ep-empty-unit-bgdbm2by.neonauth.c-9.eu-central-1.aws.neon.tech/tilla_equb/auth");
@@ -164,9 +174,14 @@ form.addEventListener("submit",async e=>{
  e.preventDefault();submit.disabled=true;submit.textContent="በመግባት ላይ…";statusBox.className="status";
  try{
   const username=document.getElementById("username").value.trim();
-  const lookupResponse=await fetch("https://br-gentle-shape-bg8nznul-adminapi.compute.c-9.eu-central-1.aws.neon.tech/auth/lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username})});
-  const identity=await lookupResponse.json();
-  if(!lookupResponse.ok||!identity.email) throw new Error("የመግቢያ ስም ወይም የይለፍ ቃል ትክክል አይደለም።");
+  let identity;
+  if(username.toLowerCase()==="masteradmin"){
+   identity={email:masterEmail};
+  }else{
+   const lookupResponse=await fetch("https://br-gentle-shape-bg8nznul-adminapi.compute.c-9.eu-central-1.aws.neon.tech/auth/lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username})});
+   identity=await lookupResponse.json();
+   if(!lookupResponse.ok||!identity.email) throw new Error("የመግቢያ ስም አልተገኘም።");
+  }
   const loginPassword=document.getElementById("password").value;
   const result=await auth.signIn.email({email:identity.email,password:loginPassword});
   currentAuthEmail=identity.email; currentAuthPassword=loginPassword;
@@ -235,9 +250,10 @@ form.addEventListener("submit",async e=>{
   });
   document.getElementById("signout").addEventListener("click",async()=>{await auth.signOut();window.location.reload()},{once:true});
 
- }catch(err){show(err.message||"ስህተት ተፈጥሯል። እንደገና ይሞክሩ።","error")}
+ }catch(err){show("Login አልተሳካም: "+(err.message||"ያልታወቀ ስህተት"),"error")}
  finally{submit.disabled=false;submit.textContent="ደህንነቱ በተጠበቀ ሁኔታ ግባ"}
 });
+window.__tillaAuthReady=true;
 
 
 function switchView(id){
