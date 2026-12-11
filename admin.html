@@ -13,6 +13,33 @@ body{min-height:100svh;display:grid;place-items:center;padding:22px;background:r
 .panel{background:#fffdfa;border:1px solid #eadfdf;border-radius:24px;padding:27px;box-shadow:0 24px 70px #4b102614}.eyebrow{font-size:11px;letter-spacing:2px;color:#a77b32;font-weight:800;text-transform:uppercase}.panel h2{font-size:22px;color:var(--wine);margin:7px 0 5px}.sub{font-size:13px;color:var(--muted);margin:0 0 22px;line-height:1.7}
 label{display:block;font-size:12px;font-weight:700;color:#583746;margin:14px 0 7px}input{width:100%;height:49px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;font:inherit;font-size:14px;outline:none}input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d7ad5526}.pass-wrap{position:relative}.pass-wrap input{padding-right:58px}.toggle{position:absolute;right:9px;top:7px;height:35px;border:0;background:#f7f0e7;color:var(--wine);border-radius:9px;padding:0 10px;font-size:11px;font-weight:700}
 button.primary{width:100%;height:50px;border:0;border-radius:13px;margin-top:22px;background:linear-gradient(110deg,var(--wine),var(--wine2));color:#fff;font-size:14px;font-weight:800;box-shadow:0 9px 20px #4b102626}button:disabled{opacity:.6}.status{display:none;margin-top:15px;border-radius:12px;padding:12px;font-size:12px;line-height:1.6}.status.show{display:block}.status.error{background:#fff0ef;color:#a22b35}.status.info{background:#f6f0e5;color:#674a18}.status.success{background:#edf8f1;color:#246444}.secure{display:flex;justify-content:center;align-items:center;gap:7px;color:#927d84;font-size:11px;margin-top:18px}.foot{text-align:center;color:#9a858c;font-size:11px;margin-top:22px}.foot b{color:#86612a}.dashboard{display:none;margin-top:18px}.dash-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.dash-head strong{color:var(--wine);font-size:14px}.signout{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;color:var(--wine);font-weight:700;font-size:11px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;color:var(--wine);font-size:22px;margin-top:5px;font-variant-numeric:tabular-nums}.dash-note{color:var(--muted);font-size:11px;line-height:1.6;margin-top:14px}
+.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.nav-btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 13px;color:var(--wine);font-size:12px;font-weight:800}
+.nav-btn.active{background:var(--wine);border-color:var(--wine);color:#fff}
+.admin-view{display:none}.admin-view.active{display:block}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px}
+.section-head h3{margin:0;color:var(--wine);font-size:17px}
+.secondary{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;color:var(--wine);font-size:12px;font-weight:800}
+.plan-list{display:grid;gap:10px}
+.plan-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}
+.plan-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.plan-name{font-weight:800;color:var(--wine);font-size:14px}
+.plan-meta{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.7}
+.plan-values{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.plan-chip{background:#f8f1e7;color:#674a18;border-radius:8px;padding:6px 8px;font-size:11px;font-weight:700}
+.plan-actions{display:flex;gap:7px;margin-top:11px}
+.plan-actions button{flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px;color:var(--wine);font-size:11px;font-weight:800}
+.plan-actions .deactivate{color:#a13a3a}
+.plan-status{font-size:10px;font-weight:800;border-radius:20px;padding:5px 8px;white-space:nowrap;background:#eaf6ee;color:#276444}
+.plan-status.off{background:#f4eeee;color:#8d5656}
+.plan-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff;border:1px solid var(--line);padding:14px;border-radius:14px;margin:0 0 14px}
+.plan-form label{margin:2px 0 5px}.field{min-width:0}.field.full{grid-column:1/-1}
+.plan-form input,.plan-form select,.plan-form textarea{width:100%;height:43px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;font:inherit;font-size:12px;color:var(--ink)}
+.plan-form textarea{height:65px;padding:10px;resize:vertical}
+.plan-form .primary{grid-column:1/-1;margin:0}
+.empty-state{border:1px dashed #d9c8c5;border-radius:13px;padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(min-width:700px){.shell{width:min(100%,760px)}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.plan-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -31,7 +58,30 @@ button.primary{width:100%;height:50px;border:0;border-radius:13px;margin-top:22p
       <button type="button" id="forgot" style="width:100%;margin-top:12px;border:0;background:transparent;color:#86612a;font-weight:700;padding:9px">የይለፍ ቃል ማዘጋጀት / መቀየር</button>
     </form>
     <div id="status" class="status" role="status" aria-live="polite"></div>
-    <div id="dashboard" class="dashboard"><div class="dash-head"><strong id="adminTitle">Master Admin Dashboard</strong><button id="signout" class="signout" type="button">ውጣ</button></div><div id="stats" class="stats"></div><p class="dash-note">ይህ የመጀመሪያ የአስተዳደር ማጠቃለያ ነው። የአባላት፣ ክፍያ፣ ዕጣ እና የአድሚን አስተዳደር ዝርዝር ገጾች በቀጣይ ይጨመራሉ።</p></div>
+    <div id="dashboard" class="dashboard">
+      <div class="dash-head"><strong id="adminTitle">Master Admin Dashboard</strong><button id="signout" class="signout" type="button">ውጣ</button></div>
+      <div class="admin-nav"><button class="nav-btn active" data-view="overviewView">ማጠቃለያ</button><button class="nav-btn" data-view="plansView">የእቁብ ዕቅዶች</button></div>
+      <section id="overviewView" class="admin-view active"><div id="stats" class="stats"></div><p class="dash-note">የTilla Equb አስተዳደር ማጠቃለያ። የአባላት፣ ክፍያ፣ ዕጣ እና የአድሚን ክፍሎች በተራ ይጨመራሉ።</p></section>
+      <section id="plansView" class="admin-view">
+        <div class="section-head"><h3>የእቁብ ዕቅዶች</h3><button id="refreshPlans" class="secondary" type="button">አድስ ↻</button></div>
+        <form id="planForm" class="plan-form">
+          <input type="hidden" id="planId">
+          <div class="field"><label for="planCode">የዕቅድ ኮድ</label><input id="planCode" required placeholder="REG-DAILY-01"></div>
+          <div class="field"><label for="planCategory">ምድብ</label><select id="planCategory"><option value="regular">መደበኛ እቁብ</option><option value="item">የእቃ እቁብ</option><option value="special">ልዩ እቁብ</option></select></div>
+          <div class="field"><label for="planNameAm">የዕቅድ ስም (አማርኛ)</label><input id="planNameAm" required placeholder="የቀን እቁብ"></div>
+          <div class="field"><label for="planName">Plan name (English)</label><input id="planName" required placeholder="Daily Equb"></div>
+          <div class="field"><label for="planContribution">የአንድ ክፍያ መጠን (ብር)</label><input id="planContribution" type="number" min="0" step="0.01" placeholder="1000"></div>
+          <div class="field"><label for="planPayout">የሚደርሰው ገንዘብ (ብር)</label><input id="planPayout" type="number" min="0" step="0.01" placeholder="100000"></div>
+          <div class="field"><label for="planInterval">የክፍያ ክፍተት (ቀን)</label><input id="planInterval" type="number" min="1" placeholder="1"></div>
+          <div class="field"><label for="planDuration">የዕቅድ ቆይታ (ቀን)</label><input id="planDuration" type="number" min="1" placeholder="45"></div>
+          <div class="field full"><label for="planDescription">መግለጫ</label><textarea id="planDescription" placeholder="የዕቅዱ ዝርዝር መግለጫ"></textarea></div>
+          <button id="savePlan" class="primary" type="submit">ዕቅዱን አስቀምጥ</button>
+          <button id="cancelPlanEdit" class="secondary field full" type="button" style="display:none">ማስተካከያውን ሰርዝ</button>
+        </form>
+        <div id="plansStatus" class="status" role="status" aria-live="polite"></div>
+        <div id="planList" class="plan-list"><div class="empty-state">የእቁብ ዕቅዶች በመጫን ላይ…</div></div>
+      </section>
+    </div>
     <div class="secure">♢ የተጠበቀ መግቢያ · Secure authentication</div>
   </section>
   <footer class="foot">Powered by <b>Kodov Softwares</b></footer>
@@ -43,6 +93,7 @@ const auth = neonAuth.adapter;
 const form=document.getElementById("login"), submit=document.getElementById("submit"), statusBox=document.getElementById("status");
 const show=(message,type="info")=>{statusBox.textContent=message;statusBox.className="status show "+type};
 const masterEmail="Menfesu12345@gmail.com";
+let adminBearer=null;
 document.getElementById("toggle").addEventListener("click",()=>{const p=document.getElementById("password");p.type=p.type==="password"?"text":"password";document.getElementById("toggle").textContent=p.type==="password"?"አሳይ":"ደብቅ"});
 document.getElementById("forgot").addEventListener("click",async()=>{
  const username=document.getElementById("username").value.trim();
@@ -82,6 +133,7 @@ form.addEventListener("submit",async e=>{
   let bearer=null;
   try{
    bearer=await neonAuth.getJWTToken();
+   adminBearer=bearer;
   }catch(tokenError){
    throw new Error("JWT ማውጣት ላይ የNeon SDK ስህተት: "+(tokenError?.message||String(tokenError)));
   }
@@ -101,10 +153,73 @@ form.addEventListener("submit",async e=>{
   document.getElementById("adminTitle").textContent="Master Admin · "+(access.admin.username||"");
   form.style.display="none";document.getElementById("dashboard").style.display="block";
   show("የMaster Admin መለያ እና የBackend ፈቃድ ተረጋግጠዋል።","success");
+
+  document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{
+   document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x===btn));
+   document.querySelectorAll(".admin-view").forEach(x=>x.classList.toggle("active",x.id===btn.dataset.view));
+   if(btn.dataset.view==="plansView") loadPlans();
+  }));
+  document.getElementById("refreshPlans").addEventListener("click",loadPlans);
+  document.getElementById("cancelPlanEdit").addEventListener("click",resetPlanForm);
+  document.getElementById("planForm").addEventListener("submit",savePlan);
+  document.getElementById("planList").addEventListener("click",async e=>{
+   const edit=e.target.closest("[data-edit]");const off=e.target.closest("[data-deactivate]");
+   if(edit){const p=plansCache.find(x=>x.id===edit.dataset.edit);if(p) fillPlanForm(p);}
+   if(off){const p=plansCache.find(x=>x.id===off.dataset.deactivate);if(!p)return;
+    if(!confirm("“"+p.name_am+"” ዕቅድን ማቦዘን ይፈልጋሉ?"))return;
+    try{const r=await api("/admin/plans/"+p.id,{method:"DELETE"});await loadPlans();planMessage("ዕቅዱ ቦዝኗል።","success");}
+    catch(err){planMessage(err.message,"error")}
+   }
+  });
   document.getElementById("signout").addEventListener("click",async()=>{await auth.signOut();window.location.reload()},{once:true});
+
  }catch(err){show(err.message||"ስህተት ተፈጥሯል። እንደገና ይሞክሩ።","error")}
  finally{submit.disabled=false;submit.textContent="ደህንነቱ በተጠበቀ ሁኔታ ግባ"}
 });
+
+let plansCache=[];
+const api=async(path,options={})=>{
+ const response=await fetch("https://br-gentle-shape-bg8nznul-adminapi.compute.c-9.eu-central-1.aws.neon.tech"+path,{...options,headers:{"Authorization":"Bearer "+adminBearer,"Content-Type":"application/json",...(options.headers||{})}});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error==="Permission denied"?"ይህን ክፍል ለመጠቀም ፈቃድ የለዎትም።":data.error||"ጥያቄው አልተሳካም።");
+ return data;
+};
+const planMessage=(message,type="info")=>{const el=document.getElementById("plansStatus");el.textContent=message;el.className="status show "+type};
+const money=v=>v===null||v===undefined||v===""?"—":Number(v).toLocaleString("en-US",{maximumFractionDigits:2})+" ብር";
+const safe=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+async function loadPlans(){
+ const list=document.getElementById("planList");list.innerHTML='<div class="empty-state">ዕቅዶችን በማምጣት ላይ…</div>';
+ try{const data=await api("/admin/plans");plansCache=data.plans||[];
+  if(!plansCache.length){list.innerHTML='<div class="empty-state">ገና የተመዘገበ ዕቅድ የለም።</div>';return}
+  list.innerHTML=plansCache.map(p=>'<article class="plan-card"><div class="plan-top"><div><div class="plan-name">'+safe(p.name_am||p.name)+'</div><div class="plan-meta">'+safe(p.name)+' · '+safe(p.code)+'<br>'+({regular:"መደበኛ",item:"የእቃ",special:"ልዩ"}[p.category]||safe(p.category))+'</div></div><span class="plan-status '+(p.is_active?"":"off")+'">'+(p.is_active?"ንቁ":"ቦዝኗል")+'</span></div><div class="plan-values"><span class="plan-chip">ክፍያ: '+money(p.contribution_amount)+'</span><span class="plan-chip">ተረካቢ: '+money(p.payout_amount)+'</span><span class="plan-chip">ቆይታ: '+(p.duration_days??"—")+' ቀን</span></div><div class="plan-actions"><button type="button" data-edit="'+p.id+'">አስተካክል</button>'+(p.is_active?'<button type="button" class="deactivate" data-deactivate="'+p.id+'">አቦዝን</button>':'')+'</div></article>').join("");
+ }catch(err){list.innerHTML='<div class="empty-state">'+safe(err.message)+'</div>'}
+}
+function resetPlanForm(){
+ document.getElementById("planForm").reset();document.getElementById("planId").value="";
+ document.getElementById("planCode").disabled=false;document.getElementById("savePlan").textContent="ዕቅዱን አስቀምጥ";
+ document.getElementById("cancelPlanEdit").style.display="none";
+}
+function fillPlanForm(p){
+ document.getElementById("planId").value=p.id;document.getElementById("planCode").value=p.code;document.getElementById("planCode").disabled=true;
+ document.getElementById("planCategory").value=p.category;document.getElementById("planNameAm").value=p.name_am||"";
+ document.getElementById("planName").value=p.name||"";document.getElementById("planContribution").value=p.contribution_amount??"";
+ document.getElementById("planPayout").value=p.payout_amount??"";document.getElementById("planInterval").value=p.interval_days??"";
+ document.getElementById("planDuration").value=p.duration_days??"";document.getElementById("planDescription").value=p.description||"";
+ document.getElementById("savePlan").textContent="ለውጡን አስቀምጥ";document.getElementById("cancelPlanEdit").style.display="block";
+ document.getElementById("planForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function savePlan(e){
+ e.preventDefault();const b=document.getElementById("savePlan");b.disabled=true;
+ const val=id=>document.getElementById(id).value.trim();
+ const num=id=>val(id)===""?null:Number(val(id));
+ const id=val("planId");
+ const body={name:val("planName"),name_am:val("planNameAm"),category:val("planCategory"),contribution_amount:num("planContribution"),payout_amount:num("planPayout"),interval_days:num("planInterval"),duration_days:num("planDuration"),description:val("planDescription")||null};
+ try{
+  if(id){await api("/admin/plans/"+id,{method:"PATCH",body:JSON.stringify(body)});planMessage("የዕቅዱ ለውጥ ተቀምጧል።","success")}
+  else{body.code=val("planCode");await api("/admin/plans",{method:"POST",body:JSON.stringify(body)});planMessage("አዲሱ ዕቅድ ተጨምሯል።","success")}
+  resetPlanForm();await loadPlans();
+ }catch(err){planMessage(err.message,"error")}finally{b.disabled=false}
+}
 </script>
 </body>
 </html>
