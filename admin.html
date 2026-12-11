@@ -248,7 +248,9 @@ function adminMessage(msg,type="info"){const el=document.getElementById("adminsS
 function updateAdminForm(){
  const role=document.getElementById("newAdminRole").value, me=window.currentAdmin||{};
  const isMaster=me.role==="master_admin";
- document.getElementById("newAdminRole").querySelector('option[value="main_admin"]').disabled=!isMaster;
+ const roleSelect=document.getElementById("newAdminRole");
+ roleSelect.querySelector('option[value="main_admin"]').disabled=!isMaster;
+ if(!isMaster) roleSelect.value="sub_admin";
  document.getElementById("parentAdminField").style.display=role==="sub_admin"&&isMaster?"block":"none";
  document.getElementById("createSubToggle").style.display=role==="main_admin"&&isMaster?"block":"none";
 }
