@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4b1026">
+<meta name="theme-color" content="#0B1D35">
 <title>Tilla Equb | Admin Login</title>
 <style>
 :root{--wine:#4b1026;--wine2:#6b1835;--gold:#d7ad55;--gold2:#f1d58e;--cream:#fbf6ed;--ink:#2a1820;--muted:#88757c;--line:#eadfdf}
@@ -44,6 +44,106 @@ button.primary{width:100%;height:50px;border:0;border-radius:13px;margin-top:22p
 .plan-form .primary{grid-column:1/-1;margin:0}
 .empty-state{border:1px dashed #d9c8c5;border-radius:13px;padding:22px;text-align:center;color:var(--muted);font-size:12px}
 @media(min-width:700px){.shell{width:min(100%,760px)}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.plan-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* TILLA EQUb ADMIN · unified premium navy + gold refresh */
+:root{--wine:#0B1D35;--wine2:#173B63;--gold:#D9A441;--gold2:#F2C45F;--cream:#F2F6FB;--ink:#14243A;--muted:#6C7B90;--line:#DFE7F0}
+html,body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Ethiopic",sans-serif;color:var(--ink);background:#edf2f8}
+body{min-height:100svh;display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,2.5vw,30px);background:radial-gradient(ellipse at 12% 3%,#dce8f6 0,transparent 34%),radial-gradient(ellipse at 92% 95%,#f5e7c9 0,transparent 30%),linear-gradient(145deg,#f6f8fb,#eaf0f7)}
+.shell{width:min(100%,1180px);margin:auto}
+.brand{position:relative;margin:0 auto 20px;text-align:center}
+.mark{position:relative;overflow:hidden;width:58px;height:58px;border-radius:18px;background:radial-gradient(circle at 75% 20%,#f2c45f66,transparent 40%),linear-gradient(145deg,#071629,#173b63);color:#f5d98e;border:1px solid #d9a4418a;box-shadow:0 12px 28px #0b1d3533,inset 0 1px #ffffff30}
+.mark:after{content:"";position:absolute;width:70px;height:70px;border:1px solid #f2c45f66;border-radius:50%;right:-40px;bottom:-40px;box-shadow:0 0 0 8px #f2c45f10}
+.brand h1{color:#102b4c;font-size:clamp(21px,3vw,27px);font-weight:900;letter-spacing:.8px}
+.brand p{color:#6c7b90;font-size:12px}
+.panel{background:#ffffffed;border:1px solid #dfe7f0;border-radius:24px;padding:clamp(17px,3vw,30px);box-shadow:0 22px 65px #0b1d3514;backdrop-filter:blur(16px)}
+.eyebrow{color:#a57927;letter-spacing:2.2px}
+.panel h2,.section-head h3{color:#102b4c}
+.sub{color:#6c7b90}
+label{color:#30445e}
+input,select,textarea{color:#14243a}
+input:focus,.plan-form input:focus,.plan-form select:focus,.plan-form textarea:focus{border-color:#d9a441;box-shadow:0 0 0 3px #d9a44125;outline:0}
+.toggle{background:#edf2f8;color:#173b63}
+button.primary{background:linear-gradient(115deg,#0b1d35,#173b63 70%,#24517b);color:#fff;box-shadow:0 9px 22px #102b4c28;border:1px solid #ffffff20}
+#forgot{color:#946b24!important}
+.status.info{background:#f7f1e3;color:#72551f}
+.secure{color:#8190a2}
+.foot{color:#8190a2}.foot b{color:#946b24}
+.dashboard{margin-top:22px}
+.dash-head{padding:14px 16px;border:1px solid #dfe7f0;border-radius:16px;background:linear-gradient(115deg,#0b1d35,#173b63 75%,#24517b);box-shadow:0 10px 24px #102b4c20}
+.dash-head strong{color:#fff;font-size:15px}
+.signout{border-color:#ffffff3d;background:#ffffff16;color:#fff}
+.admin-nav{display:none}
+#dashboard{padding-bottom:94px}
+.admin-view{padding:16px 0 6px}
+.admin-view.active{animation:adminFade .24s ease both}
+@keyframes adminFade{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.stats{gap:12px}
+.stat{position:relative;overflow:hidden;border:1px solid #dfe7f0;border-radius:17px;padding:16px;background:linear-gradient(150deg,#fff,#f7f9fc);box-shadow:0 8px 20px #102b4c0b}
+.stat:after{content:"";position:absolute;width:72px;height:72px;border:1px solid #d9a44135;border-radius:50%;right:-34px;bottom:-42px;box-shadow:0 0 0 8px #d9a44109}
+.stat span{color:#6c7b90;font-weight:650}
+.stat b{color:#102b4c;font-size:clamp(20px,3vw,27px)}
+.dash-note{color:#718096;line-height:1.7}
+.secondary,.nav-btn{border:1px solid #dce5ef;background:#fff;color:#173b63;border-radius:11px;font-weight:800}
+.secondary:hover,.nav-btn:hover{border-color:#d9a441}
+.nav-btn.active{background:linear-gradient(115deg,#0b1d35,#24517b);border-color:#173b63;color:#fff;box-shadow:0 5px 13px #102b4c22}
+.section-head{padding:3px 0 11px;border-bottom:1px solid #e6edf4}
+.section-head h3{font-size:16px;font-weight:850}
+.plan-form{gap:13px;background:linear-gradient(150deg,#fff,#f8fafd);border:1px solid #dfe7f0;border-radius:18px;padding:clamp(13px,2vw,19px);box-shadow:0 8px 22px #102b4c0b}
+.plan-form label{color:#30445e}
+.plan-form input,.plan-form select,.plan-form textarea{border-color:#dce5ef;border-radius:11px;background:#fff;color:#14243a}
+.plan-form .primary{min-height:47px}
+.plan-card{border:1px solid #dfe7f0;border-radius:17px;padding:15px;background:linear-gradient(150deg,#fff,#f9fbfd);box-shadow:0 8px 20px #102b4c0b}
+.plan-name{color:#102b4c;font-size:14px}
+.plan-meta{color:#718096}
+.plan-chip{background:#f8f0dc;color:#72551f;border:1px solid #f0e0b8}
+.plan-status{background:#eaf5ee;color:#276444}
+.plan-status.off{background:#f2f3f5;color:#718096}
+.plan-actions button{border-color:#dce5ef;color:#173b63;border-radius:10px}
+.plan-actions .deactivate{color:#a13a3a}
+.empty-state{border-color:#cbd8e6;background:#f9fbfd;color:#718096}
+.taskbar{background:#fffffff0;border:1px solid #dfe7f0;border-radius:18px;box-shadow:0 14px 38px #07162924;backdrop-filter:blur(18px)}
+.taskbar button{color:#728198;border-radius:12px;transition:background .18s,color .18s}
+.taskbar button.active{background:linear-gradient(115deg,#0b1d35,#24517b);color:#fff;box-shadow:0 5px 13px #102b4c24}
+@media(min-width:700px){
+ body{padding:22px 28px}
+ .shell{width:min(100%,1180px)}
+ .brand{margin-bottom:18px}
+ .brand .mark{width:62px;height:62px}
+ .panel{border-radius:26px}
+ #dashboard{padding-bottom:95px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .plan-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .plan-form{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .plan-form .field.full{grid-column:1/-1}
+ .plan-form .primary{grid-column:1/-1}
+ .admin-view{padding:18px 4px 8px}
+ .taskbar{bottom:max(14px,env(safe-area-inset-bottom));width:min(calc(100% - 50px),780px);padding:8px}
+ .taskbar button{font-size:11px;padding:10px}
+}
+@media(max-width:520px){
+ body{padding:0;display:block;background:#f2f6fb}
+ .shell{width:100%;margin:0}
+ .brand{margin:0;padding:calc(13px + env(safe-area-inset-top)) 12px 13px;background:radial-gradient(circle at 90% 0,#f2c45f30,transparent 27%),linear-gradient(120deg,#071629,#173b63);text-align:left;display:flex;align-items:center;gap:12px}
+ .mark{width:45px;height:45px;min-width:45px;margin:0;border-radius:14px;font-size:24px}
+ .brand h1{color:#fff;font-size:18px}
+ .brand p{color:#d9e2ee;font-size:10px;margin-top:3px}
+ .panel{border-radius:22px 22px 0 0;padding:19px 15px 20px;min-height:calc(100svh - 74px);box-shadow:none;border:0}
+ .dashboard{margin-top:16px}
+ .dash-head{padding:12px;border-radius:14px}
+ .admin-view{padding-top:14px}
+ .stats{gap:8px}
+ .stat{padding:12px;border-radius:14px}
+ .stat b{font-size:20px}
+ .plan-form{gap:9px;padding:12px}
+ .plan-form input,.plan-form select{height:42px}
+ .taskbar{width:calc(100% - 18px);bottom:max(7px,env(safe-area-inset-bottom));border-radius:15px;padding:5px;gap:2px}
+ .taskbar button{font-size:9px;padding:8px 2px}
+ .taskbar .ico{font-size:16px}
+ #dashboard{padding-bottom:85px}
+ .foot{margin:14px 0 95px}
+}
+@media(prefers-reduced-motion:no-preference){button,.plan-card,.stat{transition:transform .18s ease,box-shadow .18s ease}button:active{transform:scale(.985)}}
 
 </style>
 </head>
