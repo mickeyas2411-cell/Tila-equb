@@ -176,6 +176,17 @@ button.primary{background:linear-gradient(115deg,#0b1d35,#173b63 70%,#24517b);co
  .taskbar button:active{transform:scale(.97)}
 }
 
+
+/* Admin permission editor */
+.permission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 0}
+.permission-grid label,.create-sub-permission{display:flex;align-items:center;gap:8px;margin:0;padding:9px 10px;border:1px solid #dfe7f0;border-radius:10px;background:#fff;color:#30445e;font-size:12px;font-weight:700}
+.permission-grid input,.create-sub-permission input{width:16px;height:16px;accent-color:#173b63}
+.permission-grid input:disabled{opacity:.45}
+.admin-edit-area{margin:0 0 14px;border-color:#d9a44188;background:linear-gradient(145deg,#fff,#f8fafd)}
+.admin-edit-area .primary{margin-top:13px}
+.create-sub-permission{margin-top:4px}
+@media(max-width:520px){.permission-grid{gap:7px}.permission-grid label{font-size:11px;padding:8px 6px}}
+
 </style>
 </head>
 <body>
@@ -228,6 +239,18 @@ button.primary{background:linear-gradient(115deg,#0b1d35,#173b63 70%,#24517b);co
           <button id="createAdminBtn" class="primary" type="submit">አዲስ Admin ፍጠር</button>
         </form>
         <div id="adminsStatus" class="status" role="status" aria-live="polite"></div>
+        <div id="adminEditArea" class="plan-card admin-edit-area" style="display:none">
+          <div class="section-head"><h3>የAdmin ፈቃዶች ማስተካከያ</h3><button id="cancelAdminEdit" class="secondary" type="button">ዝጋ</button></div>
+          <p id="editingAdminLabel" class="plan-meta"></p>
+          <div id="editPermissionChoices" class="permission-grid">
+            <label><input type="checkbox" value="overview"> Home</label><label><input type="checkbox" value="reports"> Reports</label>
+            <label><input type="checkbox" value="plans"> Equb Plans</label><label><input type="checkbox" value="members"> Members</label>
+            <label><input type="checkbox" value="payments"> Payments</label><label><input type="checkbox" value="draws"> Draws</label>
+            <label><input type="checkbox" value="settings"> Settings</label><label><input type="checkbox" value="admins" disabled> Admin Management</label>
+          </div>
+          <label class="create-sub-permission"><input id="editAdminCanCreate" type="checkbox"> Main Admin ራሱ Sub Admin እንዲፈጥር ፍቀድ</label>
+          <button id="saveAdminPermissions" class="primary" type="button">ፈቃዶቹን አስቀምጥ</button>
+        </div>
         <div id="adminList" class="plan-list"><div class="empty-state">የAdmin ዝርዝር በመጫን ላይ…</div></div></div><div id="adminProfileArea" class="plan-card" style="display:none"></div>
       </section>
       <section id="settingsView" class="admin-view"><div class="section-head"><h3>Settings · ቅንብሮች</h3></div><div class="plan-card"><div class="plan-name">የስርዓት ቅንብሮች</div><div class="plan-meta">የAdmin ደህንነት፣ ፈቃዶች፣ የስርዓት መረጃ እና የመግቢያ ቅንብሮች።</div></div></section>
@@ -340,7 +363,12 @@ form.addEventListener("submit",async e=>{
   window.currentAdmin=access.admin;
   document.getElementById("adminTitle").textContent=(roleLabels[access.admin.role]||"Admin")+" · "+(access.admin.username||"");
   form.style.display="none";document.getElementById("dashboard").style.display="block";document.getElementById("taskbar").style.display="grid";
-  document.getElementById("taskbar").querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>switchView(btn.dataset.view)));
+  document.getElementById("taskbar").querySelectorAll("button").forEach(btn=>{
+   const allowed=canOpenView(btn.dataset.view);btn.style.display=allowed?"grid":"none";
+   btn.addEventListener("click",()=>switchView(btn.dataset.view));
+  });
+  const firstAllowed=[...document.getElementById("taskbar").querySelectorAll("button")].find(btn=>canOpenView(btn.dataset.view));
+  if(firstAllowed)switchView(firstAllowed.dataset.view);
   document.getElementById("adminNav").style.display="none";
   document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>switchView(btn.dataset.view)));
   document.getElementById("refreshAdmins").addEventListener("click",loadAdmins);
@@ -386,7 +414,16 @@ form.addEventListener("submit",async e=>{
 window.__tillaAuthReady=true;
 
 
+function canOpenView(id){
+ const a=window.currentAdmin||{};
+ if(a.role==="master_admin")return true;
+ const key={overviewView:"overview",reportsView:"reports",adminsView:"admins",settingsView:"settings",plansView:"plans"}[id];
+ if(!key)return false;
+ if(key==="admins")return a.role==="main_admin"&&a.can_create_admins===true&&a.permissions?.admins===true;
+ return a.permissions?.all===true||a.permissions?.[key]===true;
+}
 function switchView(id){
+ if(!canOpenView(id))return;
  document.querySelectorAll(".admin-view").forEach(x=>x.classList.toggle("active",x.id===id));
  document.querySelectorAll("#taskbar button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
@@ -402,15 +439,21 @@ function updateAdminForm(){
  const role=roleSelect.value;
  document.getElementById("parentAdminField").style.display=role==="sub_admin"&&isMaster?"block":"none";
  document.getElementById("createSubToggle").style.display=role==="main_admin"&&isMaster?"block":"none";
+ document.querySelectorAll("#permissionChoices input").forEach(input=>{
+  const allowed=isMaster||(me.permissions?.all===true||me.permissions?.[input.value]===true);
+  input.disabled=!allowed||input.value==="admins";
+  if(!allowed||input.value==="admins")input.checked=false;
+ });
 }
+let adminsCache=[];
 async function loadAdmins(){
  const list=document.getElementById("adminList");list.innerHTML='<div class="empty-state">አድሚኖችን በማምጣት ላይ…</div>';
  try{
-  const data=await api("/admin/admins"); const rows=data.admins||[];
+  const data=await api("/admin/admins"); const rows=data.admins||[];adminsCache=rows;
   const mains=rows.filter(x=>x.role==="main_admin"&&x.is_active);
   const parent=document.getElementById("newAdminParent");parent.innerHTML=mains.map(x=>'<option value="'+x.id+'">'+safe(x.username)+' · '+safe(x.full_name)+'</option>').join("");
   if(!rows.length){list.innerHTML='<div class="empty-state">ከMaster Admin በታች የተፈጠረ Admin የለም።</div>';return}
-  list.innerHTML=rows.map(x=>'<article class="plan-card"><div class="plan-top"><div><div class="plan-name">'+safe(x.username)+' · '+safe(x.full_name)+'</div><div class="plan-meta">'+safe(x.email)+'<br>'+({main_admin:"Main Admin",sub_admin:"Sub Admin"}[x.role]||safe(x.role))+'</div></div><span class="plan-status '+(x.is_active?"":"off")+'">'+(x.is_active?"ንቁ":"ታግዷል")+'</span></div><div class="plan-values"><span class="plan-chip">'+(x.can_create_admins?"Sub Admin መፍጠር ይችላል":"የመፍጠር ፈቃድ የለውም")+'</span><span class="plan-chip">'+Object.keys(x.permissions||{}).filter(k=>x.permissions[k]).length+' ፈቃዶች</span></div><div class="plan-actions"><button type="button" data-toggle-admin="'+x.id+'" data-active="'+x.is_active+'">'+(x.is_active?"አግድ":"አንቃ")+'</button></div></article>').join("");
+  list.innerHTML=rows.map(x=>'<article class="plan-card"><div class="plan-top"><div><div class="plan-name">'+safe(x.username)+' · '+safe(x.full_name)+'</div><div class="plan-meta">'+safe(x.email)+'<br>'+({main_admin:"Main Admin",sub_admin:"Sub Admin"}[x.role]||safe(x.role))+'</div></div><span class="plan-status '+(x.is_active?"":"off")+'">'+(x.is_active?"ንቁ":"ታግዷል")+'</span></div><div class="plan-values"><span class="plan-chip">'+(x.can_create_admins?"Sub Admin መፍጠር ይችላል":"የመፍጠር ፈቃድ የለውም")+'</span><span class="plan-chip">'+Object.keys(x.permissions||{}).filter(k=>x.permissions[k]).length+' ፈቃዶች</span></div><div class="plan-actions">'+(window.currentAdmin?.role==="master_admin"?'<button type="button" data-edit-admin="'+x.id+'">ፈቃድ አስተካክል</button>':'')+'<button type="button" data-toggle-admin="'+x.id+'" data-active="'+x.is_active+'">'+(x.is_active?"አግድ":"አንቃ")+'</button></div></article>').join("");
  }catch(err){list.innerHTML='<div class="empty-state">'+safe(err.message)+'</div>'}
 }
 async function createAdmin(e){
@@ -430,18 +473,41 @@ async function createAdmin(e){
   await auth.signOut();
   const back=await auth.signIn.email({email:currentAuthEmail,password:currentAuthPassword});
   if(back.error)throw new Error("Admin ተፈጥሯል፤ ግን ወደ አስተዳዳሪ መለያዎ መመለስ አልተቻለም። እንደገና ይግቡ።");
-  const restoredToken=await auth.token();
-  if(restoredToken.error||!restoredToken.data?.token)throw new Error("የAdmin JWT ቶክን መመለስ አልተቻለም።");
-  adminBearer=restoredToken.data.token;
+  const restoredToken=await neonAuth.getJWTToken();
+  if(!restoredToken)throw new Error("የAdmin JWT ቶክን መመለስ አልተቻለም።");
+  adminBearer=restoredToken;
   document.getElementById("adminForm").reset();updateAdminForm();await loadAdmins();
   adminMessage("አዲሱ "+(role==="main_admin"?"Main Admin":"Sub Admin")+" ተፈጥሯል። የኢሜይል ማረጋገጫ ካስፈለገ ኢሜይሉን ያረጋግጥ።","success");
  }catch(err){adminMessage(err.message||"Admin መፍጠር አልተሳካም።","error");}
  finally{btn.disabled=false}
 }
 document.getElementById("adminList").addEventListener("click",async e=>{
+ const edit=e.target.closest("[data-edit-admin]");
+ if(edit){
+  const row=adminsCache.find(x=>x.id===edit.dataset.editAdmin);if(!row)return;
+  window.editingAdminId=row.id;
+  document.getElementById("editingAdminLabel").textContent=row.username+" · "+row.full_name+" · "+row.role;
+  document.querySelectorAll("#editPermissionChoices input").forEach(input=>input.checked=row.permissions?.[input.value]===true);
+  document.getElementById("editAdminCanCreate").checked=row.can_create_admins===true;
+  document.getElementById("editAdminCanCreate").parentElement.style.display=row.role==="main_admin"?"flex":"none";
+  document.getElementById("adminEditArea").style.display="block";
+  document.getElementById("adminEditArea").scrollIntoView({behavior:"smooth",block:"start"});return;
+ }
  const b=e.target.closest("[data-toggle-admin]");if(!b)return;
  try{await api("/admin/admins/"+b.dataset.toggleAdmin,{method:"PATCH",body:JSON.stringify({is_active:b.dataset.active!=="true"})});await loadAdmins();adminMessage("የAdmin ሁኔታ ተቀይሯል።","success")}
  catch(err){adminMessage(err.message,"error")}
+});
+document.getElementById("cancelAdminEdit").addEventListener("click",()=>{document.getElementById("adminEditArea").style.display="none";window.editingAdminId=null});
+document.getElementById("saveAdminPermissions").addEventListener("click",async()=>{
+ const id=window.editingAdminId;if(!id)return;
+ const btn=document.getElementById("saveAdminPermissions");btn.disabled=true;
+ const permissions={};document.querySelectorAll("#editPermissionChoices input").forEach(input=>permissions[input.value]=input.checked);
+ const row=adminsCache.find(x=>x.id===id);
+ try{
+  await api("/admin/admins/"+id,{method:"PATCH",body:JSON.stringify({permissions,can_create_admins:row?.role==="main_admin"?document.getElementById("editAdminCanCreate").checked:false})});
+  document.getElementById("adminEditArea").style.display="none";window.editingAdminId=null;await loadAdmins();adminMessage("የAdmin ፈቃዶች በተሳካ ሁኔታ ተዘምነዋል።","success");
+ }catch(err){adminMessage(err.message||"ፈቃዶቹን ማዘመን አልተቻለም።","error")}
+ finally{btn.disabled=false}
 });
 let plansCache=[];
 const api=async(path,options={})=>{
