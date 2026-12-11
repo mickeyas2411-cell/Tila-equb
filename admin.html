@@ -246,7 +246,7 @@ button.primary{background:linear-gradient(115deg,#0b1d35,#173b63 70%,#24517b);co
             <label><input type="checkbox" value="overview"> Home</label><label><input type="checkbox" value="reports"> Reports</label>
             <label><input type="checkbox" value="plans"> Equb Plans</label><label><input type="checkbox" value="members"> Members</label>
             <label><input type="checkbox" value="payments"> Payments</label><label><input type="checkbox" value="draws"> Draws</label>
-            <label><input type="checkbox" value="settings"> Settings</label><label><input type="checkbox" value="admins" disabled> Admin Management</label>
+            <label><input type="checkbox" value="settings"> Settings</label><label><input type="checkbox" value="admins"> Admin Management</label>
           </div>
           <label class="create-sub-permission"><input id="editAdminCanCreate" type="checkbox"> Main Admin ራሱ Sub Admin እንዲፈጥር ፍቀድ</label>
           <button id="saveAdminPermissions" class="primary" type="button">ፈቃዶቹን አስቀምጥ</button>
@@ -420,6 +420,7 @@ function canOpenView(id){
  const key={overviewView:"overview",reportsView:"reports",adminsView:"admins",settingsView:"settings",plansView:"plans"}[id];
  if(!key)return false;
  if(key==="admins")return a.role==="main_admin"&&a.can_create_admins===true&&a.permissions?.admins===true;
+ if(key==="overview")return a.permissions?.all===true||a.permissions?.overview===true||a.permissions?.plans===true;
  return a.permissions?.all===true||a.permissions?.[key]===true;
 }
 function switchView(id){
@@ -441,8 +442,8 @@ function updateAdminForm(){
  document.getElementById("createSubToggle").style.display=role==="main_admin"&&isMaster?"block":"none";
  document.querySelectorAll("#permissionChoices input").forEach(input=>{
   const allowed=isMaster||(me.permissions?.all===true||me.permissions?.[input.value]===true);
-  input.disabled=!allowed||input.value==="admins";
-  if(!allowed||input.value==="admins")input.checked=false;
+  input.disabled=!allowed||(input.value==="admins"&&!isMaster);
+  if(!allowed||(input.value==="admins"&&!isMaster))input.checked=false;
  });
 }
 let adminsCache=[];
@@ -487,7 +488,7 @@ document.getElementById("adminList").addEventListener("click",async e=>{
   const row=adminsCache.find(x=>x.id===edit.dataset.editAdmin);if(!row)return;
   window.editingAdminId=row.id;
   document.getElementById("editingAdminLabel").textContent=row.username+" · "+row.full_name+" · "+row.role;
-  document.querySelectorAll("#editPermissionChoices input").forEach(input=>input.checked=row.permissions?.[input.value]===true);
+  document.querySelectorAll("#editPermissionChoices input").forEach(input=>{input.disabled=input.value==="admins"&&row.role!=="main_admin";input.checked=input.disabled?false:row.permissions?.[input.value]===true;});
   document.getElementById("editAdminCanCreate").checked=row.can_create_admins===true;
   document.getElementById("editAdminCanCreate").parentElement.style.display=row.role==="main_admin"?"flex":"none";
   document.getElementById("adminEditArea").style.display="block";
