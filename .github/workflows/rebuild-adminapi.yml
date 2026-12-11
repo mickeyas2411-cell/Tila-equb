@@ -1,0 +1,40 @@
+name: Rebuild Tilla Admin API bundle
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'adminapi/**'
+      - '.github/workflows/rebuild-adminapi.yml'
+permissions:
+  contents: write
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        working-directory: adminapi
+        run: npm install --no-audit --no-fund
+      - name: Bundle function
+        working-directory: adminapi
+        run: |
+          npx esbuild index.js --bundle --platform=node --target=node24 --format=esm --outfile=dist/index.mjs --external:pg-native
+          cd dist
+          zip -q ../adminapi.zip index.mjs
+          cd ..
+          base64 -w 0 adminapi.zip > adminapi.bundle.zip.b64
+      - name: Publish bundle branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan adminapi-build
+          git rm -rf . >/dev/null 2>&1 || true
+          cp adminapi/adminapi.bundle.zip.b64 /tmp/adminapi.bundle.zip.b64
+          mkdir -p deploy
+          cp /tmp/adminapi.bundle.zip.b64 deploy/adminapi.bundle.zip.b64
+          git add deploy/adminapi.bundle.zip.b64
+          git commit -m "Rebuild Tilla Admin API deployment bundle"
+          git push --force origin HEAD:adminapi-build
