@@ -12,7 +12,7 @@ body{min-height:100svh;display:grid;place-items:center;padding:22px;background:r
 .shell{width:min(100%,430px)}.brand{text-align:center;margin-bottom:25px}.mark{width:62px;height:62px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(145deg,var(--wine),#2d0918);display:grid;place-items:center;color:var(--gold2);font-family:Georgia,serif;font-size:30px;box-shadow:0 12px 30px #4b102633;border:1px solid #d7ad5577}.brand h1{margin:0;color:var(--wine);font-size:24px;letter-spacing:.2px}.brand p{margin:6px 0 0;color:var(--muted);font-size:13px}
 .panel{background:#fffdfa;border:1px solid #eadfdf;border-radius:24px;padding:27px;box-shadow:0 24px 70px #4b102614}.eyebrow{font-size:11px;letter-spacing:2px;color:#a77b32;font-weight:800;text-transform:uppercase}.panel h2{font-size:22px;color:var(--wine);margin:7px 0 5px}.sub{font-size:13px;color:var(--muted);margin:0 0 22px;line-height:1.7}
 label{display:block;font-size:12px;font-weight:700;color:#583746;margin:14px 0 7px}input{width:100%;height:49px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;font:inherit;font-size:14px;outline:none}input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d7ad5526}.pass-wrap{position:relative}.pass-wrap input{padding-right:58px}.toggle{position:absolute;right:9px;top:7px;height:35px;border:0;background:#f7f0e7;color:var(--wine);border-radius:9px;padding:0 10px;font-size:11px;font-weight:700}
-button.primary{width:100%;height:50px;border:0;border-radius:13px;margin-top:22px;background:linear-gradient(110deg,var(--wine),var(--wine2));color:#fff;font-size:14px;font-weight:800;box-shadow:0 9px 20px #4b102626}button:disabled{opacity:.6}.status{display:none;margin-top:15px;border-radius:12px;padding:12px;font-size:12px;line-height:1.6}.status.show{display:block}.status.error{background:#fff0ef;color:#a22b35}.status.info{background:#f6f0e5;color:#674a18}.status.success{background:#edf8f1;color:#246444}.secure{display:flex;justify-content:center;align-items:center;gap:7px;color:#927d84;font-size:11px;margin-top:18px}.foot{text-align:center;color:#9a858c;font-size:11px;margin-top:22px}.foot b{color:#86612a}
+button.primary{width:100%;height:50px;border:0;border-radius:13px;margin-top:22px;background:linear-gradient(110deg,var(--wine),var(--wine2));color:#fff;font-size:14px;font-weight:800;box-shadow:0 9px 20px #4b102626}button:disabled{opacity:.6}.status{display:none;margin-top:15px;border-radius:12px;padding:12px;font-size:12px;line-height:1.6}.status.show{display:block}.status.error{background:#fff0ef;color:#a22b35}.status.info{background:#f6f0e5;color:#674a18}.status.success{background:#edf8f1;color:#246444}.secure{display:flex;justify-content:center;align-items:center;gap:7px;color:#927d84;font-size:11px;margin-top:18px}.foot{text-align:center;color:#9a858c;font-size:11px;margin-top:22px}.foot b{color:#86612a}.dashboard{display:none;margin-top:18px}.dash-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.dash-head strong{color:var(--wine);font-size:14px}.signout{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;color:var(--wine);font-weight:700;font-size:11px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;color:var(--wine);font-size:22px;margin-top:5px;font-variant-numeric:tabular-nums}.dash-note{color:var(--muted);font-size:11px;line-height:1.6;margin-top:14px}
 </style>
 </head>
 <body>
@@ -31,6 +31,7 @@ button.primary{width:100%;height:50px;border:0;border-radius:13px;margin-top:22p
       <button type="button" id="forgot" style="width:100%;margin-top:12px;border:0;background:transparent;color:#86612a;font-weight:700;padding:9px">የይለፍ ቃል ማዘጋጀት / መቀየር</button>
     </form>
     <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="dashboard" class="dashboard"><div class="dash-head"><strong id="adminTitle">Master Admin Dashboard</strong><button id="signout" class="signout" type="button">ውጣ</button></div><div id="stats" class="stats"></div><p class="dash-note">ይህ የመጀመሪያ የአስተዳደር ማጠቃለያ ነው። የአባላት፣ ክፍያ፣ ዕጣ እና የአድሚን አስተዳደር ዝርዝር ገጾች በቀጣይ ይጨመራሉ።</p></div>
     <div class="secure">♢ የተጠበቀ መግቢያ · Secure authentication</div>
   </section>
   <footer class="foot">Powered by <b>Kodov Softwares</b></footer>
@@ -84,7 +85,15 @@ form.addEventListener("submit",async e=>{
   const access=await response.json();
   if(!response.ok) throw new Error(access.error==="admin_access_denied"?"ይህ መለያ የAdmin ፈቃድ የለውም።": "የAdmin ፈቃድ ማረጋገጫ አልተሳካም።");
   if(access.admin?.role!=="master_admin") throw new Error("የMaster Admin ፈቃድ አልተገኘም።");
-  show("የMaster Admin መለያ እና የBackend ፈቃድ በትክክል ተረጋግጠዋል። የአስተዳደር ዳሽቦርዱ ቀጣይ የስራ ደረጃ ነው።","success");
+  const overviewResponse=await fetch("https://br-gentle-shape-bg8nznul-adminapi.compute.c-9.eu-central-1.aws.neon.tech/admin/overview",{headers:{Authorization:"Bearer "+bearer}});
+  const overview=await overviewResponse.json();
+  if(!overviewResponse.ok) throw new Error("የዳሽቦርድ መረጃን ማምጣት አልተቻለም።");
+  const labels=[["members_total","ጠቅላላ አባላት"],["members_active","ንቁ አባላት"],["plans_total","የእቁብ ዕቅዶች"],["groups_total","የእቁብ ቡድኖች"],["memberships_active","ንቁ ተሳትፎዎች"],["payments_pending","በመጠባበቅ ላይ ክፍያዎች"],["payments_verified_total","የተረጋገጡ ክፍያዎች (ብር)"],["expenses_total","ጠቅላላ ወጪ (ብር)"],["draws_total","የተካሄዱ ዕጣዎች"]];
+  document.getElementById("stats").innerHTML=labels.map(([key,label])=>'<div class="stat"><span>'+label+'</span><b>'+Number(overview.stats[key]||0).toLocaleString("en-US",{maximumFractionDigits:2})+'</b></div>').join("");
+  document.getElementById("adminTitle").textContent="Master Admin · "+(access.admin.username||"");
+  form.style.display="none";document.getElementById("dashboard").style.display="block";
+  show("የMaster Admin መለያ እና የBackend ፈቃድ ተረጋግጠዋል።","success");
+  document.getElementById("signout").addEventListener("click",async()=>{await auth.signOut();window.location.reload()},{once:true});
  }catch(err){show(err.message||"ስህተት ተፈጥሯል። እንደገና ይሞክሩ።","error")}
  finally{submit.disabled=false;submit.textContent="ደህንነቱ በተጠበቀ ሁኔታ ግባ"}
 });
