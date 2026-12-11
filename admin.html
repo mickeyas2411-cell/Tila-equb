@@ -136,8 +136,9 @@ document.addEventListener("submit",function(e){
 },true);
 </script>
 <script type="module">
-import { createAuthClient } from "https://esm.sh/@neon/auth";
-const auth = createAuthClient("https://ep-empty-unit-bgdbm2by.neonauth.c-9.eu-central-1.aws.neon.tech/tilla_equb/auth");
+import { createInternalNeonAuth } from "https://esm.sh/@neon/auth";
+const neonAuth = createInternalNeonAuth("https://ep-empty-unit-bgdbm2by.neonauth.c-9.eu-central-1.aws.neon.tech/tilla_equb/auth");
+const auth = neonAuth.adapter;
 const form=document.getElementById("login"), submit=document.getElementById("submit"), statusBox=document.getElementById("status");
 const show=(message,type="info")=>{statusBox.textContent=message;statusBox.className="status show "+type};
 const masterEmail="menfesu12345@gmail.com";
@@ -188,11 +189,9 @@ form.addEventListener("submit",async e=>{
   if(result.error) throw new Error(result.error.message||"መግባት አልተሳካም።");
   const session=await auth.getSession();
   if(session.error||!session.data?.user) throw new Error("የመግቢያ ማረጋገጫው አልተሳካም። እንደገና ይሞክሩ።");
-  const tokenResult=await auth.token();
-  if(tokenResult.error) throw new Error("JWT ማውጣት አልተሳካም: "+(tokenResult.error.message||"Neon Auth error"));
-  const bearer=tokenResult.data?.token;
+  const bearer=await neonAuth.getJWTToken();
   adminBearer=bearer||null;
-  if(!bearer) throw new Error("የNeon Auth JWT ቶክን አልተገኘም። እባክዎ ውጣ ብለው እንደገና ይግቡ።");
+  if(!bearer) throw new Error("Neon Auth JWT አልተመለሰም። የLogin ሂደቱን እንደገና ይሞክሩ።");
   const response=await fetch("https://br-gentle-shape-bg8nznul-adminapi.compute.c-9.eu-central-1.aws.neon.tech/admin/me",{headers:{Authorization:"Bearer "+bearer}});
   const access=await response.json();
   if(!response.ok) throw new Error(access.error==="admin_access_denied"?"ይህ መለያ የAdmin ፈቃድ የለውም።": "የAdmin ፈቃድ ማረጋገጫ አልተሳካም።");
