@@ -82,6 +82,77 @@ export default {
         }});
       }
 
+      if (path === "/admin/admins" && request.method === "GET") {
+        if (admin.role !== "master_admin" && !(admin.role === "main_admin" && admin.can_create_admins && hasPermission(admin, "admins"))) return json({ error: "Permission denied" }, 403);
+        const params = admin.role === "master_admin" ? [] : [admin.id];
+        const where = admin.role === "master_admin" ? "" : "WHERE parent_admin_id=$1";
+        const result = await pool.query(
+          "SELECT id,username,full_name,email,role,is_active,parent_admin_id,can_create_admins,permissions,created_at FROM admin_users " + where + " ORDER BY created_at DESC",
+          params
+        );
+        return json({ admins: result.rows });
+      }
+
+      if (path === "/admin/admins" && request.method === "POST") {
+        const body = await request.json();
+        const canManage = admin.role === "master_admin" || (admin.role === "main_admin" && admin.can_create_admins && hasPermission(admin, "admins"));
+        if (!canManage) return json({ error: "Permission denied" }, 403);
+        const { auth_user_id, username, full_name, email, role, permissions, can_create_admins } = body;
+        if (![auth_user_id,username,full_name,email].every(v => typeof v === "string" && v.trim()) ||
+            !["main_admin","sub_admin"].includes(role)) return json({ error: "Invalid admin fields" }, 400);
+        if (admin.role === "main_admin" && role !== "sub_admin") return json({ error: "Main Admin can only create Sub Admin" }, 403);
+        let parentId = null;
+        if (role === "main_admin") {
+          if (admin.role !== "master_admin") return json({ error: "Only Master Admin can create Main Admin" }, 403);
+          parentId = admin.id;
+        } else if (admin.role === "main_admin") {
+          parentId = admin.id;
+        } else if (body.parent_admin_id) {
+          const parent = await pool.query("SELECT id,role FROM admin_users WHERE id=$1 AND is_active=true",[body.parent_admin_id]);
+          if (!parent.rowCount || parent.rows[0].role !== "main_admin") return json({ error: "Choose an active Main Admin" }, 400);
+          parentId = parent.rows[0].id;
+        }
+        const allowedKeys = ["overview","plans","members","payments","draws","reports","admins","settings"];
+        const requested = permissions && typeof permissions === "object" && !Array.isArray(permissions) ? permissions : {};
+        const cleanPermissions = {};
+        for (const key of allowedKeys) cleanPermissions[key] = requested[key] === true;
+        if (admin.role === "main_admin") {
+          for (const key of allowedKeys) if (cleanPermissions[key] && !hasPermission(admin,key)) return json({ error: "Cannot grant a permission you do not have" }, 403);
+          cleanPermissions.admins = false;
+        }
+        const result = await pool.query(
+          "INSERT INTO admin_users (auth_user_id,username,full_name,email,role,is_active,parent_admin_id,can_create_admins,permissions) VALUES ($1,$2,$3,$4,$5,true,$6,$7,$8::jsonb) RETURNING id,username,full_name,email,role,is_active,parent_admin_id,can_create_admins,permissions,created_at",
+          [auth_user_id.trim(),username.trim(),full_name.trim(),email.trim().toLowerCase(),role,parentId,admin.role==="master_admin" && role==="main_admin" && can_create_admins===true,JSON.stringify(cleanPermissions)]
+        );
+        await pool.query("INSERT INTO audit_logs (actor_admin_id,action,entity_type,entity_id,details) VALUES ($1,'admin_created','admin_user',$2,$3::jsonb)",[admin.id,result.rows[0].id,JSON.stringify({username:username.trim(),role})]);
+        return json({ admin: result.rows[0] }, 201);
+      }
+
+      const adminMatch = path.match(/^\/admin\/admins\/([0-9a-f-]{36})$/i);
+      if (adminMatch && request.method === "PATCH") {
+        const target = await pool.query("SELECT id,role,parent_admin_id FROM admin_users WHERE id=$1",[adminMatch[1]]);
+        if (!target.rowCount) return json({ error: "Admin not found" }, 404);
+        const row = target.rows[0];
+        const isMaster = admin.role === "master_admin";
+        const managesChild = admin.role === "main_admin" && admin.can_create_admins && hasPermission(admin,"admins") && row.role === "sub_admin" && row.parent_admin_id === admin.id;
+        if (!isMaster && !managesChild) return json({ error: "Permission denied" }, 403);
+        if (row.role === "master_admin") return json({ error: "Master Admin cannot be changed here" }, 403);
+        const body = await request.json();
+        const sets = [], vals = [];
+        if (typeof body.is_active === "boolean") { vals.push(body.is_active); sets.push("is_active=$"+vals.length); }
+        if (isMaster && typeof body.can_create_admins === "boolean" && row.role === "main_admin") { vals.push(body.can_create_admins); sets.push("can_create_admins=$"+vals.length); }
+        if (isMaster && body.permissions && typeof body.permissions === "object" && !Array.isArray(body.permissions)) {
+          const keys=["overview","plans","members","payments","draws","reports","admins","settings"];
+          const clean={}; for (const key of keys) clean[key]=body.permissions[key]===true;
+          vals.push(JSON.stringify(clean)); sets.push("permissions=$"+vals.length+"::jsonb");
+        }
+        if (!sets.length) return json({ error: "No permitted changes supplied" }, 400);
+        vals.push(adminMatch[1]);
+        const updated=await pool.query("UPDATE admin_users SET "+sets.join(", ")+",updated_at=now() WHERE id=$"+vals.length+" RETURNING id,username,full_name,email,role,is_active,parent_admin_id,can_create_admins,permissions",vals);
+        await pool.query("INSERT INTO audit_logs (actor_admin_id,action,entity_type,entity_id,details) VALUES ($1,'admin_updated','admin_user',$2,$3::jsonb)",[admin.id,adminMatch[1],JSON.stringify({fields:Object.keys(body)})]);
+        return json({ admin: updated.rows[0] });
+      }
+
       if (path === "/admin/overview" && request.method === "GET") {
         if (!hasPermission(admin, "overview")) return json({ error: "Permission denied" }, 403);
         const result = await pool.query(
