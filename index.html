@@ -180,11 +180,17 @@ html,body{background:#E9EEF5}
 #signup .auth h1{margin-top:25px}
 #signup .field{margin-bottom:1px}
 #signup .primary{margin-top:18px}
+
+/* App-first guest browsing */
+#home .home-header .user-row h3{font-size:14px}
+.guest-note{margin-top:8px;color:#f8dda0;font-size:10px}
+#profile .profile-head{padding:22px;text-align:center}
+#profile .profile-head p{margin-top:6px}
 </style>
 </head>
 <body>
 <div class="app">
-<section id="splash" class="screen active"><div class="splash">
+<section id="splash" class="screen"><div class="splash">
  <div class="decor-ring"></div><div class="decor-ring two"></div>
  <div class="logo"><div class="logo-inner"><span class="logo-dot"></span></div></div>
  <h1>Tilla Equb</h1><div class="amh">ጥላ እቁብ</div>
@@ -194,7 +200,7 @@ html,body{background:#E9EEF5}
 </div></section>
 
 <section id="login" class="screen auth">
- <button class="auth-back" onclick="go('splash')">‹</button>
+ <button class="auth-back" onclick="go('home')">‹</button>
  <div class="auth-brand"><div class="auth-brand-icon">T</div><div><h2>Tilla Equb</h2><div style="color:var(--gold-dark);font-weight:800">ጥላ እቁብ</div></div></div>
  <div class="auth-switch"><button class="selected" onclick="go('login')">ግባ / Login</button><button onclick="go('signup')">አዲስ አባል / Sign Up</button></div>
  <h1>እንኳን ደህና መጡ</h1><p>ነባር አባላት ለመግባት የስልክ ቁጥራቸውን ያስገቡ።</p>
@@ -225,7 +231,7 @@ html,body{background:#E9EEF5}
  <button class="primary" style="margin-top:22px" onclick="verifyDemoOTP()">ወደ መተግበሪያው ግባ</button>
 </section>
 
-<section id="home" class="screen">
+<section id="home" class="screen active">
  <div class="home-header"><div class="user-row"><div class="avatar">M</div><div><h3>ሰላም፣ Mickeyas 👋</h3><small>የTilla Equb አባል</small></div><button class="bell" style="margin-left:auto" onclick="toast('ምንም አዲስ ማሳወቂያ የለም')">♧</button></div></div>
  <div class="home-body">
   <div class="id-mini card" onclick="go('digitalId')"><div class="id-icon">▣</div><div><h4>Tilla Equb Member ID</h4><p>TE-2026-004581</p></div><div class="verified">MEMBER</div></div>
@@ -324,7 +330,8 @@ html,body{background:#E9EEF5}
 </div></section>
 
 <section id="profile" class="screen"><div class="topbar"><button class="back" onclick="go('home')">‹</button><h2>የእኔ ፕሮፋይል</h2></div><div class="page">
- <div class="profile-head card"><div class="big-avatar">M</div><h3>Mickeyas Minda</h3><p>+251 9•• ••• •••</p><div style="margin-top:10px"><span class="pill">TILLA EQUB MEMBER</span></div></div>
+ <div class="profile-head card"><div class="big-avatar">T</div><h3>እንግዳ ተጠቃሚ</h3><p>እቁቦችን ይመልከቱ፤ ለመቀላቀል ይመዝገቡ።</p><div style="margin-top:10px"><span class="pill">GUEST ACCESS</span></div></div>
+ <div class="row" style="margin:14px 0"><button class="primary grow" onclick="go('signup')">አዲስ አባል ሁን</button><button class="primary grow" style="background:#fff;color:#173B63;border:1px solid #dce5ef;box-shadow:none" onclick="go('login')">ግባ</button></div>
  <div class="menu card">
   <button onclick="toast('የግል መረጃ ከBackend ጋር ይገናኛል')"><span class="mi">○</span><b>የግል መረጃ</b>›</button>
   <button onclick="go('digitalId')"><span class="mi">▣</span><b>የአባልነት መታወቂያ</b>›</button>
@@ -332,7 +339,7 @@ html,body{background:#E9EEF5}
   <button onclick="toast('የደህንነት ባህሪያት ከBackend ጋር ይገናኛሉ')"><span class="mi">♢</span><b>ደህንነትና ግላዊነት</b>›</button>
   <button onclick="toast('የማሳወቂያ ቅንብሮች')"><span class="mi">♧</span><b>ማሳወቂያዎች</b>›</button>
  </div>
- <button class="primary" style="margin-top:15px;background:#fff;color:var(--danger);border:1px solid #edd5d8;box-shadow:none" onclick="go('splash')">ውጣ</button>
+ <button class="primary" style="margin-top:15px;background:#fff;color:var(--danger);border:1px solid #edd5d8;box-shadow:none" onclick="go('home')">ወደ መነሻ ተመለስ</button>
 </div></section>
 
 <div id="toast" class="toast"></div>
@@ -345,7 +352,7 @@ function startRegistration(){const name=document.getElementById('signupName').va
 function sendOTP(){const p=document.getElementById('phone').value.replace(/\D/g,'');if(p.length!==9||!p.startsWith('9')){toast('ትክክለኛ 9 አሃዝ የስልክ ቁጥር ያስገቡ');return}document.getElementById('otpPhone').textContent='+251 '+p;go('otp')}
 const otpInputs=[...document.querySelectorAll('.otp')];
 otpInputs.forEach((input,i)=>{input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,1);if(input.value&&otpInputs[i+1])otpInputs[i+1].focus()});input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&otpInputs[i-1])otpInputs[i-1].focus()})});
-function verifyDemoOTP(){if(otpInputs.some(i=>!i.value)){toast('6 አሃዝ ኮዱን ያስገቡ');return}if(window.pendingMember){toast('Demo ምዝገባ ተጠናቋል፤ አባልነት ከBackend ጋር ይመዘገባል');window.pendingMember=null}else{toast('Demo sign-in · እውነተኛ OTP አልተረጋገጠም')}setTimeout(()=>go('home'),500)}
+function verifyDemoOTP(){if(otpInputs.some(i=>!i.value)){toast('6 አሃዝ ኮዱን ያስገቡ');return}if(window.pendingMember){toast('Demo ምዝገባ ተጠናቋል፤ እውነተኛ አባልነት ለመመዝገብ Backend ያስፈልጋል');window.demoMember=window.pendingMember;window.pendingMember=null}else{toast('Demo sign-in · እውነተኛ OTP አልተረጋገጠም')}setTimeout(()=>{go('home');if(window.pendingJoin){toast('የእቁብ መቀላቀል ጥያቄ ከBackend ጋር ይላካል');window.pendingJoin=null}},500)}
 const groups=[
  {name:'Bole Equb',area:'Bole • Addis Ababa',amount:'100 Br',frequency:'የቀን',members:12},
  {name:'Ayat Equb',area:'Ayat • Addis Ababa',amount:'200 Br',frequency:'የቀን',members:15},
@@ -358,7 +365,7 @@ let selectedFrequency='ሁሉም';
 function renderGroups(){const q=(document.getElementById('groupSearch')?.value||'').toLowerCase();const list=groups.filter(g=>(selectedFrequency==='ሁሉም'||g.frequency===selectedFrequency)&&(g.name+' '+g.area).toLowerCase().includes(q));document.getElementById('groupList').innerHTML=list.length?list.map((g,i)=>`<div class="group card"><div class="group-icon">👥</div><div class="group-info"><h4>${g.name}</h4><p>${g.area}</p><p>${g.amount} / ${g.frequency} · ${g.members} አባላት</p></div><button class="join" onclick="joinGroup(this)">ጠይቅ</button></div>`).join(''):'<div class="empty">የተመረጠው አይነት እቁብ አልተገኘም።</div>'}
 function filterGroups(){renderGroups()}
 function setRegularType(type,button){selectedFrequency=type;document.querySelectorAll('#regularTabs button').forEach(b=>b.classList.remove('on'));button.classList.add('on');renderGroups()}
-function joinGroup(button){button.textContent='ተጠይቋል';button.disabled=true;button.style.background='#d9a441';button.style.color='#102B4C';toast('የመቀላቀል ጥያቄ የDemo ማሳያ ነው')}
+function joinGroup(button){window.pendingJoin={label:button.dataset.group||button.closest('.group-card')?.querySelector('h3')?.textContent||'የተመረጠው እቁብ'};toast('ለመቀላቀል እባክዎ ይመዝገቡ');go('signup')}
 function openPackage(title,amount,daily,payout,total){document.getElementById('packageTitle').textContent=title;document.getElementById('packageAmount').textContent=amount;document.getElementById('packageDaily').textContent=daily;document.getElementById('packagePayout').textContent=payout;document.getElementById('packageTotal').textContent=total;go('packageDetails')}
 function openItem(title,description){document.getElementById('itemTitle').textContent=title;document.getElementById('itemDescription').textContent=description;go('itemDetails')}
 let rotation=0,drawing=false;
