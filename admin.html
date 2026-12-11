@@ -145,6 +145,37 @@ button.primary{background:linear-gradient(115deg,#0b1d35,#173b63 70%,#24517b);co
 }
 @media(prefers-reduced-motion:no-preference){button,.plan-card,.stat{transition:transform .18s ease,box-shadow .18s ease}button:active{transform:scale(.985)}}
 
+
+/* TILLA EQUb ADMIN · fixed bottom navigation, scrollable workspace, refined watermark */
+.panel{position:relative;isolation:isolate;overflow:hidden}
+.panel::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(circle at 92% 12%,#d9a44118 0,transparent 25%),radial-gradient(circle at 4% 88%,#173b630d 0,transparent 30%)}
+.panel::after{content:"ጥ";position:absolute;z-index:0;pointer-events:none;right:clamp(8px,4vw,42px);bottom:clamp(70px,12vh,130px);font-family:Georgia,"Noto Serif Ethiopic",serif;font-size:clamp(150px,25vw,290px);font-weight:900;line-height:1;color:#173b6308;text-shadow:2px 2px 0 #d9a4410a;transform:rotate(-9deg)}
+.panel>*{position:relative;z-index:1}
+#dashboard{max-height:calc(100svh - 205px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d9a44166 transparent;padding:0 3px 108px 0;scroll-padding-bottom:110px;-webkit-overflow-scrolling:touch}
+#dashboard::-webkit-scrollbar{width:5px}
+#dashboard::-webkit-scrollbar-thumb{background:#d9a44166;border-radius:20px}
+.taskbar{position:fixed!important;z-index:100;left:50%!important;right:auto!important;bottom:max(8px,env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(calc(100% - 22px),820px)!important;min-height:66px;padding:7px 9px!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:linear-gradient(135deg,#fffffffa,#f7f9fcf5)!important;border:1px solid #d9a44180!important;box-shadow:0 12px 34px #07162930,0 2px 8px #d9a44118!important;backdrop-filter:blur(22px) saturate(1.3)}
+.taskbar button{min-height:48px;align-content:center;font-size:10px;letter-spacing:.15px}
+.taskbar button.active{background:linear-gradient(135deg,#0b1d35,#24517b)!important;box-shadow:inset 0 1px #ffffff35,0 5px 13px #102b4c25}
+@media(min-width:700px){
+ #dashboard{max-height:calc(100svh - 190px);padding-bottom:112px}
+ .taskbar{bottom:max(12px,env(safe-area-inset-bottom))!important}
+}
+@media(max-width:699px){
+ body{height:100svh;min-height:100svh;overflow:hidden}
+ .shell{height:100svh;min-height:100svh;display:flex;flex-direction:column}
+ .brand{flex:0 0 auto}
+ .panel{flex:1 1 auto;min-height:0;height:calc(100svh - 74px);overflow:hidden;border-radius:22px 22px 0 0}
+ #dashboard{max-height:calc(100svh - 190px);padding:0 2px 112px 0}
+ .taskbar{bottom:max(7px,env(safe-area-inset-bottom))!important;width:calc(100% - 18px)!important;min-height:64px}
+ .taskbar button{font-size:9px;padding:7px 2px}
+ .foot{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .taskbar button{transition:background .2s ease,color .2s ease,transform .2s ease}
+ .taskbar button:active{transform:scale(.97)}
+}
+
 </style>
 </head>
 <body>
