@@ -23,11 +23,12 @@ button.primary{width:100%;height:50px;border:0;border-radius:13px;margin-top:22p
     <h2>ወደ Admin ይግቡ</h2>
     <p class="sub">የተፈቀደላቸው አስተዳዳሪዎች ብቻ ይህን ስርዓት መጠቀም ይችላሉ።</p>
     <form id="login">
-      <label for="email">ኢሜይል</label>
-      <input id="email" type="email" autocomplete="username" placeholder="admin@example.com" required>
+      <label for="username">የመግቢያ ስም</label>
+      <input id="username" type="text" autocomplete="username" placeholder="MasterAdmin" required>
       <label for="password">የይለፍ ቃል</label>
       <div class="pass-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="የይለፍ ቃል" required minlength="8"><button class="toggle" type="button" id="toggle">አሳይ</button></div>
       <button class="primary" id="submit" type="submit">ደህንነቱ በተጠበቀ ሁኔታ ግባ</button>
+      <button type="button" id="forgot" style="width:100%;margin-top:12px;border:0;background:transparent;color:#86612a;font-weight:700;padding:9px">የይለፍ ቃል ማዘጋጀት / መቀየር</button>
     </form>
     <div id="status" class="status" role="status" aria-live="polite"></div>
     <div class="secure">♢ የተጠበቀ መግቢያ · Secure authentication</div>
@@ -39,15 +40,44 @@ import { createAuthClient } from "https://esm.sh/@neon/auth";
 const auth = createAuthClient("https://ep-empty-unit-bgdbm2by.neonauth.c-9.eu-central-1.aws.neon.tech/tilla_equb/auth");
 const form=document.getElementById("login"), submit=document.getElementById("submit"), statusBox=document.getElementById("status");
 const show=(message,type="info")=>{statusBox.textContent=message;statusBox.className="status show "+type};
+const masterEmail="Menfesu12345@gmail.com";
 document.getElementById("toggle").addEventListener("click",()=>{const p=document.getElementById("password");p.type=p.type==="password"?"text":"password";document.getElementById("toggle").textContent=p.type==="password"?"አሳይ":"ደብቅ"});
+document.getElementById("forgot").addEventListener("click",async()=>{
+ const username=document.getElementById("username").value.trim();
+ if(username.toLowerCase()!=="masteradmin"){show("ለአሁኑ የMasterAdmin መለያ ብቻ ነው።","error");return}
+ const btn=document.getElementById("forgot");btn.disabled=true;
+ try{
+  const result=await auth.requestPasswordReset({email:masterEmail,redirectTo:window.location.origin+window.location.pathname+"?reset=1"});
+  if(result.error) throw new Error(result.error.message||"የማዘጋጃ ኢሜይሉ መላክ አልተሳካም።");
+  show("የፓስወርድ ማዘጋጃ መመሪያ ወደ ተመዘገበው ኢሜይል ተልኳል። Inbox እና Spam ይመልከቱ።","success");
+ }catch(err){show(err.message||"ስህተት ተፈጥሯል።","error")}
+ finally{btn.disabled=false}
+});
+const params=new URLSearchParams(window.location.search);
+if(params.get("reset")==="1"){
+ const token=params.get("token");
+ if(token){
+  form.innerHTML='<label for="newPassword">አዲስ የይለፍ ቃል (ቢያንስ 12 ቁምፊ)</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">የይለፍ ቃሉን ድጋሚ ያስገቡ</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><button class="primary" type="submit" id="resetSubmit">የይለፍ ቃሉን አስቀምጥ</button>';
+  form.addEventListener("submit",async e=>{
+   e.preventDefault();const p=document.getElementById("newPassword").value, c=document.getElementById("confirmPassword").value;
+   if(p!==c){show("የይለፍ ቃሎቹ አይመሳሰሉም።","error");return}
+   const b=document.getElementById("resetSubmit");b.disabled=true;
+   try{const r=await auth.resetPassword({newPassword:p,token});if(r.error)throw new Error(r.error.message||"ማዘመን አልተሳካም።");show("የይለፍ ቃልዎ ተቀይሯል። አሁን MasterAdmin በሚለው የመግቢያ ስም ይግቡ።","success");history.replaceState({},document.title,window.location.pathname)}
+   catch(err){show(err.message||"ስህተት ተፈጥሯል።","error")}finally{b.disabled=false}
+  });
+ }else{show("የማዘጋጃ ሊንኩ ትክክለኛ አይደለም። እባክዎ አዲስ ሊንክ ይጠይቁ።","error")}
+}
 form.addEventListener("submit",async e=>{
+ if(params.get("reset")==="1"&&params.get("token")) return;
  e.preventDefault();submit.disabled=true;submit.textContent="በመግባት ላይ…";statusBox.className="status";
  try{
-  const result=await auth.signIn.email({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});
+  const username=document.getElementById("username").value.trim();
+  if(username.toLowerCase()!=="masteradmin") throw new Error("የመግቢያ ስም ወይም የይለፍ ቃል ትክክል አይደለም።");
+  const result=await auth.signIn.email({email:masterEmail,password:document.getElementById("password").value});
   if(result.error) throw new Error(result.error.message||"መግባት አልተሳካም።");
   const session=await auth.getSession();
   if(session.error||!session.data?.user) throw new Error("የመግቢያ ማረጋገጫው አልተሳካም። እንደገና ይሞክሩ።");
-  show("መለያዎ ተረጋግጧል። የAdmin ሚና ፈቃድ ከBackend ጋር ከተገናኘ በኋላ የአስተዳደር ገጹ ይከፈታል። በአሁኑ ጊዜ የአድሚን ፈቃድ ገና አልተመደበም።","success");
+  show("መለያዎ ተረጋግጧል። የAdmin ዳሽቦርድና የፈቃድ ማረጋገጫ Backend ገና እየተገነባ ነው።","success");
  }catch(err){show(err.message||"ስህተት ተፈጥሯል። እንደገና ይሞክሩ።","error")}
  finally{submit.disabled=false;submit.textContent="ደህንነቱ በተጠበቀ ሁኔታ ግባ"}
 });
