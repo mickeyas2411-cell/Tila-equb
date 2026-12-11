@@ -284,7 +284,9 @@ async function createAdmin(e){
   await auth.signOut();
   const back=await auth.signIn.email({email:currentAuthEmail,password:currentAuthPassword});
   if(back.error)throw new Error("Admin ተፈጥሯል፤ ግን ወደ አስተዳዳሪ መለያዎ መመለስ አልተቻለም። እንደገና ይግቡ።");
-  adminBearer=await neonAuth.getJWTToken();
+  const restoredToken=await auth.token();
+  if(restoredToken.error||!restoredToken.data?.token)throw new Error("የAdmin JWT ቶክን መመለስ አልተቻለም።");
+  adminBearer=restoredToken.data.token;
   document.getElementById("adminForm").reset();updateAdminForm();await loadAdmins();
   adminMessage("አዲሱ "+(role==="main_admin"?"Main Admin":"Sub Admin")+" ተፈጥሯል። የኢሜይል ማረጋገጫ ካስፈለገ ኢሜይሉን ያረጋግጥ።","success");
  }catch(err){adminMessage(err.message||"Admin መፍጠር አልተሳካም።","error");}
