@@ -72,7 +72,7 @@ button.primary{width:100%;height:50px;border:0;border-radius:13px;margin-top:22p
         <button class="nav-btn" data-view="settingsView">Settings</button>
         <button class="nav-btn" data-view="plansView">የእቁብ ዕቅዶች</button>
       </div>
-      <section id="overviewView" class="admin-view active"><div id="stats" class="stats"></div><p class="dash-note">የTilla Equb አስተዳደር ማጠቃለያ። የአባላት፣ ክፍያ፣ ዕጣ እና የአድሚን ክፍሎች በተራ ይጨመራሉ።</p></section>
+      <section id="overviewView" class="admin-view active"><div id="stats" class="stats"></div><p class="dash-note">የTilla Equb አስተዳደር ማጠቃለያ። የአባላት፣ ክፍያ፣ ዕጣ እና የአድሚን ክፍሎች በተራ ይጨመራሉ።</p><button id="openPlansShortcut" class="secondary" type="button">የእቁብ ዕቅዶች አስተዳደር →</button></section>
       
       <section id="reportsView" class="admin-view"><div class="section-head"><h3>Reports · ሪፖርቶች</h3></div><div id="reportStats" class="stats"></div><p class="dash-note">የገቢ፣ ወጪ፣ ክፍያ እና ዕጣ ሪፖርቶች። ዝርዝር ሪፖርት ሞጁሎች በቀጣይ ይጨመራሉ።</p></section>
       <section id="adminsView" class="admin-view">
@@ -204,6 +204,7 @@ form.addEventListener("submit",async e=>{
   document.getElementById("adminNav").style.display="none";
   document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>switchView(btn.dataset.view)));
   document.getElementById("refreshAdmins").addEventListener("click",loadAdmins);
+  document.getElementById("openPlansShortcut").addEventListener("click",()=>switchView("plansView"));
   document.getElementById("newAdminRole").addEventListener("change",updateAdminForm);
   document.getElementById("adminForm").addEventListener("submit",createAdmin);
   updateAdminForm();
