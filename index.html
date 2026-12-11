@@ -171,6 +171,15 @@ html,body{background:#E9EEF5}
  .card,.hero,.quick,.package,.action{transition:transform .22s ease,box-shadow .22s ease}
  .hero:active,.quick:active,.package:active,.action:active{transform:scale(.985)}
 }
+
+.auth-switch{display:flex;gap:5px;padding:4px;margin-top:28px;border-radius:14px;background:#E8EEF5}
+.auth-switch button{flex:1;min-height:42px;border-radius:10px;background:transparent;color:#62748A;font-size:11px;font-weight:800}
+.auth-switch button.selected{background:#173B63;color:white;box-shadow:0 4px 12px #102B4C22}
+#signup .auth-brand{margin-top:25px}
+#signup .auth-switch{margin-top:22px}
+#signup .auth h1{margin-top:25px}
+#signup .field{margin-bottom:1px}
+#signup .primary{margin-top:18px}
 </style>
 </head>
 <body>
@@ -187,9 +196,24 @@ html,body{background:#E9EEF5}
 <section id="login" class="screen auth">
  <button class="auth-back" onclick="go('splash')">‹</button>
  <div class="auth-brand"><div class="auth-brand-icon">T</div><div><h2>Tilla Equb</h2><div style="color:var(--gold-dark);font-weight:800">ጥላ እቁብ</div></div></div>
- <h1>እንኳን ደህና መጡ</h1><p>ለመቀጠል የስልክ ቁጥርዎን ያስገቡ።</p>
+ <div class="auth-switch"><button class="selected" onclick="go('login')">ግባ / Login</button><button onclick="go('signup')">አዲስ አባል / Sign Up</button></div>
+ <h1>እንኳን ደህና መጡ</h1><p>ነባር አባላት ለመግባት የስልክ ቁጥራቸውን ያስገቡ።</p>
+ <label class="input-label">የስልክ ቁጥር</label>
  <div class="phone"><div class="prefix">🇪🇹 +251</div><input id="phone" type="tel" inputmode="numeric" maxlength="9" placeholder="9 12 34 56 78"></div>
- <button class="primary" onclick="sendOTP()">ቀጥል →</button>
+ <button class="primary" onclick="sendOTP()">በOTP ግባ →</button>
+ <p class="legal">በመቀጠል Terms & Privacy Policy ተቀብለዋል።</p>
+</section>
+
+<section id="signup" class="screen auth">
+ <button class="auth-back" onclick="go('splash')">‹</button>
+ <div class="auth-brand"><div class="auth-brand-icon">T</div><div><h2>Tilla Equb</h2><div style="color:var(--gold-dark);font-weight:800">ጥላ እቁብ</div></div></div>
+ <div class="auth-switch"><button onclick="go('login')">ግባ / Login</button><button class="selected" onclick="go('signup')">አዲስ አባል / Sign Up</button></div>
+ <h1>አዲስ አባል ይሁኑ</h1><p>የአባልነት መመዝገቢያ ቅጹን ይሙሉ።</p>
+ <label class="input-label" for="signupName">ሙሉ ስም</label><input class="field" id="signupName" autocomplete="name" placeholder="ሙሉ ስምዎን ያስገቡ">
+ <label class="input-label" for="signupPhone">የስልክ ቁጥር</label><div class="phone" style="margin-top:0"><div class="prefix">🇪🇹 +251</div><input id="signupPhone" type="tel" inputmode="numeric" maxlength="9" placeholder="9 12 34 56 78"></div>
+ <label class="input-label" for="signupEmail">ኢሜይል (አማራጭ)</label><input class="field" id="signupEmail" type="email" autocomplete="email" placeholder="example@email.com">
+ <p class="small muted" style="margin-top:12px">ስልክ ቁጥርዎ በOTP ይረጋገጣል። የመታወቂያ ሰነዶች በአባልነት ማረጋገጫ ደረጃ ይጠየቃሉ።</p>
+ <button class="primary" style="margin-top:18px" onclick="startRegistration()">መመዝገብ ቀጥል →</button>
  <p class="legal">በመቀጠል Terms & Privacy Policy ተቀብለዋል።</p>
 </section>
 
@@ -317,10 +341,10 @@ html,body{background:#E9EEF5}
 const screens=[...document.querySelectorAll('.screen')];
 function go(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo(0,0)}
 function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
-function sendOTP(){const p=document.getElementById('phone').value.replace(/\D/g,'');if(p.length!==9||!p.startsWith('9')){toast('ትክክለኛ 9 አሃዝ የስልክ ቁጥር ያስገቡ');return}document.getElementById('otpPhone').textContent='+251 '+p;go('otp')}
+function startRegistration(){const name=document.getElementById('signupName').value.trim();const p=document.getElementById('signupPhone').value.replace(/\D/g,'');const email=document.getElementById('signupEmail').value.trim();if(name.length<2){toast('ሙሉ ስምዎን ያስገቡ');return}if(p.length!==9||!p.startsWith('9')){toast('ትክክለኛ 9 አሃዝ የስልክ ቁጥር ያስገቡ');return}if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){toast('ትክክለኛ ኢሜይል ያስገቡ');return}document.getElementById('otpPhone').textContent='+251 '+p;window.pendingMember={name,phone:p,email};go('otp');toast('Demo ምዝገባ፤ OTP ከBackend ጋር ይገናኛል')}\nfunction sendOTP(){const p=document.getElementById('phone').value.replace(/\\D/g,'');if(p.length!==9||!p.startsWith('9')){toast('ትክክለኛ 9 አሃዝ የስልክ ቁጥር ያስገቡ');return}document.getElementById('otpPhone').textContent='+251 '+p;go('otp')}
 const otpInputs=[...document.querySelectorAll('.otp')];
 otpInputs.forEach((input,i)=>{input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,1);if(input.value&&otpInputs[i+1])otpInputs[i+1].focus()});input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&otpInputs[i-1])otpInputs[i-1].focus()})});
-function verifyDemoOTP(){if(otpInputs.some(i=>!i.value)){toast('6 አሃዝ ኮዱን ያስገቡ');return}toast('Demo sign-in · እውነተኛ OTP አልተረጋገጠም');setTimeout(()=>go('home'),500)}
+function verifyDemoOTP(){if(otpInputs.some(i=>!i.value)){toast('6 አሃዝ ኮዱን ያስገቡ');return}if(window.pendingMember){toast('Demo ምዝገባ ተጠናቋል፤ አባልነት ከBackend ጋር ይመዘገባል');window.pendingMember=null}else{toast('Demo sign-in · እውነተኛ OTP አልተረጋገጠም')}setTimeout(()=>go('home'),500)}
 const groups=[
  {name:'Bole Equb',area:'Bole • Addis Ababa',amount:'100 Br',frequency:'የቀን',members:12},
  {name:'Ayat Equb',area:'Ayat • Addis Ababa',amount:'200 Br',frequency:'የቀን',members:15},
