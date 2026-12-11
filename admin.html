@@ -90,7 +90,7 @@ button.primary{width:100%;height:50px;border:0;border-radius:13px;margin-top:22p
               <label><input type="checkbox" value="overview" checked> Home</label><label><input type="checkbox" value="reports" checked> Reports</label>
               <label><input type="checkbox" value="plans"> Equb Plans</label><label><input type="checkbox" value="members"> Members</label>
               <label><input type="checkbox" value="payments"> Payments</label><label><input type="checkbox" value="draws"> Draws</label>
-              <label><input type="checkbox" value="settings"> Settings</label>
+              <label><input type="checkbox" value="settings"> Settings</label><label><input type="checkbox" value="admins"> Admin Management</label>
             </div>
           </div>
           <div class="field full" id="createSubToggle" style="display:none"><label><input id="newAdminCanCreate" type="checkbox"> Main Admin ራሱ Sub Admin እንዲፈጥር ፍቀድ</label></div>
@@ -131,7 +131,7 @@ const neonAuth = createInternalNeonAuth("https://ep-empty-unit-bgdbm2by.neonauth
 const auth = neonAuth.adapter;
 const form=document.getElementById("login"), submit=document.getElementById("submit"), statusBox=document.getElementById("status");
 const show=(message,type="info")=>{statusBox.textContent=message;statusBox.className="status show "+type};
-let currentAuthEmail=null; let currentAuthPassword=null;
+const masterEmail="menfesu12345@gmail.com";\nlet currentAuthEmail=null; let currentAuthPassword=null;
 let adminBearer=null;
 document.getElementById("toggle").addEventListener("click",()=>{const p=document.getElementById("password");p.type=p.type==="password"?"text":"password";document.getElementById("toggle").textContent=p.type==="password"?"አሳይ":"ደብቅ"});
 document.getElementById("forgot").addEventListener("click",async()=>{
@@ -164,8 +164,12 @@ form.addEventListener("submit",async e=>{
  e.preventDefault();submit.disabled=true;submit.textContent="በመግባት ላይ…";statusBox.className="status";
  try{
   const username=document.getElementById("username").value.trim();
-  if(username.toLowerCase()!=="masteradmin") throw new Error("የመግቢያ ስም ወይም የይለፍ ቃል ትክክል አይደለም።");
-  const result=await auth.signIn.email({email:masterEmail,password:document.getElementById("password").value});
+  const lookupResponse=await fetch("https://br-gentle-shape-bg8nznul-adminapi.compute.c-9.eu-central-1.aws.neon.tech/auth/lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username})});
+  const identity=await lookupResponse.json();
+  if(!lookupResponse.ok||!identity.email) throw new Error("የመግቢያ ስም ወይም የይለፍ ቃል ትክክል አይደለም።");
+  const loginPassword=document.getElementById("password").value;
+  const result=await auth.signIn.email({email:identity.email,password:loginPassword});
+  currentAuthEmail=identity.email; currentAuthPassword=loginPassword;
   if(result.error) throw new Error(result.error.message||"መግባት አልተሳካም።");
   const session=await auth.getSession();
   if(session.error||!session.data?.user) throw new Error("የመግቢያ ማረጋገጫው አልተሳካም። እንደገና ይሞክሩ።");
@@ -206,7 +210,7 @@ form.addEventListener("submit",async e=>{
   if(access.admin.role!=="master_admin" && !access.admin.permissions?.reports) document.querySelector('[data-view="reportsView"]').style.display="none";
   if(access.admin.role!=="master_admin" && !access.admin.permissions?.settings) document.querySelector('[data-view="settingsView"]').style.display="none";
   if(access.admin.role!=="master_admin" && !access.admin.permissions?.plans) document.querySelector('[data-view="plansView"]').style.display="none";
-  show("የMaster Admin መለያ እና የBackend ፈቃድ ተረጋግጠዋል።","success");
+  show("የAdmin መለያ እና የBackend ፈቃድ ተረጋግጠዋል።","success");
 
   document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{
    document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x===btn));
