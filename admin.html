@@ -208,12 +208,15 @@ form.addEventListener("submit",async e=>{
   document.getElementById("newAdminRole").addEventListener("change",updateAdminForm);
   document.getElementById("adminForm").addEventListener("submit",createAdmin);
   updateAdminForm();
-  if(access.admin.role==="sub_admin" || !access.admin.can_create_admins || (access.admin.role!=="master_admin" && !access.admin.permissions?.admins)) {
-    document.querySelector('[data-view="adminsView"]').style.display="none";
-  }
-  if(access.admin.role!=="master_admin" && !access.admin.permissions?.reports) document.querySelector('[data-view="reportsView"]').style.display="none";
-  if(access.admin.role!=="master_admin" && !access.admin.permissions?.settings) document.querySelector('[data-view="settingsView"]').style.display="none";
-  if(access.admin.role!=="master_admin" && !access.admin.permissions?.plans) document.querySelector('[data-view="plansView"]').style.display="none";
+  const canManageAdmins=access.admin.role==="master_admin" || (access.admin.role==="main_admin" && access.admin.can_create_admins && access.admin.permissions?.admins);
+  document.getElementById("adminManageArea").style.display=canManageAdmins?"block":"none";
+  const profile=document.getElementById("adminProfileArea");
+  profile.style.display=canManageAdmins?"none":"block";
+  profile.textContent="Username: "+(access.admin.username||"")+"\nRole: "+access.admin.role+"\nPermissions: "+Object.keys(access.admin.permissions||{}).filter(k=>access.admin.permissions[k]).join(", ");
+  if(access.admin.role!=="master_admin" && !access.admin.permissions?.overview) document.getElementById("stats").innerHTML='<div class="empty-state">የHome ማጠቃለያ ለዚህ መለያ አልተፈቀደም።</div>';
+  if(access.admin.role!=="master_admin" && !access.admin.permissions?.reports) document.getElementById("reportStats").innerHTML='<div class="empty-state">የReports ፈቃድ አልተሰጠም።</div>';
+  if(access.admin.role!=="master_admin" && !access.admin.permissions?.settings) document.getElementById("settingsView").insertAdjacentHTML("beforeend",'<div class="empty-state">የSettings ፈቃድ አልተሰጠም።</div>');
+  if(access.admin.role!=="master_admin" && !access.admin.permissions?.plans) document.getElementById("openPlansShortcut").style.display="none";
   show("የAdmin መለያ እና የBackend ፈቃድ ተረጋግጠዋል።","success");
 
   document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{
