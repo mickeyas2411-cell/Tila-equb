@@ -412,6 +412,30 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce7f4 0%,#edf1f6 48%,#e6ebf2
 @media(max-height:740px){#home .home-header{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:10px}#home .brand-avatar{width:44px;height:44px;min-width:44px;flex-basis:44px}#home .home-header .row{margin-top:8px!important}#home .home-body{padding-top:10px}#home .hero{min-height:108px;padding:10px}#home .quick{min-height:64px}#home .section-title{margin:11px 2px 7px}#home .nav{min-height:58px}}
 @media(min-width:760px){body{display:flex;justify-content:center;align-items:stretch;padding:0}.app{width:100%;max-width:1180px;height:100dvh;max-height:100dvh;border-radius:0}#home .home-header{padding:22px 38px 20px}#home .brand-avatar{width:58px;height:58px;min-width:58px;flex-basis:58px}#home .user-row h3{font-size:18px}#home .user-row small{font-size:12px}#home .home-header .row{max-width:330px}#home .home-body{padding:20px 38px 25px}#home .home-body>.card{padding:15px 17px!important}#home .section-title{margin:17px 2px 11px}#home .section-title h3{font-size:18px}#home .hero-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}#home .hero{min-height:162px;padding:17px}#home .hero-icon{width:46px;height:46px;font-size:22px;margin-bottom:11px}#home .hero h3{font-size:16px}#home .hero p{font-size:12px}#home .quick-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}#home .quick{min-height:88px;font-size:11px}#home .quick-icon{width:39px;height:39px;font-size:19px}#home .nav{min-height:70px;padding:7px 20px}#home .nav button{font-size:11px}}
 
+
+/* TILLA SIGNATURE GRAPHICS — visible watermark, refined cards, layered hero */
+#home .home-header{background:radial-gradient(ellipse at 84% 8%,#dca63d42 0,transparent 30%),radial-gradient(ellipse at 4% 100%,#2876c74a 0,transparent 40%),linear-gradient(125deg,#06152d 0%,#102b50 52%,#123f70 100%);position:relative;isolation:isolate}
+#home .home-header:before{content:"";position:absolute;z-index:-1;width:250px;height:250px;right:-105px;top:-120px;border:1px solid #e8c47766;border-radius:50%;box-shadow:0 0 0 18px #e8c4770b,0 0 0 38px #e8c47708}
+#home .home-header:after{content:"";position:absolute;z-index:-1;width:170px;height:170px;left:-90px;bottom:-120px;border:1px solid #4b9bff55;border-radius:50%;box-shadow:0 0 0 18px #4b9bff0b,0 0 0 38px #4b9bff08}
+#home .home-body{isolation:isolate}
+#home .home-body:before{content:"";position:fixed;z-index:-1;pointer-events:none;right:-62px;top:34%;width:230px;height:230px;background:url("assets/tilla-equb-mark.svg") center/contain no-repeat;opacity:.045;filter:grayscale(.25)}
+#home .hero{border:1px solid #ffffff38;box-shadow:0 12px 28px #071a3820,inset 0 1px #ffffff20;isolation:isolate}
+#home .hero:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(circle at 100% 0,#ffffff2b 0,transparent 42%),linear-gradient(125deg,transparent 45%,#ffffff0b 46%,transparent 47%)}
+#home .hero:after{content:"";position:absolute;z-index:-1;width:120px;height:120px;right:-38px;bottom:-65px;border:1px solid #ffffff2c;border-radius:50%;box-shadow:0 0 0 12px #ffffff0b,0 0 0 25px #ffffff08}
+#home .hero.regular{background:linear-gradient(145deg,#071a36,#174477)}
+#home .hero.special{background:radial-gradient(circle at 92% 10%,#f4c86355,transparent 38%),linear-gradient(145deg,#09244a,#164d80)}
+#home .hero.item{background:radial-gradient(circle at 90% 0,#ffd77b66,transparent 42%),linear-gradient(145deg,#68400b,#b77a17)}
+#home .quick{border:1px solid #e1e8f0;box-shadow:0 8px 22px #0b1d3512,inset 0 1px #fff;border-radius:17px}
+#home .quick-icon{background:linear-gradient(145deg,#fff4d5,#ecd39b);box-shadow:inset 0 0 0 1px #d8b76566,0 3px 8px #7a5a1a12}
+#home .balance-card{background:radial-gradient(circle at 100% 0,#f1c76b40,transparent 40%),linear-gradient(125deg,#071a36,#174477);border:1px solid #e1bb6288;box-shadow:0 14px 30px #071a3828}
+#home .section-title h3{letter-spacing:.1px}
+#home .nav{box-shadow:0 -8px 28px #071a3812;border-top:1px solid #dbe3ee}
+.splash{background-image:radial-gradient(circle at 85% 18%,#e5b54e33,transparent 25%),radial-gradient(circle at 10% 84%,#2a79d52c,transparent 27%),linear-gradient(145deg,#06152d,#102b50 55%,#123e6e)}
+.splash:before{content:"";position:absolute;width:min(90vw,440px);aspect-ratio:1;border:1px solid #e9c97855;border-radius:50%;box-shadow:0 0 0 22px #e9c9780b,0 0 0 52px #e9c97808,0 0 0 92px #4c91df08;transform:translateY(-12px)}
+.splash-logo{width:148px;height:148px;padding:5px;border-radius:38px;background:linear-gradient(145deg,#fff,#f4f7fb);border:1px solid #e4c16c;box-shadow:0 18px 48px #0004,0 0 0 9px #ffffff0b}
+.splash h1{position:relative;z-index:2;text-shadow:0 4px 20px #0003}
+.auth-brand-icon{width:48px;height:48px;min-width:48px;border-radius:14px}
+
 </style>
 </head>
 <body>
