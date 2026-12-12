@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650" role="img" aria-labelledby="title desc">
-<title id="title">ጥላ እቁብ</title><desc id="desc">Tilla Equb blue and gold community mark</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 690" role="img" aria-labelledby="title desc">
+<title id="title">ጥላ እቁብ</title><desc id="desc">Tilla Equb identity: two people connected in a circular flow, symbolizing unity and shared growth.</desc>
 <defs>
- <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183b78"/><stop offset="1" stop-color="#061a42"/></linearGradient>
- <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0874f4"/><stop offset="1" stop-color="#073b9e"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6d36e"/><stop offset=".55" stop-color="#d89a20"/><stop offset="1" stop-color="#a96808"/></linearGradient>
+<linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#193D79"/><stop offset="1" stop-color="#061735"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1683FF"/><stop offset="1" stop-color="#073B9E"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE6A0"/><stop offset=".48" stop-color="#DDA52F"/><stop offset="1" stop-color="#A96B12"/></linearGradient>
 </defs>
 <g transform="translate(0 0)">
- <circle cx="300" cy="82" r="45" fill="url(#navy)"/>
- <circle cx="300" cy="445" r="45" fill="url(#blue)"/>
- <path d="M84 236 C132 105 241 73 300 104 C392 150 473 231 469 322 C466 363 447 393 419 415 C450 352 420 263 353 209 C270 142 160 151 84 236Z" fill="url(#navy)"/>
- <path d="M516 363 C468 493 359 525 300 494 C208 448 127 367 131 276 C134 235 153 205 181 183 C150 246 180 335 247 389 C330 456 440 445 516 363Z" fill="url(#blue)"/>
- <path d="M87 231 C123 151 182 112 244 101" fill="none" stroke="url(#gold)" stroke-width="18" stroke-linecap="round"/>
- <path d="M292 157 C382 169 463 234 489 313" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
- <path d="M308 451 C218 439 137 374 111 295" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
- <path d="M84 236 C132 105 241 73 300 104 C392 150 473 231 469 322" fill="none" stroke="#fff" stroke-width="7" opacity=".92"/>
- <path d="M516 363 C468 493 359 525 300 494 C208 448 127 367 131 276" fill="none" stroke="#fff" stroke-width="7" opacity=".92"/>
+<circle cx="300" cy="73" r="43" fill="url(#navy)" stroke="#fff" stroke-width="7"/>
+<circle cx="300" cy="467" r="43" fill="url(#blue)" stroke="#fff" stroke-width="7"/>
+<path d="M78 258C108 153 190 94 270 103C353 112 433 170 475 248C495 286 493 332 473 366C473 294 430 226 366 186C286 136 190 145 125 212C104 234 89 255 78 281Z" fill="url(#navy)"/>
+<path d="M522 282C492 387 410 446 330 437C247 428 167 370 125 292C105 254 107 208 127 174C127 246 170 314 234 354C314 404 410 395 475 328C496 306 511 285 522 259Z" fill="url(#blue)"/>
+<path d="M83 257C119 174 183 127 250 119" fill="none" stroke="url(#gold)" stroke-width="17" stroke-linecap="round"/>
+<path d="M316 126C402 144 469 204 500 278" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+<path d="M284 414C198 396 131 336 100 262" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+<path d="M78 258C108 153 190 94 270 103C353 112 433 170 475 248M522 282C492 387 410 446 330 437C247 428 167 370 125 292" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".96"/>
+<path d="M179 270C209 220 253 194 300 194C347 194 391 220 421 270C391 320 347 346 300 346C253 346 209 320 179 270Z" fill="#fff"/>
 </g>
-<text x="300" y="560" text-anchor="middle" font-family="Noto Sans Ethiopic, sans-serif" font-size="55" font-weight="800" fill="#102b58">ጥላ <tspan fill="#d49a20">እቁብ</tspan></text>
-<path d="M95 583 H270 M330 583 H505" stroke="#9aa7ba" stroke-width="2"/><circle cx="300" cy="583" r="5" fill="#d49a20"/>
-<text x="300" y="625" text-anchor="middle" font-family="Noto Sans Ethiopic, sans-serif" font-size="22" letter-spacing="3" fill="#102b58">ዲጂታል የእቁብ ስርዓት</text>
+<text x="300" y="570" text-anchor="middle" font-family="Noto Sans Ethiopic,sans-serif" font-size="64" font-weight="900" fill="#102B58">ጥላ <tspan fill="#D49A20">እቁብ</tspan></text>
+<path d="M90 600H268M332 600H510" stroke="#A8B4C4" stroke-width="2"/><circle cx="300" cy="600" r="6" fill="#D49A20"/>
+<text x="300" y="645" text-anchor="middle" font-family="Noto Sans Ethiopic,sans-serif" font-size="24" letter-spacing="2" fill="#102B58">ዲጂታል የእቁብ ስርዓት</text>
 </svg>
