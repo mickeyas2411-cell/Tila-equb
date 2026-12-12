@@ -188,6 +188,36 @@ button.primary{background:linear-gradient(115deg,#0b1d35,#173b63 70%,#24517b);co
 .create-sub-permission{margin-top:4px}
 @media(max-width:520px){.permission-grid{gap:7px}.permission-grid label{font-size:11px;padding:8px 6px}}
 
+
+/* Recovered Tilla Equb brand styling — inside stylesheet */
+/* Tilla Equb identity refresh */
+:root{--wine:#102b58;--wine2:#174a91;--gold:#d49a20;--gold2:#f6d36e;--cream:#f5f7fb;--ink:#152744;--muted:#66758c;--line:#dce4ef}
+body{background:radial-gradient(circle at 8% 12%,#e2ecfb 0,transparent 32%),linear-gradient(145deg,#f8fafc,#edf2f9)}
+.brand{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:17px}
+.brand-logo{display:block;width:clamp(104px,18vw,142px);height:clamp(112px,20vw,154px);object-fit:contain}
+.brand p{margin:0;color:#536781;font-size:12px;font-weight:700;letter-spacing:.2px}
+.panel{border-color:#d9e2ef;box-shadow:0 24px 70px #102b5817}
+.panel h2,.brand h1,.dash-head strong,.section-head h3,.plan-name,.stat b{color:#102b58}
+input:focus{border-color:#d49a20;box-shadow:0 0 0 3px #d49a2026}
+button.primary{background:linear-gradient(110deg,#102b58,#1b4f91);box-shadow:0 9px 20px #102b5826}
+.signout,.secondary{color:#102b58;border-color:#dce4ef}
+.admin-brandline{display:flex;align-items:center;gap:10px;min-width:0}
+.admin-brandline img{width:42px;height:42px;object-fit:contain;flex:0 0 42px}
+.admin-brandline strong{font-size:14px;line-height:1.35}
+@media(max-width:520px){
+ .brand{padding:7px 12px 9px;background:linear-gradient(120deg,#071629,#173b63);gap:0}
+ .brand-logo{width:76px;height:78px;filter:drop-shadow(0 4px 9px #0003)}
+ .brand p{color:#f5d98d;font-size:10px;margin-top:-3px}
+ .panel h2{color:#102b58}
+}
+.brand-logo{width:90px;height:96px;object-fit:contain}
+.admin-brandline img{width:44px;height:44px;flex-basis:44px}
+.admin-brandline strong{font-weight:850;letter-spacing:.1px}
+@media(max-width:520px){
+ .brand-logo{width:76px;height:78px}
+ .brand{border-bottom:1px solid #d9a44150}
+}
+
 </style>
 </head>
 <body>
@@ -557,23 +587,3 @@ async function savePlan(e){
 </script>
 </body>
 </html>
-/* Tilla Equb identity refresh */
-:root{--wine:#102b58;--wine2:#174a91;--gold:#d49a20;--gold2:#f6d36e;--cream:#f5f7fb;--ink:#152744;--muted:#66758c;--line:#dce4ef}
-body{background:radial-gradient(circle at 8% 12%,#e2ecfb 0,transparent 32%),linear-gradient(145deg,#f8fafc,#edf2f9)}
-.brand{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:17px}
-.brand-logo{display:block;width:clamp(104px,18vw,142px);height:clamp(112px,20vw,154px);object-fit:contain}
-.brand p{margin:0;color:#536781;font-size:12px;font-weight:700;letter-spacing:.2px}
-.panel{border-color:#d9e2ef;box-shadow:0 24px 70px #102b5817}
-.panel h2,.brand h1,.dash-head strong,.section-head h3,.plan-name,.stat b{color:#102b58}
-input:focus{border-color:#d49a20;box-shadow:0 0 0 3px #d49a2026}
-button.primary{background:linear-gradient(110deg,#102b58,#1b4f91);box-shadow:0 9px 20px #102b5826}
-.signout,.secondary{color:#102b58;border-color:#dce4ef}
-.admin-brandline{display:flex;align-items:center;gap:10px;min-width:0}
-.admin-brandline img{width:42px;height:42px;object-fit:contain;flex:0 0 42px}
-.admin-brandline strong{font-size:14px;line-height:1.35}
-@media(max-width:520px){
- .brand{padding:7px 12px 9px;background:linear-gradient(120deg,#071629,#173b63);gap:0}
- .brand-logo{width:76px;height:78px;filter:drop-shadow(0 4px 9px #0003)}
- .brand p{color:#f5d98d;font-size:10px;margin-top:-3px}
- .panel h2{color:#102b58}
-}
