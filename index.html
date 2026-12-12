@@ -364,14 +364,62 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce7f4 0%,#edf1f6 48%,#e6ebf2
  .primary:active,.join:active{filter:brightness(1.06);transform:translateY(1px)}
 }
 
+
+/* Restored Tilla Equb identity styles */
+/* Tilla Equb official logo */
+.brand-avatar{width:54px;height:54px;flex:0 0 54px;object-fit:contain;border-radius:50%;padding:2px;background:#fff;border:1.5px solid #d9a441;box-shadow:0 5px 15px #061a4228}
+.home-header .user-row h3{font-size:14px;line-height:1.5;color:#fff}
+@media(min-width:700px){.app{max-width:480px}}
+
+/* PROFESSIONAL HOME LAYOUT — compact brand, true vertical flow, scrollable content */
+#home.active{display:flex;flex-direction:column;min-height:0}
+#home .home-header{flex:0 0 auto;position:relative;isolation:isolate;overflow:hidden;padding:calc(12px + env(safe-area-inset-top)) 14px 15px;background:radial-gradient(circle at 90% 0,#f2c45f34,transparent 27%),linear-gradient(120deg,#071629 0%,#102B4C 58%,#1b4773 100%)}
+#home .user-row{display:flex;align-items:center;gap:11px;min-height:50px}
+#home .brand-avatar{display:block;width:48px;height:48px;min-width:48px;flex:0 0 48px;object-fit:contain;border-radius:50%;padding:3px;background:#fff;border:1.5px solid #e3b64f;box-shadow:0 5px 15px #061a4228}
+#home .user-row>div{flex:1;min-width:0}
+#home .user-row h3{font-size:14px;line-height:1.35;font-weight:850;color:#fff}
+#home .user-row small{display:block;margin-top:4px;color:#f5d98d;font-size:10px;line-height:1.35}
+#home .home-header .bell{flex:0 0 auto;width:auto;min-width:52px;height:39px;padding:0 12px;border:1px solid #ffffff35;border-radius:12px;background:#ffffff18;font-size:12px;font-weight:800}
+#home .home-header .row{margin-top:12px!important}
+#home .home-header .row .primary{min-height:44px;margin:0;border:1px solid #ffe6a2;border-radius:13px;font-size:13px;box-shadow:0 7px 18px #0003,inset 0 1px #fff8}
+#home .home-body{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;flex:1 1 auto;min-height:0;height:auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0;padding:14px 14px 22px}
+#home .home-body::-webkit-scrollbar{width:4px}
+#home .home-body::-webkit-scrollbar-thumb{background:#cbd6e4;border-radius:20px}
+#home .home-body>.card{margin:0 0 13px!important;padding:12px 13px!important;border-radius:16px}
+#home .home-body>.card b{font-size:12px!important}
+#home .home-body>.card p{font-size:11px;line-height:1.5}
+#home .section-title{display:flex;align-items:center;justify-content:space-between;margin:15px 2px 9px}
+#home .section-title h3{font-size:15px;font-weight:850;color:#142b48}
+#home .section-title span{font-size:9px;letter-spacing:1.2px;color:#62748a;font-weight:800}
+#home .hero-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#home .hero{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;min-height:124px;padding:13px;border-radius:18px;border:1px solid #ffffff30;box-shadow:0 9px 22px #0b1d3518}
+#home .hero-icon{width:36px;height:36px;margin:0 0 6px;border-radius:11px;font-size:18px}
+#home .hero h3{margin:3px 0 4px;font-size:13px;line-height:1.35;font-weight:850}
+#home .hero p{font-size:10px;line-height:1.4;max-width:100%;color:#ffffffdf}
+#home .quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#home .quick{display:flex;min-width:0;min-height:72px;padding:8px 5px;border-radius:15px;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;line-height:1.3;text-align:center;font-weight:800}
+#home .quick-icon{width:32px;height:32px;margin:0;border-radius:11px;font-size:16px}
+#home .nav{position:relative;inset:auto;left:auto;right:auto;bottom:auto;display:flex;flex:0 0 auto;justify-content:space-around;align-items:center;min-height:64px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #dfe7f0;background:#ffffffed;box-shadow:0 -8px 24px #102b4c0b;backdrop-filter:blur(18px);z-index:50}
+#home .nav button{flex:1;min-width:0;min-height:46px;font-size:10px;font-weight:750}
+#home .nav button b{display:block;font-size:20px;line-height:1;margin-bottom:4px}
+#home .nav button.active{color:#173b63}
+.toast{bottom:calc(74px + env(safe-area-inset-bottom));left:50%;width:min(90vw,430px);max-width:calc(100vw - 28px);white-space:normal;text-align:center;padding:11px 15px;border-radius:14px;font-size:11px;line-height:1.45;box-shadow:0 12px 30px #0004}
+.splash-logo{display:block;width:126px;height:126px;object-fit:contain;padding:7px;border-radius:30px;background:#fff;border:1px solid #e5c36e;box-shadow:0 16px 42px #0003;position:relative;z-index:2}
+.splash h1{margin-top:20px;font-size:32px;letter-spacing:0;font-weight:900}
+.splash .amh{font-size:18px;color:#f6d36e;font-weight:800;margin-top:3px}
+.splash .tag{margin-top:12px;font-size:12px;line-height:1.6}
+.auth-brand-icon{display:block;object-fit:contain;padding:3px;background:#fff;border:1px solid #e6c878;box-shadow:0 5px 14px #102b4c1c}
+@media(max-height:740px){#home .home-header{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:10px}#home .brand-avatar{width:44px;height:44px;min-width:44px;flex-basis:44px}#home .home-header .row{margin-top:8px!important}#home .home-body{padding-top:10px}#home .hero{min-height:108px;padding:10px}#home .quick{min-height:64px}#home .section-title{margin:11px 2px 7px}#home .nav{min-height:58px}}
+@media(min-width:760px){body{display:flex;justify-content:center;align-items:stretch;padding:0}.app{width:100%;max-width:1180px;height:100dvh;max-height:100dvh;border-radius:0}#home .home-header{padding:22px 38px 20px}#home .brand-avatar{width:58px;height:58px;min-width:58px;flex-basis:58px}#home .user-row h3{font-size:18px}#home .user-row small{font-size:12px}#home .home-header .row{max-width:330px}#home .home-body{padding:20px 38px 25px}#home .home-body>.card{padding:15px 17px!important}#home .section-title{margin:17px 2px 11px}#home .section-title h3{font-size:18px}#home .hero-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}#home .hero{min-height:162px;padding:17px}#home .hero-icon{width:46px;height:46px;font-size:22px;margin-bottom:11px}#home .hero h3{font-size:16px}#home .hero p{font-size:12px}#home .quick-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}#home .quick{min-height:88px;font-size:11px}#home .quick-icon{width:39px;height:39px;font-size:19px}#home .nav{min-height:70px;padding:7px 20px}#home .nav button{font-size:11px}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <section id="splash" class="screen"><div class="splash">
  <div class="decor-ring"></div><div class="decor-ring two"></div>
- <div class="logo"><div class="logo-inner"><span class="logo-dot"></span></div></div>
- <h1>Tilla Equb</h1><div class="amh">ጥላ እቁብ</div>
+ <img class="splash-logo" src="assets/tilla-equb-mark.svg" alt="ጥላ እቁብ ሎጎ">
+ <h1>ጥላ እቁብ</h1><div class="amh">Tilla Equb</div>
  <div class="tag">Save Together<br>Grow Together</div>
  <button class="primary gold-btn" style="max-width:320px;margin-top:55px" onclick="go('login')">ይጀምሩ →</button>
  <div class="powered">Powered by Kodov Softwares</div>
@@ -379,7 +427,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce7f4 0%,#edf1f6 48%,#e6ebf2
 
 <section id="login" class="screen auth">
  <button class="auth-back" onclick="go('home')">‹</button>
- <div class="auth-brand"><div class="auth-brand-icon">T</div><div><h2>Tilla Equb</h2><div style="color:var(--gold-dark);font-weight:800">ጥላ እቁብ</div></div></div>
+ <div class="auth-brand"><img class="auth-brand-icon" src="assets/tilla-equb-mark.svg" alt="ጥላ እቁብ"><div><h2>Tilla Equb</h2><div style="color:var(--gold-dark);font-weight:800">ጥላ እቁብ</div></div></div>
  <div class="auth-switch"><button class="selected" onclick="go('login')">ግባ / Login</button><button onclick="go('signup')">አዲስ አባል / Sign Up</button></div>
  <h1>እንኳን ደህና መጡ</h1><p>ነባር አባላት ለመግባት የስልክ ቁጥራቸውን ያስገቡ።</p>
  <label class="input-label">የስልክ ቁጥር</label>
@@ -390,7 +438,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce7f4 0%,#edf1f6 48%,#e6ebf2
 
 <section id="signup" class="screen auth">
  <button class="auth-back" onclick="go('splash')">‹</button>
- <div class="auth-brand"><div class="auth-brand-icon">T</div><div><h2>Tilla Equb</h2><div style="color:var(--gold-dark);font-weight:800">ጥላ እቁብ</div></div></div>
+ <div class="auth-brand"><img class="auth-brand-icon" src="assets/tilla-equb-mark.svg" alt="ጥላ እቁብ"><div><h2>Tilla Equb</h2><div style="color:var(--gold-dark);font-weight:800">ጥላ እቁብ</div></div></div>
  <div class="auth-switch"><button onclick="go('login')">ግባ / Login</button><button class="selected" onclick="go('signup')">አዲስ አባል / Sign Up</button></div>
  <h1>አዲስ አባል ይሁኑ</h1><p>የአባልነት መመዝገቢያ ቅጹን ይሙሉ።</p>
  <label class="input-label" for="signupName">ሙሉ ስም</label><input class="field" id="signupName" autocomplete="name" placeholder="ሙሉ ስምዎን ያስገቡ">
@@ -556,8 +604,3 @@ renderGroups();
 </script>
 </body>
 </html>
-
-/* Tilla Equb official logo */
-.brand-avatar{width:54px;height:54px;flex:0 0 54px;object-fit:contain;border-radius:50%;padding:2px;background:#fff;border:1.5px solid #d9a441;box-shadow:0 5px 15px #061a4228}
-.home-header .user-row h3{font-size:14px;line-height:1.5;color:#fff}
-@media(min-width:700px){.app{max-width:480px}}
