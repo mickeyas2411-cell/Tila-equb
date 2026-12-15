@@ -258,6 +258,50 @@ body{background:radial-gradient(ellipse at 8% 5%,#d9a44130 0,transparent 30%),ra
 .product-heading{margin-top:26px}.product-media-input{border:1px dashed #c9d6e7;background:#f8fafd;border-radius:12px;padding:12px}.product-media-input input[type=file]{height:auto;padding:9px;font-size:12px;background:#fff}.product-media-input small{display:block;font-size:11px;color:#66758c;margin-top:7px}
 .media-preview{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:11px;background:#edf2f8;margin-top:10px}.media-preview[hidden],#cancelProduct[hidden]{display:none!important}
 .product-active{display:flex;align-items:center;gap:9px}.product-active input{width:18px;height:18px;accent-color:#173b63}.product-desc{white-space:pre-wrap;overflow-wrap:anywhere}.product-photo-card{width:100%;height:150px;object-fit:contain;background:#f2f5f9;border-radius:10px;margin-top:10px}.product-video-card{width:100%;max-height:180px;background:#edf2f8;border-radius:10px;margin-top:8px}
+
+/* Authenticated admin viewport: header and taskbar stay outside the scrolling view. */
+html:has(body.admin-authenticated){height:100%;overflow:hidden;overscroll-behavior:none}
+body.admin-authenticated{
+ height:100vh;height:100dvh;min-height:0;max-height:100dvh;
+ overflow:hidden;overscroll-behavior:none;display:flex;align-items:stretch;justify-content:center;
+}
+.admin-authenticated .shell{
+ display:flex;flex-direction:column;height:100%;min-height:0;max-height:100%;
+ margin:0 auto;overflow:hidden;
+}
+.admin-authenticated .panel{
+ display:flex;flex-direction:column;flex:1 1 0;min-height:0;height:100%;max-height:100%;
+ overflow:hidden;box-sizing:border-box;
+}
+.admin-authenticated .panel>#status{flex:0 0 auto}
+.admin-authenticated #dashboard{
+ display:flex!important;flex-direction:column;flex:1 1 0;min-height:0;height:auto;max-height:none;
+ margin:0;padding:0;overflow:hidden;
+}
+.admin-authenticated #dashboard>.dash-head{
+ flex:0 0 auto;position:relative;z-index:3;margin-bottom:4px;
+}
+.admin-authenticated #dashboard>.admin-view{
+ flex:1 1 0;min-height:0;max-height:100%;overflow-x:hidden;overflow-y:auto;
+ overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;
+ scroll-padding-block:12px;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:#d9a44166 transparent;
+}
+.admin-authenticated #dashboard>.admin-view.active{animation:none}
+.admin-authenticated #taskbar{
+ position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+ transform:none!important;flex:0 0 auto;align-self:center;width:min(100%,820px)!important;
+ margin:8px auto 0;z-index:4;
+}
+@media(max-width:699px){
+ body.admin-authenticated{padding:0}
+ .admin-authenticated .shell{width:100%;height:100%;min-height:0}
+ .admin-authenticated .panel{
+  height:100%;min-height:0;padding:calc(9px + env(safe-area-inset-top)) 9px calc(7px + env(safe-area-inset-bottom));
+ }
+ .admin-authenticated #dashboard>.admin-view{padding-inline:4px;padding-bottom:12px}
+ .admin-authenticated #taskbar{margin-top:5px;width:100%!important}
+}
+
 </style>
 </head>
 <body>
