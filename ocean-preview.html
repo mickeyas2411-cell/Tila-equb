@@ -916,26 +916,26 @@ html,body,.app,#home{background:#f3f8fa}
 
 <section id="application" class="screen"><div class="topbar"><button class="back" onclick="go('packageDetails')">‹</button><h2>ማመልከቻ</h2></div><div class="page">
  <div class="section-title"><h3>የሚያስፈልጉ ሰነዶች</h3></div>
- <div class="action card"><div class="action-icon">▣</div><div class="action-copy"><h4>Fayda / National ID</h4><p>ፊትና ጀርባ</p></div><button class="join" onclick="setScanReturn('application');go('scanner')">Scan</button></div>
- <div class="action card"><div class="action-icon">🚗</div><div class="action-copy"><h4>የንብረት ማስረጃ</h4><p>Vehicle / Property / Cheque</p></div><button class="join" onclick="setScanReturn('application');go('scanner')">Scan</button></div>
- <div class="action card"><div class="action-icon">👤</div><div class="action-copy"><h4>ዋስትና ሰጪ</h4><p>ID & Supporting Documents</p></div><button class="join" onclick="setScanReturn('application');go('scanner')">Scan</button></div>
+ <div class="action card"><div class="action-icon">▣</div><div class="action-copy"><h4>Fayda / National ID</h4><p>ፊትና ጀርባ</p></div><button class="join" onclick="toast('የሰነድ መጫኛ ገና አልተከፈተም።')">Scan</button></div>
+ <div class="action card"><div class="action-icon">🚗</div><div class="action-copy"><h4>የንብረት ማስረጃ</h4><p>Vehicle / Property / Cheque</p></div><button class="join" onclick="toast('የሰነድ መጫኛ ገና አልተከፈተም።')">Scan</button></div>
+ <div class="action card"><div class="action-icon">👤</div><div class="action-copy"><h4>ዋስትና ሰጪ</h4><p>ID & Supporting Documents</p></div><button class="join" onclick="toast('የሰነድ መጫኛ ገና አልተከፈተም።')">Scan</button></div>
  <button class="primary" style="margin-top:18px" onclick="submitApplication()">ማመልከቻ አስገባ</button>
- <p class="small muted" style="margin-top:10px">ይህ የማሳያ ሂደት ነው፤ ማመልከቻ በእውነት አይላክም።</p>
+ <p class="small muted" style="margin-top:10px">የማመልከቻ አገልግሎት ገና አልተከፈተም።</p>
 </div></section>
 
 <section id="draw" class="screen"><div class="topbar draw-top"><h2>የዕጣ ማውጫ</h2></div>
-<div class="draw-content"><div class="dd-controls"><div class="dd-line"><span class="draw-tag" id="ddMode"><i></i> DESIGN PREVIEW</span><button onclick="loadMemberDraws()">አድስ ↻</button></div>
+<div class="draw-content"><div class="dd-controls"><div class="dd-line"><span class="draw-tag" id="ddMode"><i></i> የእኔ እቁብ</span><button onclick="loadMemberDraws()">አድስ ↻</button></div>
 <div class="dd-selects"><label>የእኔ እቁብ<select id="ddGroup" onchange="changeDrawGroup()"><option value="">ለማየት ይግቡ</option></select></label><label id="ddCapacityLabel">የጎማ መጠን<select id="ddCapacity" onchange="renderDrawPreview()"><option value="10">10 አባላት</option><option value="50">50 አባላት</option><option value="100">100 አባላት</option><option value="200">200 አባላት</option></select></label><label id="ddRoundLabel" hidden>የዕጣ ዙር<select id="ddRound" onchange="renderMemberRound()"></select></label></div>
 <div class="dd-date"><div><small>የዕጣ ቀን / ሰዓት</small><strong id="ddDate">—</strong></div><div><small>የክፍያ መጨረሻ</small><strong id="ddDeadline">—</strong></div></div></div>
 <div class="dd-counts"><div><strong id="ddTotal">10</strong><small>የጎማ ክፍሎች</small></div><div><strong id="ddEligible">—</strong><small>ብቁ</small></div><div><strong id="ddBlank">—</strong><small>ባዶ</small></div></div>
 <div class="draw-stage"><div class="wheel-wrap"><div class="draw-rim"><i style="--a:0deg"></i><i style="--a:15deg"></i><i style="--a:30deg"></i><i style="--a:45deg"></i><i style="--a:60deg"></i><i style="--a:75deg"></i><i style="--a:90deg"></i><i style="--a:105deg"></i><i style="--a:120deg"></i><i style="--a:135deg"></i><i style="--a:150deg"></i><i style="--a:165deg"></i><i style="--a:180deg"></i><i style="--a:195deg"></i><i style="--a:210deg"></i><i style="--a:225deg"></i><i style="--a:240deg"></i><i style="--a:255deg"></i><i style="--a:270deg"></i><i style="--a:285deg"></i><i style="--a:300deg"></i><i style="--a:315deg"></i><i style="--a:330deg"></i><i style="--a:345deg"></i></div><div class="pointer"></div><div id="wheel" class="wheel"><svg id="ddWheelSvg" viewBox="0 0 320 320" role="img" aria-label="የዕጣ ጎማ"></svg></div><button class="spin" id="drawSpin" onclick="spinWheel()" aria-label="የጎማ እንቅስቃሴ ማሳያ"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt=""><span id="spinText">ማሳያ</span></button></div></div>
 <div class="dd-status" role="status" aria-live="polite"><div class="dd-indicator" id="ddIndicator">i</div><div><small>የእኔ የዕጣ ሁኔታ</small><strong id="drawStatusText">ገና አልገቡም</strong><p id="ddPersonal">የግል መረጃዎን ለማየት ይግቡ።</p></div><button id="ddLogin" onclick="go('login')">ግባ →</button></div>
-<div class="dd-key"><span><i></i> ብቁ</span><span><i></i> ባዶ / ብቁ ያልሆነ</span><span id="ddNotice">የንድፍ ማሳያ ብቻ</span></div></div></section>
+<div class="dd-key"><span><i></i> ብቁ</span><span><i></i> ባዶ / ብቁ ያልሆነ</span><span id="ddNotice">የዕጣ መረጃ ይጠበቃል</span></div></div></section>
 
 <section id="scanner" class="screen"><div class="scan-head"><button class="back" onclick="go(scanReturn)">‹</button><h3>Document Scanner</h3></div>
  <div class="scan-frame"><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><div class="document"><div class="doc-title"></div><div class="doc-body"><div class="doc-photo"></div><div class="doc-lines"><i style="width:90%"></i><i style="width:65%"></i><i style="width:82%"></i><i style="width:55%"></i><i style="width:75%"></i></div></div></div></div>
  <div class="scan-types"><button class="on">ID Card</button><button>Cheque</button><button>Vehicle Libre</button><button>Property</button><button>Guarantor</button></div>
- <button class="shutter" onclick="captureDocument()"></button><div style="text-align:center;color:#999;font-size:10px">ይህ የካሜራ ማሳያ ነው፤ እውነተኛ Camera Access አልተገናኘም።</div>
+ <button class="shutter" onclick="captureDocument()"></button><div style="text-align:center;color:#999;font-size:10px">የሰነድ መጫኛ አገልግሎት ገና አልተከፈተም።</div>
 </section>
 
 <section id="myEqub" class="screen"><div class="topbar"><h2>የእኔ እቁብ</h2></div><div class="page">
@@ -950,9 +950,9 @@ html,body,.app,#home{background:#f3f8fa}
 </div></section>
 
 <section id="documents" class="screen"><div class="topbar"><h2>ሰነዶቼ</h2></div><div class="page">
- <div class="action card"><div class="action-icon">▣</div><div class="action-copy"><h4>Fayda / ID</h4><p>ገና አልተጫነም</p></div><button class="join" onclick="setScanReturn('documents');go('scanner')">ጨምር</button></div>
- <div class="action card"><div class="action-icon">🚗</div><div class="action-copy"><h4>Vehicle Libre</h4><p>ሰነድ የለም</p></div><button class="join" onclick="setScanReturn('documents');go('scanner')">ጨምር</button></div>
- <div class="action card"><div class="action-icon">⌂</div><div class="action-copy"><h4>Property Document</h4><p>ሰነድ የለም</p></div><button class="join" onclick="setScanReturn('documents');go('scanner')">ጨምር</button></div>
+ <div class="action card"><div class="action-icon">▣</div><div class="action-copy"><h4>Fayda / ID</h4><p>ገና አልተጫነም</p></div><button class="join" onclick="toast('የሰነድ መጫኛ ገና አልተከፈተም።')">ጨምር</button></div>
+ <div class="action card"><div class="action-icon">🚗</div><div class="action-copy"><h4>Vehicle Libre</h4><p>ሰነድ የለም</p></div><button class="join" onclick="toast('የሰነድ መጫኛ ገና አልተከፈተም።')">ጨምር</button></div>
+ <div class="action card"><div class="action-icon">⌂</div><div class="action-copy"><h4>Property Document</h4><p>ሰነድ የለም</p></div><button class="join" onclick="toast('የሰነድ መጫኛ ገና አልተከፈተም።')">ጨምር</button></div>
 </div></section>
 
 <section id="digitalId" class="screen"><div class="topbar"><button class="back" onclick="go('home')">‹</button><h2>የአባልነት መታወቂያ</h2></div><div class="page">
@@ -1020,7 +1020,7 @@ renderDrawPreview();
 
 let scanReturn='application';function setScanReturn(id){scanReturn=id}
 function captureDocument(){toast('የሰነድ ስካን እውነተኛ ካሜራ አልተገናኘም');setTimeout(()=>go(scanReturn),700)}
-function submitApplication(){toast('የማመልከቻ ማሳያ ተጠናቋል፤ አልተላከም');}
+function submitApplication(){toast('የማመልከቻ አገልግሎት ገና አልተከፈተም።');}
 document.querySelectorAll('.scan-types button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.scan-types button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
 renderGroups();
 go('home');
