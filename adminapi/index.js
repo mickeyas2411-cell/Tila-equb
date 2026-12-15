@@ -81,6 +81,41 @@ function validInteger(v) {
   return v === null || v === undefined || (Number.isInteger(v) && v >= 1);
 }
 
+
+async function authenticateDrawMember(request){
+ const header=request.headers.get("authorization")||"";
+ if(!header.startsWith("Bearer "))return null;
+ const expected=process.env.NEON_AUTH_BASE_URL;
+ if(!expected)return null;
+ let claims;try{({payload:claims}=await jwtVerify(header.slice(7),jwks,{issuer:[new URL(expected).origin,expected.replace(/\/$/,"")],requiredClaims:["sub","iss","exp"]}));}catch{return null;}
+ if(typeof claims.sub!=="string")return null;
+ const result=await pool.query("SELECT m.id,m.full_name FROM members m JOIN neon_auth.\"user\" au ON au.id::text=$1 AND COALESCE(au.banned,false)=false WHERE to_jsonb(m)->>'auth_user_id'=$1 AND m.status='active' LIMIT 1",[claims.sub]);
+ return result.rows[0]||null;
+}
+async function handleMemberDraw(request,path){
+ if(request.method!=="GET")return json({error:"Method not allowed"},405);
+ try{
+ const member=await authenticateDrawMember(request);
+ if(!member)return json({error:"Member authentication required"},401);
+ if(path==="/member/draw-groups"){
+ const r=await pool.query("SELECT g.id,g.group_name,p.name_am AS plan_name,p.category,g.member_limit,(SELECT count(*)::int FROM equb_memberships x WHERE x.group_id=g.id AND x.status='active') AS member_count FROM equb_memberships em JOIN equb_groups g ON g.id=em.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE em.member_id=$1 AND em.status='active' AND g.status IN ('open','active') ORDER BY g.group_name",[member.id]);return json({groups:r.rows});
+ }
+ const gm=path.match(/^\/member\/draw-groups\/([0-9a-f-]{36})\/rounds$/i);
+ if(gm&&uuidPattern.test(gm[1])){
+ const access=await pool.query("SELECT 1 FROM equb_memberships em JOIN equb_groups g ON g.id=em.group_id WHERE em.member_id=$1 AND em.group_id=$2 AND em.status='active' AND g.status IN ('open','active')",[member.id,gm[1]]);if(!access.rowCount)return json({error:"Group not found"},404);
+ const r=await pool.query("SELECT id,round_no,draw_date,to_jsonb(d)->>'payment_deadline' AS payment_deadline FROM draws d WHERE group_id=$1 AND status='scheduled' ORDER BY draw_date,round_no LIMIT 200",[gm[1]]);return json({rounds:r.rows});
+ }
+ const dm=path.match(/^\/member\/draw-rounds\/([0-9a-f-]{36})$/i);
+ if(dm&&uuidPattern.test(dm[1])){
+ const r=await pool.query("SELECT d.id,d.group_id,d.draw_date,p.category,p.contribution_amount::text AS amount,to_jsonb(d)->>'payment_window_start' AS payment_window_start,to_jsonb(d)->>'payment_deadline' AS payment_deadline FROM draws d JOIN equb_groups g ON g.id=d.group_id JOIN equb_plans p ON p.id=g.plan_id JOIN equb_memberships em ON em.group_id=g.id AND em.member_id=$2 AND em.status='active' WHERE d.id=$1 AND d.status='scheduled' AND g.status IN ('open','active')",[dm[1],member.id]);if(!r.rowCount)return json({error:"Draw not found"},404);
+ const d=r.rows[0],start=Date.parse(d.payment_window_start),deadline=Date.parse(d.payment_deadline),drawAt=Date.parse(d.draw_date);
+ const configured=!!d.amount&&Number(d.amount)>0&&Number.isFinite(start)&&Number.isFinite(deadline)&&start<=deadline&&deadline<=drawAt;
+ const q=await pool.query("SELECT em.id,em.member_id=$2 AS mine,CASE WHEN $3::boolean THEN (m.status='active' AND em.joined_at<=$5::timestamptz AND COALESCE((SELECT SUM(pr.amount) FROM payment_records pr WHERE pr.membership_id=em.id AND pr.member_id=em.member_id AND pr.status='approved' AND trim(pr.currency)='ETB' AND pr.payment_date>=$4::timestamptz AND pr.payment_date<=$5::timestamptz AND pr.payment_date<=now()),0)>=$6::numeric) ELSE false END AS eligible FROM equb_memberships em JOIN members m ON m.id=em.member_id WHERE em.group_id=$1 AND em.status='active' ORDER BY em.joined_at,em.id",[d.group_id,member.id,configured,configured?d.payment_window_start:null,configured?d.payment_deadline:null,configured?d.amount:null]);return json({category:d.category,configured,slots:q.rows.map(s=>({mine:s.mine,eligible:s.eligible,...(s.mine?{name:member.full_name}:{})}))});
+ }
+ return json({error:"Not found"},404);
+ }catch{return json({error:"Draw information unavailable"},503);}
+}
+
 export default {
   async fetch(request) {
     const origin = request.headers.get("origin");
@@ -92,6 +127,7 @@ export default {
     }});
 
     const path = new URL(request.url).pathname.replace(/\/$/, "") || "/";
+    if (path.startsWith("/member/draw-")) return handleMemberDraw(request,path);
     if (path === "/health" && request.method === "GET") {
       try { await pool.query("SELECT 1"); return json({ status: "ok", service: "Tilla Equb Admin API", database: "connected" }); }
       catch { return json({ status: "error", service: "Tilla Equb Admin API", database: "unavailable" }, 503); }
