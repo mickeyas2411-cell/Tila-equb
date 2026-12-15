@@ -898,24 +898,14 @@ html,body,.app,#home{background:#f3f8fa}
  <div class="search">🔎 <input id="groupSearch" placeholder="እቁብ ይፈልጉ..." oninput="filterGroups()"></div>
  <div class="tabs" id="regularTabs"><button class="on" onclick="setRegularType('ሁሉም',this)">ሁሉም</button><button onclick="setRegularType('የቀን',this)">የቀን</button><button onclick="setRegularType('ሳምንታዊ',this)">ሳምንታዊ</button><button onclick="setRegularType('10 ቀን',this)">10 ቀን</button><button onclick="setRegularType('ወርሃዊ',this)">ወርሃዊ</button></div>
  <div id="groupList"></div>
- <p class="small muted" style="margin-top:14px">የሚታዩት እቁቦች ለማሳያ የተቀመጡ ናሙናዎች ናቸው።</p>
+ <p class="small muted" style="margin-top:14px">የተከፈቱ የእቁብ ግሩፖች።</p>
 </div></section>
 
-<section id="item" class="screen"><div class="topbar"><h2>የእቃ እቁብ</h2></div><div class="page">
- <div class="package card" onclick="openItem('የቤት ቁሳቁስ','ሶፋ፣ ቴሌቪዥን፣ ፍሪጅ እና ሌሎች የቤት እቃዎች')"><div class="package-top"><div class="package-icon">🏠</div><div><h3>የቤት ቁሳቁስ</h3><p>በእቁብ የቤት እቃዎችን ያግኙ።</p></div></div></div>
- <div class="package card" onclick="openItem('የመኪና እቁብ','የመኪና እቁብ ዕቅድና የአባልነት መስፈርቶች')"><div class="package-top"><div class="package-icon">🚗</div><div><h3>የመኪና እቁብ</h3><p>ለተለያዩ የመኪና አይነቶች የተዘጋጀ እቅድ።</p></div></div></div>
- <div class="package card" onclick="openItem('ሌሎች እቃዎች','ሌሎች የተመረጡ እቃዎችን በእቁብ ያግኙ።')"><div class="package-top"><div class="package-icon">🎁</div><div><h3>ሌሎች</h3><p>ሌሎች የእቃ እቁብ አማራጮች።</p></div></div></div>
- <div class="card" style="padding:14px;margin-top:15px"><b style="color:var(--burgundy);font-size:12px">ማስታወሻ</b><p class="small muted" style="margin-top:6px">የእቃ ዋጋ፣ የክፍያ መጠንና የማስረከቢያ ደንቦች በአድሚን ይወሰናሉ።</p></div>
-</div></section>
+<section id="item" class="screen"><div class="topbar"><h2>የእቃ እቁብ</h2></div><div class="page"><div id="itemCatalog"></div></div></section>
 
 <section id="itemDetails" class="screen"><div class="topbar"><button class="back" onclick="go('item')">‹</button><h2>የእቃ እቁብ ዝርዝር</h2></div><div class="page"><div class="amount-card card"><div id="itemTitle" class="amount-label">የቤት ቁሳቁስ</div><h2 style="color:var(--burgundy);margin-top:9px">የእቁብ መረጃ</h2><p id="itemDescription" class="small muted" style="margin-top:8px"></p><div class="info" style="margin-top:12px"><span>የክፍያ ዕቅድ</span><b>በአድሚን ይወሰናል</b></div><div class="info"><span>የአባልነት ሁኔታ</span><b>ማመልከቻ ይፈልጋል</b></div></div><button class="primary" style="margin-top:16px" onclick="toast('የእቃ እቁብ ማመልከቻ በBackend ሲገናኝ ይሰራል')">ለመቀላቀል ያመልክቱ</button></div></section>
 
-<section id="special" class="screen"><div class="topbar"><h2>45 ቀን ልዩ እቁብ</h2></div><div class="page">
- <div class="card" style="padding:14px;margin-bottom:14px"><b style="color:var(--burgundy);font-size:12px">የ45 ቀን ልዩ እቁብ</b><p class="small muted" style="margin-top:5px">ከታች ያሉትን የክፍያ ዕቅዶች ይምረጡ። የመጨረሻ ውሎችና ብቁነት በድርጅቱ ይረጋገጣሉ።</p></div>
- <div class="package card" onclick="openPackage('45 ቀን ልዩ እቁብ · 1,000','100,000 Br','1,000 Br','45 ቀን','በአድሚን ይረጋገጣል')"><div class="package-top"><div class="package-icon">✦</div><div><h3>45 ቀን · 1,000 Br</h3><p>የቀን ክፍያ 1,000 Br</p></div></div><div class="package-row"><span>የሚቀበሉት መጠን</span><strong>100,000 Br</strong></div></div>
- <div class="package card featured" onclick="openPackage('45 ቀን ልዩ እቁብ · 2,000','200,000 Br','2,000 Br','45 ቀን','በአድሚን ይረጋገጣል')"><div class="package-top"><div class="package-icon">✦</div><div><h3>45 ቀን · 2,000 Br</h3><p>የቀን ክፍያ 2,000 Br</p></div></div><div class="package-row"><span>የሚቀበሉት መጠን</span><strong>200,000 Br</strong></div></div>
- <div class="package card" onclick="openPackage('45 ቀን ልዩ እቁብ · 3,000','300,000 Br','3,000 Br','45 ቀን','በአድሚን ይረጋገጣል')"><div class="package-top"><div class="package-icon">✦</div><div><h3>45 ቀን · 3,000 Br</h3><p>የቀን ክፍያ 3,000 Br</p></div></div><div class="package-row"><span>የሚቀበሉት መጠን</span><strong>300,000 Br</strong></div></div>
-</div></section>
+<section id="special" class="screen"><div class="topbar"><h2>45 ቀን ልዩ እቁብ</h2></div><div class="page"><div id="specialCatalog"></div></div></section>
 
 <section id="packageDetails" class="screen"><div class="topbar"><button class="back" onclick="go('special')">‹</button><h2>የእቅድ ዝርዝር</h2></div><div class="page">
  <div class="amount-card card"><div id="packageTitle" class="amount-label">45 ቀን ልዩ እቁብ</div><div id="packageAmount" class="amount">200,000 Br</div>
@@ -966,8 +956,8 @@ html,body,.app,#home{background:#f3f8fa}
 </div></section>
 
 <section id="digitalId" class="screen"><div class="topbar"><button class="back" onclick="go('home')">‹</button><h2>የአባልነት መታወቂያ</h2></div><div class="page">
- <div class="digital-card"><div class="id-top"><span>TILLA EQUB</span><span>MEMBER CARD</span></div><div class="id-person"><div class="id-photo">M</div><div><h3>Mickeyas Minda</h3><p>ID: TE-2026-004581</p><p>Ethiopia</p></div></div><div class="qr"></div><div style="text-align:center;font-size:9px;opacity:.7">QR verification will be connected to the server</div></div>
- <p class="small muted" style="margin-top:12px">ይህ የአባልነት ካርድ የእይታ ናሙና ነው፤ የQR ማረጋገጫ አሁን አይሰራም።</p>
+ <div class="digital-card"><div class="id-top"><span>TILLA EQUB</span><span>MEMBER CARD</span></div><div class="id-person"><div class="id-photo">—</div><div><h3>ንቁ አባልነት ያስፈልጋል</h3><p>—</p><p>Ethiopia</p></div></div><div style="text-align:center;font-size:9px;opacity:.7">QR ማረጋገጫ ገና አልተገናኘም</div></div>
+ <p class="small muted" style="margin-top:12px">የአባልነት መረጃዎ ከዳታቤዝ ይነበባል።</p>
 </div></section>
 
 <section id="profile" class="screen"><div class="topbar"><h2>የእኔ ፕሮፋይል</h2></div><div class="page">
@@ -993,7 +983,7 @@ async function tillaFull(){try{if(document.fullscreenElement){await document.exi
 document.addEventListener('fullscreenchange',()=>{const b=document.getElementById('td-full');if(b){b.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Fullscreen');b.title=document.fullscreenElement?'Exit fullscreen':'Fullscreen';}});
 const screens=[...document.querySelectorAll('.screen')];
 const tabFor={home:'home',regular:'regular',item:'regular',itemDetails:'regular',special:'regular',packageDetails:'regular',application:'regular',myEqub:'regular',draw:'draw',payments:'payments',profile:'profile',documents:'profile',digitalId:'profile',login:'profile',signup:'profile',otp:'profile',scanner:'profile',splash:'home'};
-function go(id){if(!screens.some(s=>s.id===id))return;screens.forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#tillaNav [data-tab]').forEach(b=>{const selected=b.dataset.tab===tabFor[id];b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);if(id==='draw')loadMemberDraws();if(id==='regular')loadProductionGroups();if(window.loadMemberScreen)window.loadMemberScreen(id)}
+function go(id){if(!screens.some(s=>s.id===id))return;screens.forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#tillaNav [data-tab]').forEach(b=>{const selected=b.dataset.tab===tabFor[id];b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);if(id==='draw')loadMemberDraws();if(id==='regular')loadProductionGroups();if(id==='special'||id==='item')loadCategoryCatalog(id);if(window.loadMemberScreen)window.loadMemberScreen(id)}
 const opening=document.getElementById('tillaOpening');
 if(opening){setTimeout(()=>opening.classList.add('done'),window.matchMedia('(prefers-reduced-motion: reduce)').matches?60:1250)}
 
@@ -1035,6 +1025,6 @@ document.querySelectorAll('.scan-types button').forEach(b=>b.addEventListener('c
 renderGroups();
 go('home');
 </script>
-<script type="module" src="assets/member-auth.js"></script>
+<script>async function loadCategoryCatalog(category){const el=document.getElementById(category+'Catalog');if(!el)return;el.textContent='በመጫን ላይ…';try{const response=await fetch(drawApiBase+'/public/catalog',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();const plans=(data.plans||[]).filter(p=>p.category===category);el.replaceChildren();for(const p of plans){const card=document.createElement('div');card.className='package card';const title=document.createElement('h3');title.textContent=p.name_am||p.name;const detail=document.createElement('p');detail.className='small muted';detail.textContent=p.description||'';const amount=document.createElement('p');amount.textContent='ክፍያ: '+(p.contribution_amount??'—')+' Br · ቆይታ: '+(p.duration_days??'—')+' ቀን';card.append(title,detail,amount);const matching=(data.groups||[]).filter(g=>g.plan_id===p.id);if(!matching.length){const n=document.createElement('p');n.className='small muted';n.textContent='ክፍት ግሩፕ የለም።';card.append(n)}for(const g of matching){const row=document.createElement('div');row.className='row';const name=document.createElement('span');name.className='grow';name.textContent=g.group_name+' · '+g.member_count+'/'+(g.member_limit??'—');const b=document.createElement('button');b.className='join';b.textContent='ጠይቅ';b.dataset.group=g.id;b.onclick=()=>joinGroup(b);row.append(name,b);card.append(row)}el.append(card)}if(!plans.length)el.textContent='ንቁ ዕቅድ የለም።'}catch{el.textContent='የእቁብ መረጃ መጫን አልተቻለም።'}}</script><script type="module" src="assets/member-auth.js"></script>
 </body>
 </html>
