@@ -41,58 +41,107 @@ dialog{border:1px solid #49627b;border-radius:18px;background:#102b48;color:whit
 @media(max-height:490px){main{overflow-y:auto}.stage{min-height:160px}.wheel-shell{width:150px}.header-tools .preview{display:none}}
 @media(min-width:760px){main{max-width:650px}.wheel-shell{width:min(65vw,calc(100cqh - 12px),440px)}}
 @media(prefers-reduced-motion:reduce){.wheel{transition:none}}
+
+/* TILLA DRAW SIGNATURE · named groups / member names */
+:root{--bg:#06162c;--gold:#f4d38a;--muted:#b4c8dd;--line:#a3c4e124}
+.app{background:radial-gradient(ellipse at 50% 48%,#21507b65,transparent 54%),linear-gradient(160deg,#061429 0%,#0c2443 50%,#0f355a 100%);isolation:isolate}
+.app:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("assets/tilla-equb-mark.svg?v=official-logo-20261212") 115% 20%/min(52vw,300px) auto no-repeat;opacity:.025}
+header{border-bottom:1px solid #e4bc6d24;background:linear-gradient(115deg,#0a1b34,#123354);padding-left:16px;padding-right:16px}
+.brand img{box-shadow:0 0 0 3px #d9a44115,0 4px 12px #0004}
+.brand strong{font-size:16px;letter-spacing:.1px}.brand small{letter-spacing:2px;color:#e8c77c}
+.preview{font-size:8px;background:#f4d38a0d}
+main{gap:8px;padding:10px 14px 8px}
+.top-title h1{font-size:20px;font-weight:850;letter-spacing:.2px}
+.config{display:flex;align-items:center;gap:5px;background:#ffffff08;color:#f2d28b;border-color:#d3b06538}.config svg{width:15px;height:15px}
+.group-select{position:relative;display:flex;gap:11px;align-items:center;padding:10px 12px;border-radius:16px;flex:none;background:linear-gradient(120deg,#19436a,#102e50);border:1px solid #b2c8e138;box-shadow:0 8px 24px #0002,inset 0 1px #ffffff15}
+.group-emblem{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:12px;color:#f5d68d;background:linear-gradient(145deg,#d3a54a35,#e8c67712);border:1px solid #e2bd6344}.group-emblem svg{width:24px;height:24px}
+.group-copy{flex:1;min-width:0}.group-copy label{display:block;font-size:9px;color:#c1d0e1;letter-spacing:.3px}
+.group-copy select{display:block;width:100%;appearance:none;border:0;background:transparent;color:white;font-size:16px;font-weight:850;min-height:25px;padding:0 20px 0 0;cursor:pointer;outline-offset:0}.group-copy option,.group-copy optgroup{background:#102d4c;color:white;font-size:13px}
+.group-copy small{display:block;font-size:9px;color:#efd08c;margin-top:2px}
+.group-chevron{width:19px;height:19px;position:absolute;right:12px;top:30px;pointer-events:none;color:#f4d38a}
+.schedule>div{background:linear-gradient(135deg,#ffffff0c,#ffffff04);border-radius:12px;padding:8px 10px}.schedule strong{font-size:11px}
+.stat{background:linear-gradient(145deg,#ffffff0d,#ffffff04);border-color:#c3d8ed20;border-radius:12px;padding:7px 4px}.stat b{font-size:21px;font-weight:850}.stat small{font-size:9px}
+.stage:before{content:"";position:absolute;width:min(88%,calc(100cqh - 1px));aspect-ratio:1;border:1px solid #e8be6230;border-radius:50%;box-shadow:0 0 0 8px #f4d38a09,0 0 40px #d5ac4420;pointer-events:none}
+.wheel-shell{width:min(88vw,calc(100cqh - 12px),460px);padding:12px;background:linear-gradient(135deg,#fff3bf 0%,#e7bd67 16%,#926018 34%,#ffe6a1 51%,#ba8531 72%,#f4d688 90%);box-shadow:0 0 0 3px #f5d58c30,0 0 0 9px #d9a4410c,0 18px 50px #0006,inset 0 0 0 2px #fff2bd9c}
+.wheel{border:2px solid #fce1a1;box-shadow:inset 0 0 10px #0005}
+.hub{width:33%;border-width:3px;box-shadow:0 0 0 4px #071a2d8c,0 8px 23px #0007,inset 0 0 0 2px #ffffff25;background:radial-gradient(circle at 35% 15%,#30689a,#102f53 60%,#081c35)}.hub img{width:44%;height:44%;padding:3px}.hub b{font-size:clamp(9px,2.8vw,13px)}.hub small{font-size:6px;letter-spacing:.8px}
+.rim i:after{background:#fff6d5;width:4px;height:4px;box-shadow:0 0 4px #fff7b9}
+.wheel-caption{flex:none;display:flex;align-items:center;justify-content:space-between;color:#d7e1ec;font-size:10px;margin:0 1px}.wheel-caption button{display:flex;align-items:center;gap:4px;background:#ffffff0b;border:1px solid #d3b06538;color:#f4d38a;padding:4px 8px;border-radius:8px;font-size:10px}.wheel-caption svg{width:14px;height:14px}
+.legend{font-size:9px;gap:16px}.personal{background:linear-gradient(120deg,#22466a80,#ffffff08);border-radius:15px;border-color:#97b3d335;box-shadow:0 6px 18px #0002}.personal-copy b{font-size:14px;color:#fff}.personal button{background:linear-gradient(135deg,#f8e3aa,#d9aa52);box-shadow:0 4px 12px #0002}
+.zoom-dialog{width:min(96vw,900px);max-width:none;max-height:90dvh;padding:12px;overflow:hidden}.zoom-tools{display:flex;gap:12px;align-items:center;justify-content:center;margin-bottom:10px;font-size:12px}.zoom-tools button{width:36px;height:32px;border-radius:8px;background:#244a70;border:1px solid var(--line);font-size:20px}.zoom-scroll{overflow:auto;width:100%;height:min(58dvh,650px);background:#071a31;border-radius:12px;overscroll-behavior:contain}.zoom-scroll svg{display:block;max-width:none;flex:none}
+@media(max-height:680px){main{gap:5px;padding:6px 10px}.top-title h1{font-size:17px}.group-select{padding:7px 9px;gap:8px}.group-emblem{width:33px;height:33px}.group-emblem svg{width:19px;height:19px}.group-copy select{font-size:14px;min-height:20px}.group-chevron{top:21px}.schedule>div{padding:5px 7px}.schedule strong{font-size:10px}.stat b{font-size:17px}.wheel-shell{padding:8px}.wheel-caption button{padding:2px 6px}.legend{font-size:8px}.personal{padding:6px}.personal-copy b{font-size:12px}}
+@media(min-width:760px){.wheel-shell{width:min(70vw,calc(100cqh - 12px),480px)}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header><div class="brand"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt="ጥላ እቁብ"><div><strong>ጥላ እቁብ</strong><small>TILLA EQUB</small></div></div><div class="header-tools"><span class="preview">የንድፍ ማሳያ</span><button class="tool" id="full" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button></div></header>
 <main>
-<div class="top-title"><div><h1>የዕጣ ማውጫ</h1><p>የእቁብ ቡድንና የዕጣ ዙር</p></div><button class="config" id="configOpen">⚙ የማሳያ ቅንብር</button></div>
-<div class="select-row"><div class="field"><label for="category">የእቁብ አይነት</label><select id="category"><option value="regular">መደበኛ እቁብ</option><option value="item">የእቃ እቁብ</option><option value="special">ልዩ እቁብ</option></select></div><div class="field"><label for="frequency">የእቁብ ዕቅድ</label><select id="frequency"></select></div></div>
-<div class="sizes" aria-label="የአባላት ብዛት"><button data-size="10">10</button><button data-size="50">50</button><button data-size="100">100</button><button data-size="200">200</button><button id="custom">ሌላ ብዛት</button></div>
+<div class="top-title"><div><h1>የዕጣ ማውጫ</h1><p>የአባላት ዕጣ መርሐ ግብር</p></div><button class="config" id="configOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/></svg><span>ቅንብር</span></button></div>
+<div class="group-select"><div class="group-emblem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><path d="M2 20v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6M18 13a5 5 0 0 1 4 5v2"/></svg></div><div class="group-copy"><label for="equbGroup">የእኔ እቁብ</label><select id="equbGroup" aria-label="የእቁብ ስም"></select><small id="groupMeta"></small></div><svg class="group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></div>
 <div class="schedule"><div><small>የዕጣ ቀንና ሰዓት (EAT)</small><strong id="drawDate">አልተወሰነም</strong></div><div><small>የክፍያ መጨረሻ (EAT)</small><strong id="deadline">አልተወሰነም</strong></div></div>
 <div class="stats"><div class="stat"><b id="total">50</b><small>ጠቅላላ አባላት</small></div><div class="stat"><b id="eligible">40</b><small>ብቁ አባላት</small></div><div class="stat"><b id="blank">10</b><small>ባዶ ቦታ</small></div></div>
-<div class="stage"><div class="wheel-shell"><div class="rim" id="rim"></div><div class="pointer"></div><div class="wheel" id="wheel"><svg id="segments" viewBox="0 0 360 360" role="img" aria-label="የዕጣ ጎማ"></svg></div><button class="hub" id="spin" aria-label="የጎማ እንቅስቃሴ ማሳያ"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt=""><b id="hubText">ዕጣ ማሳያ</b><small>PREVIEW</small></button></div></div>
-<div class="legend"><span><i></i>ብቁ</span><span><i></i>ባዶ</span><span><i></i>የእኔ ቦታ</span></div>
+<div class="stage"><div class="wheel-shell"><div class="rim" id="rim"></div><div class="pointer"></div><div class="wheel" id="wheel"><svg id="segments" viewBox="0 0 360 360" role="img" aria-label="የዕጣ ጎማ"></svg></div><button class="hub" id="spin" aria-label="የጎማ እንቅስቃሴ ማሳያ"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt=""><b id="hubText">ዕጣ ማሳያ</b><small>DRAW PREVIEW</small></button></div></div>
+<div class="wheel-caption"><span id="wheelHint">የብቁ አባላት ስም</span><button id="zoomOpen" type="button"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg> አጉላ</button></div><div class="legend"><span><i></i>ብቁ</span><span><i></i>ባዶ</span><span><i></i>የእኔ ቦታ</span></div>
 <div class="personal"><div id="myIcon" class="state">✓</div><div class="personal-copy"><small>የእኔ ቦታ · የንድፍ ማሳያ</small><b id="myTitle"></b><p id="myNote"></p></div><button id="listOpen">አባላት</button></div>
 </main>
-<footer><span>የንድፍ ማሳያ · እውነተኛ ዕጣ አያወጣም</span><a href="./index.html">ወደ አፕ →</a></footer>
+<footer><span>የማሳያ ስሞች · እውነተኛ ዕጣ አያወጣም</span><a href="./index.html">ወደ አፕ →</a></footer>
 </div>
-<dialog id="configDialog"><div class="modal-head"><h2>የማሳያ ቅንብር</h2><button type="button" class="close" data-close="configDialog" aria-label="ዝጋ">×</button></div><form id="configForm"><div class="form-grid"><label>ጠቅላላ አባላት<input id="cfgN" type="number" min="1" max="2000" required></label><label>ብቁ አባላት<input id="cfgEligible" type="number" min="0" required></label><label class="full">የእኔ የማሳያ ቁጥር<input id="cfgMine" type="number" min="1" required></label><label class="full">የክፍያ መጨረሻ (የአዲስ አበባ ሰዓት)<input type="datetime-local" id="cfgDeadline"></label><label class="full">የዕጣ ጊዜ (የአዲስ አበባ ሰዓት)<input type="datetime-local" id="cfgDate"></label></div><p class="modal-note">ይህ ማሳያ ብቻ ነው። ቁጥሮችና ቀኖች የእውነተኛ አባላት መረጃ አይደሉም።</p><button class="save" type="submit">ተግብር</button></form></dialog>
-<dialog id="listDialog"><div class="modal-head"><h2>የማሳያ አባላት</h2><button class="close" data-close="listDialog" aria-label="ዝጋ">×</button></div><input id="memberSearch" class="search" type="search" placeholder="በአባል ቁጥር ፈልግ" aria-label="በአባል ቁጥር ፈልግ"><p class="modal-note">ብቁ ያልሆኑ ቦታዎች ስም የላቸውም።</p><div class="member-list" id="memberList"></div></dialog>
+<dialog id="configDialog"><div class="modal-head"><h2>የማሳያ ቅንብር</h2><button type="button" class="close" data-close="configDialog" aria-label="ዝጋ">×</button></div><form id="configForm"><div class="form-grid"><label>የእቁቡ አባላት<input id="cfgN" type="number" readonly required></label><label>ብቁ አባላት<input id="cfgEligible" type="number" min="0" required></label><label class="full">የእኔ የማሳያ አባል<input id="cfgMine" type="number" min="1" required></label><label class="full">የክፍያ መጨረሻ (የአዲስ አበባ ሰዓት)<input type="datetime-local" id="cfgDeadline"></label><label class="full">የዕጣ ጊዜ (የአዲስ አበባ ሰዓት)<input type="datetime-local" id="cfgDate"></label></div><p class="modal-note">የእቁብና የአባላት ስሞች፣ ክፍያና ቀኖች ለዲዛይን ብቻ የተዘጋጁ የማሳያ መረጃዎች ናቸው።</p><button class="save" type="submit">ተግብር</button></form></dialog>
+<dialog id="listDialog"><div class="modal-head"><h2>የማሳያ አባላት</h2><button class="close" data-close="listDialog" aria-label="ዝጋ">×</button></div><input id="memberSearch" class="search" type="search" placeholder="በአባል ስም ፈልግ" aria-label="በአባል ስም ፈልግ"><p class="modal-note">ብቁ ያልሆኑ ቦታዎች ስም የላቸውም።</p><div class="member-list" id="memberList"></div></dialog>
+<dialog id="zoomDialog" class="zoom-dialog"><div class="modal-head"><h2>የአባላት ስም ማሳያ</h2><button class="close" data-close="zoomDialog" aria-label="ዝጋ">×</button></div><p class="modal-note">ጎማውን ለማንበብ አጉሉ እና ወደ ጎን ያንቀሳቅሱ።</p><div class="zoom-tools"><button id="zoomMinus">−</button><span id="zoomLevel">100%</span><button id="zoomPlus">+</button></div><div class="zoom-scroll" id="zoomScroll"><svg id="zoomSvg" viewBox="0 0 360 360" role="img" aria-label="የአባላት ስም"></svg></div></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const schemes={regular:{colors:['#e8c569','#245b91','#c4983b','#3378ab'],plans:['የቀን','ሳምንታዊ','10 ቀን','ወርሃዊ']},item:{colors:['#ebcc7b','#167778','#b79543','#36a097'],plans:['የቤት ዕቃ','መኪና','ሌሎች']},special:{colors:['#e6bd62','#4f57a0','#c08b43','#7967ac'],plans:['45 ቀን']}}; 
-let state={n:50,eligible:40,mine:1,category:'regular',date:'',deadline:''},slots=[],angle=0,revision=0,spinning=false;
+
+const demoGroups=[
+{id:'bole',name:'ቦሌ ዕለታዊ እቁብ',type:'regular',detail:'የቀን እቁብ',n:10,eligible:8},
+{id:'ayat',name:'አያት ዕለታዊ እቁብ',type:'regular',detail:'የቀን እቁብ',n:20,eligible:17},
+{id:'weekly',name:'አንድነት ሳምንታዊ እቁብ',type:'regular',detail:'ሳምንታዊ እቁብ',n:50,eligible:40},
+{id:'family',name:'የቤተሰብ ወርሃዊ እቁብ',type:'regular',detail:'ወርሃዊ እቁብ',n:100,eligible:85},
+{id:'house',name:'የቤት ዕቃ እቁብ',type:'item',detail:'የእቃ እቁብ',n:50,eligible:43},
+{id:'car',name:'የመኪና እቁብ',type:'item',detail:'የእቃ እቁብ',n:100,eligible:90},
+{id:'special',name:'የ45 ቀን ልዩ እቁብ',type:'special',detail:'ልዩ እቁብ',n:200,eligible:175}
+];
+const firstNames=['አበበ','ሰላም','ሚካኤል','ሀና','ዳዊት','ሳራ','ዮሐንስ','ሄለን','ሳሙኤል','ሩት','ብርሃኑ','ሜሮን','ተስፋዬ','ማርታ','ናትናኤል','ሊያ','ሙሉጌታ','ኤደን','በቀለ','ቤተልሔም','አማኑኤል','ሶፊያ','ሄኖክ','ምሕረት','አዲሱ','አስቴር','ሰሎሞን','ፍቅር','ታምራት','ኤልሳ','ጌታቸው','ሀይማኖት','ያሬድ','ሊዲያ','ኤልያስ','ድንቅነሽ','ሙሉቀን','ትዕግሥት','ዮናስ','ራሔል'];
+const lastNames=['ታደሰ','ወልደ','ገብረ','ደስታ','በቀለ','ሀይሉ','መኮንን','አለሙ','አሰፋ','ሙላት','ደምሴ','ታምሩ','ጌታቸው','ሙሉጌታ','አበራ','ከበደ','ተስፋዬ','ዳኛው','ተፈራ','ከፍያለው','ግርማ','ማሞ','መለሰ','ተክለ','ፈቃዱ','ሰለሞን','ታዬ','በላይ','አማረ','መንግሥቱ','ለማ','ደበበ','ዘውዴ','ይልማ','አብርሃም','ተሾመ','ሹመቴ','አክሊሉ','ወርቁ','ሚካኤል','ሰይፉ','ደጀኔ','ጫኔ','ሰማኸኝ','አስራት','መስፍን','ተገኝ','ደሳለኝ','አየለ','ተመስገን'];
+function sampleName(i){return firstNames[i%firstNames.length]+' '+lastNames[Math.floor(i/firstNames.length)%lastNames.length]}
+let state={group:'bole',n:10,eligible:8,mine:2,category:'regular',date:'',deadline:''},slots=[],angle=0,revision=0,spinning=false,zoomFactor=1;
+
 const NS='http://www.w3.org/2000/svg';
 function node(tag,attrs){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e}
 function polar(a,r){return [180+Math.cos(a)*r,180+Math.sin(a)*r]}
-function buildSlots(n,e){return Array.from({length:n},(_,i)=>({number:i+1,eligible:Math.floor((i+1)*e/n)>Math.floor(i*e/n)}))}
+function buildSlots(n,e){return Array.from({length:n},(_,i)=>({number:i+1,name:sampleName(i),eligible:Math.floor((i+1)*e/n)>Math.floor(i*e/n)}))}
 function pad(i){return String(i).padStart(2,'0')}
 function scheduleText(v){return v?v.replace('T',' · '):'አልተወሰነም'}
-function plans(){const p=$('frequency');p.replaceChildren();for(const text of schemes[state.category].plans){const o=document.createElement('option');o.textContent=text;p.append(o)}}
+function plans(){const p=$('equbGroup');p.replaceChildren();for(const [category,label] of [['regular','መደበኛ እቁብ'],['item','የእቃ እቁብ'],['special','ልዩ እቁብ']]){const opt=document.createElement('optgroup');opt.label=label;for(const g of demoGroups.filter(x=>x.type===category)){const o=document.createElement('option');o.value=g.id;o.textContent=g.name;opt.append(o)}p.append(opt)}p.value=state.group}
+function updateGroup(){const g=demoGroups.find(x=>x.id===$('equbGroup').value);if(!g)return;state={group:g.id,n:g.n,eligible:g.eligible,mine:Math.min(2,g.n),category:g.type,date:'',deadline:''};render()}
 function render(){revision++;spinning=false;$('spin').disabled=false;$('hubText').textContent='ዕጣ ማሳያ';slots=buildSlots(state.n,state.eligible);const svg=$('segments');svg.replaceChildren();const wheel=$('wheel');wheel.style.transition='none';wheel.style.transform='rotate(0deg)';angle=0;void wheel.offsetWidth;wheel.style.transition='';
  const colors=schemes[state.category].colors,n=slots.length;
  for(const [i,s] of slots.entries()){const a=-Math.PI/2+i*2*Math.PI/n,b=a+2*Math.PI/n,m=(a+b)/2,p=polar(a,179),q=polar(b,179),fill=s.eligible?colors[i%4]:'#43536a',own=s.number===state.mine;
  const piece=n===1?node('circle',{cx:180,cy:180,r:179,fill}):node('path',{d:'M180 180 L'+p.join(' ')+' A179 179 0 0 1 '+q.join(' ')+' Z',fill,stroke:'#0a2442','stroke-width':n>200?.25:n>100?.4:n>50?.65:1.15});
- const tip=node('title',{});tip.textContent=s.eligible?'አባል '+pad(s.number)+(own?' · የእኔ ቦታ':''):'ባዶ ቦታ '+pad(s.number);piece.append(tip);svg.append(piece);
- if(s.eligible&&n<=50){const xy=polar(m,n<=15?132:158),t=node('text',{x:xy[0],y:xy[1],fill:i%2===0?'#112b45':'#fff','font-size':n<=15?11:n<=30?8:5.5,'font-weight':800,'text-anchor':'middle','dominant-baseline':'central'});t.textContent=pad(s.number);svg.append(t)}
+ const tip=node('title',{});tip.textContent=s.eligible?s.name+(own?' · የእኔ ቦታ':''):'ባዶ ቦታ '+pad(s.number);piece.append(tip);svg.append(piece);
+ if(s.eligible){const degrees=m*180/Math.PI,reverse=Math.cos(m)<0,xy=polar(m,121),font=Math.min(12,Math.max(.27,2*Math.PI*115/n*.66));const t=node('text',{x:xy[0],y:xy[1],transform:'rotate('+(degrees+(reverse?180:0))+' '+xy.join(' ')+')',fill:i%2===0?'#10253b':'#fff','font-size':font,'font-weight':750,'text-anchor':'middle','dominant-baseline':'central','pointer-events':'none'});t.textContent=s.name;svg.append(t)}
  if(own){const xy=polar(m,173);svg.append(node('circle',{cx:xy[0],cy:xy[1],r:n>100?2.8:4.4,fill:'#fff',stroke:'#b68839','stroke-width':1.4}))}
  }
  svg.append(node('circle',{cx:180,cy:180,r:150,fill:'none',stroke:'#ffffff40','stroke-width':.8,'pointer-events':'none'}));
  svg.setAttribute('aria-label',n+' ክፍሎች፣ '+state.eligible+' ብቁ፣ '+(n-state.eligible)+' ባዶ');
  $('total').textContent=n;$('eligible').textContent=state.eligible;$('blank').textContent=n-state.eligible;$('drawDate').textContent=scheduleText(state.date);$('deadline').textContent=scheduleText(state.deadline);
- const mine=slots[state.mine-1];$('myIcon').textContent=mine.eligible?'✓':'—';$('myIcon').classList.toggle('blank',!mine.eligible);$('myTitle').textContent=mine.eligible?'አባል '+pad(mine.number)+' · ብቁ':'ቦታ '+pad(mine.number)+' · ባዶ';$('myNote').textContent=mine.eligible?'የማሳያ ክፍያ በጊዜው ተፈጽሟል':'የማሳያ ክፍያ ዘግይቷል ወይም አልተፈጸመም';
- document.querySelectorAll('[data-size]').forEach(b=>{const on=+b.dataset.size===n;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});$('custom').classList.toggle('active',![10,50,100,200].includes(n));
+ const mine=slots[state.mine-1];$('myIcon').textContent=mine.eligible?'✓':'—';$('myIcon').classList.toggle('blank',!mine.eligible);$('myTitle').textContent=mine.name+' · '+(mine.eligible?'ብቁ':'ባዶ');$('myNote').textContent=mine.eligible?'የማሳያ ክፍያ በጊዜው ተፈጽሟል':'የማሳያ ክፍያ ዘግይቷል ወይም አልተፈጸመም';
+ const g=demoGroups.find(x=>x.id===state.group);$('groupMeta').textContent=g.detail+' · የማሳያ ቡድን';$('wheelHint').textContent=n>30?'ሙሉ ስሞችን ለማንበብ አጉሉ':'የብቁ አባላት ስም';
 }
 function openConfig(){$('cfgN').value=state.n;$('cfgEligible').value=state.eligible;$('cfgEligible').max=state.n;$('cfgMine').value=state.mine;$('cfgMine').max=state.n;$('cfgDate').value=state.date;$('cfgDeadline').value=state.deadline;$('cfgDate').setCustomValidity('');$('configDialog').showModal()}
-function showMembers(){const q=$('memberSearch').value.trim().toLowerCase(),f=document.createDocumentFragment();for(const s of slots){const name=s.eligible?'አባል '+pad(s.number):'ባዶ ቦታ '+pad(s.number);if(q&&!name.toLowerCase().includes(q)&&!String(s.number).includes(q))continue;const row=document.createElement('div');row.className='member-row'+(!s.eligible?' blank':'')+(s.number===state.mine?' mine':'');const text=document.createElement('span');text.textContent=name+(s.number===state.mine?' · የእኔ ቦታ':'');const status=document.createElement('small');status.textContent=s.eligible?'ብቁ':'ብቁ ያልሆነ';row.append(text,status);f.append(row)}if(!f.childNodes.length){const p=document.createElement('p');p.textContent='የሚመሳሰል ቁጥር የለም።';f.append(p)}$('memberList').replaceChildren(f)}
-$('category').addEventListener('change',e=>{state.category=e.target.value;plans();render()});
-document.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.size;state.eligible=Math.round(state.eligible/state.n*n);state.n=n;state.mine=Math.min(state.mine,n);render()}));
-$('configOpen').addEventListener('click',openConfig);$('custom').addEventListener('click',openConfig);
+function showMembers(){const q=$('memberSearch').value.trim().toLowerCase(),f=document.createDocumentFragment();for(const s of slots){const name=s.eligible?s.name:'ባዶ ቦታ '+pad(s.number);if(q&&!name.toLowerCase().includes(q)&&!String(s.number).includes(q))continue;const row=document.createElement('div');row.className='member-row'+(!s.eligible?' blank':'')+(s.number===state.mine?' mine':'');const text=document.createElement('span');text.textContent=name+(s.number===state.mine?' · የእኔ ቦታ':'');const status=document.createElement('small');status.textContent=s.eligible?'ብቁ':'ብቁ ያልሆነ';row.append(text,status);f.append(row)}if(!f.childNodes.length){const p=document.createElement('p');p.textContent='የሚመሳሰል ቁጥር የለም።';f.append(p)}$('memberList').replaceChildren(f)}
+$('equbGroup').addEventListener('change',updateGroup);
+$('configOpen').addEventListener('click',openConfig);
+function updateZoom(){const size=Math.max(300,$('zoomScroll').clientWidth)*zoomFactor;$('zoomSvg').style.width=size+'px';$('zoomSvg').style.height=size+'px';$('zoomLevel').textContent=Math.round(zoomFactor*100)+'%'}
+$('zoomOpen').addEventListener('click',()=>{const target=$('zoomSvg');target.replaceChildren(...Array.from($('segments').children,x=>x.cloneNode(true)));$('zoomDialog').showModal();zoomFactor=Math.max(1,Math.ceil(state.n/35));updateZoom()});
+$('zoomMinus').addEventListener('click',()=>{zoomFactor=Math.max(1,zoomFactor/1.5);updateZoom()});
+$('zoomPlus').addEventListener('click',()=>{zoomFactor=Math.min(30,zoomFactor*1.5);updateZoom()});
 $('cfgN').addEventListener('input',()=>{const n=+$('cfgN').value||1;$('cfgEligible').max=n;$('cfgMine').max=n});
-$('configForm').addEventListener('submit',e=>{e.preventDefault();const n=+$('cfgN').value,eligible=+$('cfgEligible').value,mine=+$('cfgMine').value,date=$('cfgDate').value,deadline=$('cfgDeadline').value;if(!Number.isInteger(n)||n<1||n>2000||!Number.isInteger(eligible)||eligible<0||eligible>n||!Number.isInteger(mine)||mine<1||mine>n)return;if(date&&deadline&&deadline>date){$('cfgDate').setCustomValidity('ዕጣው ከክፍያ መጨረሻ በፊት ሊሆን አይችልም።');$('cfgDate').reportValidity();return}state={...state,n,eligible,mine,date,deadline};$('configDialog').close();render()});
+$('configForm').addEventListener('submit',e=>{e.preventDefault();const n=+$('cfgN').value,eligible=+$('cfgEligible').value,mine=+$('cfgMine').value,date=$('cfgDate').value,deadline=$('cfgDeadline').value;if(n!==state.n||!Number.isInteger(n)||n<1||n>2000||!Number.isInteger(eligible)||eligible<0||eligible>n||!Number.isInteger(mine)||mine<1||mine>n)return;if(date&&deadline&&deadline>date){$('cfgDate').setCustomValidity('ዕጣው ከክፍያ መጨረሻ በፊት ሊሆን አይችልም።');$('cfgDate').reportValidity();return}state={...state,n,eligible,mine,date,deadline};$('configDialog').close();render()});
 $('cfgDate').addEventListener('input',()=>$('cfgDate').setCustomValidity(''));$('cfgDeadline').addEventListener('input',()=>$('cfgDate').setCustomValidity(''));
 $('listOpen').addEventListener('click',()=>{$('memberSearch').value='';showMembers();$('listDialog').showModal()});$('memberSearch').addEventListener('input',showMembers);
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',() => $(b.dataset.close).close()));
