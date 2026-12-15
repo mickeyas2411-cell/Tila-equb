@@ -253,6 +253,11 @@ body{background:radial-gradient(ellipse at 8% 5%,#d9a44130 0,transparent 30%),ra
 .admin-authenticated .panel>#status.success{display:none}
 @media(min-width:700px){.member-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:699px){body.admin-authenticated{height:auto;overflow:auto}.admin-authenticated .shell{height:auto;min-height:100svh}.admin-authenticated .panel{height:auto;min-height:100svh;border-radius:0;padding-top:calc(13px + env(safe-area-inset-top))}.member-tools{grid-template-columns:minmax(0,1fr) 118px}.admin-authenticated #dashboard{padding-bottom:110px}}
+
+.account-settings{margin-bottom:13px}.logout-settings{display:block;width:100%;margin-top:14px;border:1px solid #edd1d1;border-radius:12px;padding:13px;background:#fff4f3;color:#a02929;font-weight:800;font-size:14px}
+.product-heading{margin-top:26px}.product-media-input{border:1px dashed #c9d6e7;background:#f8fafd;border-radius:12px;padding:12px}.product-media-input input[type=file]{height:auto;padding:9px;font-size:12px;background:#fff}.product-media-input small{display:block;font-size:11px;color:#66758c;margin-top:7px}
+.media-preview{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:11px;background:#edf2f8;margin-top:10px}.media-preview[hidden],#cancelProduct[hidden]{display:none!important}
+.product-active{display:flex;align-items:center;gap:9px}.product-active input{width:18px;height:18px;accent-color:#173b63}.product-desc{white-space:pre-wrap;overflow-wrap:anywhere}.product-photo-card{width:100%;height:150px;object-fit:contain;background:#f2f5f9;border-radius:10px;margin-top:10px}.product-video-card{width:100%;max-height:180px;background:#edf2f8;border-radius:10px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -272,7 +277,7 @@ body{background:radial-gradient(ellipse at 8% 5%,#d9a44130 0,transparent 30%),ra
     </form>
     <div id="status" class="status" role="status" aria-live="polite"></div>
     <div id="dashboard" class="dashboard">
-      <div class="dash-head"><div class="admin-brandline"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt=""><strong id="adminTitle">Master Admin Dashboard</strong></div><button id="signout" class="signout" type="button">ውጣ</button></div>
+      <div class="dash-head"><div class="admin-brandline"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt=""><strong id="adminTitle">Master Admin Dashboard</strong></div></div>
       <div class="admin-nav" id="adminNav">
         <button class="nav-btn active" data-view="overviewView">Home</button>
         <button class="nav-btn" data-view="reportsView">Reports</button>
@@ -330,7 +335,19 @@ body{background:radial-gradient(ellipse at 8% 5%,#d9a44130 0,transparent 30%),ra
         </div>
         <div id="adminList" class="plan-list"><div class="empty-state">የAdmin ዝርዝር በመጫን ላይ…</div></div></div><div id="adminProfileArea" class="plan-card" style="display:none"></div>
       </section>
-      <section id="settingsView" class="admin-view"><div class="section-head"><h3>Settings · ቅንብሮች</h3></div><div class="plan-card"><div class="plan-name">የስርዓት ቅንብሮች</div><div class="plan-meta">የAdmin ደህንነት፣ ፈቃዶች፣ የስርዓት መረጃ እና የመግቢያ ቅንብሮች።</div></div></section>
+      <section id="settingsView" class="admin-view">
+ <div class="section-head"><h3>Settings · ቅንብሮች</h3></div>
+ <div class="plan-card account-settings"><div class="plan-name">የአድሚን መለያ</div><p id="settingsIdentity" class="plan-meta"></p></div>
+ <form id="changePasswordForm" class="plan-form account-settings">
+  <div class="field full"><div class="plan-name">የይለፍ ቃል መቀየሪያ</div><div class="plan-meta">የአሁኑንና አዲሱን የይለፍ ቃል ያስገቡ።</div></div>
+  <div class="field full"><label for="settingsCurrentPassword">የአሁኑ የይለፍ ቃል</label><input id="settingsCurrentPassword" type="password" autocomplete="current-password" required></div>
+  <div class="field"><label for="settingsNewPassword">አዲስ የይለፍ ቃል (12+)</label><input id="settingsNewPassword" type="password" autocomplete="new-password" minlength="12" required></div>
+  <div class="field"><label for="settingsConfirmPassword">ይድገሙ</label><input id="settingsConfirmPassword" type="password" autocomplete="new-password" minlength="12" required></div>
+  <button id="changePasswordBtn" class="primary" type="submit">የይለፍ ቃል ቀይር</button>
+  <div id="passwordStatus" class="status field full" role="status" aria-live="polite"></div>
+ </form>
+ <div class="plan-card account-settings"><div class="plan-name">የመግቢያ ክፍለ ጊዜ</div><div class="plan-meta">ከአስተዳደር መለያዎ ይውጡ።</div><button id="signout" class="logout-settings" type="button">↪ Log out · ውጣ</button><div id="logoutStatus" class="status" role="status"></div></div>
+</section>
       <section id="plansView" class="admin-view">
         <div class="section-head"><h3>የእቁብ ዕቅዶች</h3><button id="refreshPlans" class="secondary" type="button">አድስ ↻</button></div>
         <form id="planForm" class="plan-form">
@@ -349,6 +366,25 @@ body{background:radial-gradient(ellipse at 8% 5%,#d9a44130 0,transparent 30%),ra
         </form>
         <div id="plansStatus" class="status" role="status" aria-live="polite"></div>
         <div id="planList" class="plan-list"><div class="empty-state">የእቁብ ዕቅዶች በመጫን ላይ…</div></div>
+ <div class="section-head product-heading"><h3>የእቃዎች ማስተዳደሪያ</h3><button id="refreshProducts" class="secondary" type="button">አድስ ↻</button></div>
+ <form id="productForm" class="plan-form">
+  <input id="productId" type="hidden">
+  <div class="field full"><label for="productPlan">የእቁብ ዕቅድ</label><select id="productPlan" required><option value="">ዕቅድ ይምረጡ</option></select></div>
+  <div class="field"><label for="productName">የእቃው ስም</label><input id="productName" required maxlength="160" placeholder="ቲቪ፣ ፍሪጅ…"></div>
+  <div class="field"><label for="productBrand">ብራንድ</label><input id="productBrand" maxlength="160"></div>
+  <div class="field"><label for="productModel">ሞዴል</label><input id="productModel" maxlength="160"></div>
+  <div class="field"><label for="productValue">የእቃው ዋጋ (ብር)</label><input id="productValue" type="number" min="0" step="0.01"></div>
+  <div class="field full"><label for="productSpecs">ዝርዝር መረጃ / Specifications</label><textarea id="productSpecs" maxlength="6000" placeholder="መጠን፣ አቅም፣ የምርት ባህሪያት…"></textarea></div>
+  <div class="field full"><label for="productWarranty">ዋስትና</label><input id="productWarranty" maxlength="1000"></div>
+  <div class="field full"><label for="productDescription">ሙሉ መግለጫ</label><textarea id="productDescription" maxlength="10000" required></textarea></div>
+  <div class="field full product-media-input"><label for="productPhoto">የእቃው ፎቶ</label><input id="productPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG, WEBP · እስከ 5 MB</small><img id="photoPreview" class="media-preview" hidden alt="የእቃ ፎቶ"></div>
+  <div class="field full product-media-input"><label for="productVideo">የእቃው ቪዲዮ</label><input id="productVideo" type="file" accept="video/mp4,video/quicktime"><small>MP4, MOV · እስከ 20 MB</small><video id="videoPreview" class="media-preview" controls playsinline preload="metadata" hidden></video></div>
+  <label class="field full product-active"><input id="productActive" type="checkbox"> እቃውን ንቁ አድርግ</label>
+  <button id="saveProduct" class="primary" type="submit">የእቃውን መረጃ አስቀምጥ</button>
+  <button id="cancelProduct" class="secondary field full" type="button" hidden>አዲስ እቃ አስገባ</button>
+  <div id="productStatus" class="status field full" role="status" aria-live="polite"></div>
+ </form>
+ <div id="productList" class="plan-list"></div>
       </section>
     </div>
     <nav class="taskbar" id="taskbar" style="display:none"><button class="active" data-view="overviewView"><span class="ico">⌂</span>Home</button><button data-view="membersView"><span class="ico" aria-hidden="true">♙</span>Members</button><button data-view="plansView"><span class="ico" aria-hidden="true">▦</span>Equb</button><button data-view="reportsView"><span class="ico">▤</span>Reports</button><button data-view="adminsView"><span class="ico">♙</span>Admin</button><button data-view="settingsView"><span class="ico">⚙</span>Settings</button></nav>
@@ -460,7 +496,7 @@ form.addEventListener("submit",async e=>{
   profile.textContent="Username: "+(access.admin.username||"")+"\nRole: "+access.admin.role+"\nPermissions: "+Object.keys(access.admin.permissions||{}).filter(k=>access.admin.permissions[k]).join(", ");
   if(access.admin.role!=="master_admin" && !access.admin.permissions?.overview) document.getElementById("stats").innerHTML='<div class="empty-state">የHome ማጠቃለያ ለዚህ መለያ አልተፈቀደም።</div>';
   if(access.admin.role!=="master_admin" && !access.admin.permissions?.reports) document.getElementById("reportStats").innerHTML='<div class="empty-state">የReports ፈቃድ አልተሰጠም።</div>';
-  if(access.admin.role!=="master_admin" && !access.admin.permissions?.settings) document.getElementById("settingsView").insertAdjacentHTML("beforeend",'<div class="empty-state">የSettings ፈቃድ አልተሰጠም።</div>');
+  document.getElementById("settingsIdentity").textContent=(access.admin.full_name||access.admin.username||"")+" · "+(roleLabels[access.admin.role]||"Admin");
   if(access.admin.role!=="master_admin" && !access.admin.permissions?.plans) document.getElementById("openPlansShortcut").style.display="none";
   show("የAdmin መለያ እና የBackend ፈቃድ ተረጋግጠዋል።","success");
 
@@ -483,7 +519,7 @@ form.addEventListener("submit",async e=>{
     catch(err){planMessage(err.message,"error")}
    }
   });
-  document.getElementById("signout").addEventListener("click",async()=>{await auth.signOut();window.location.reload()},{once:true});
+  
 
  }catch(err){show("Login አልተሳካም: "+(err.message||"ያልታወቀ ስህተት"),"error")}
  finally{submit.disabled=false;submit.textContent="ደህንነቱ በተጠበቀ ሁኔታ ግባ"}
@@ -494,6 +530,7 @@ window.__tillaAuthReady=true;
 function canOpenView(id){
  const a=window.currentAdmin||{};
  if(a.role==="master_admin")return true;
+ if(id==="settingsView")return ["main_admin","sub_admin"].includes(a.role);
  const key={overviewView:"overview",membersView:"members",reportsView:"reports",adminsView:"admins",settingsView:"settings",plansView:"plans"}[id];
  if(!key)return false;
  if(key==="admins")return a.role==="main_admin"&&a.can_create_admins===true&&a.permissions?.admins===true;
@@ -505,7 +542,7 @@ function switchView(id){
  document.querySelectorAll(".admin-view").forEach(x=>x.classList.toggle("active",x.id===id));
  document.querySelectorAll("#taskbar button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
- if(id==="plansView")loadPlans(); if(id==="adminsView")loadAdmins(); if(id==="membersView"){memberPageNumber=1;loadMembers();}
+ if(id==="plansView"){loadPlans().then(syncProductPlans);loadProducts();} if(id==="adminsView")loadAdmins(); if(id==="membersView"){memberPageNumber=1;loadMembers();}
 }
 function adminMessage(msg,type="info"){const el=document.getElementById("adminsStatus");el.textContent=msg;el.className="status show "+type}
 function updateAdminForm(){
@@ -599,7 +636,7 @@ const money=v=>v===null||v===undefined||v===""?"—":Number(v).toLocaleString("e
 const safe=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 async function loadPlans(){
  const list=document.getElementById("planList");list.innerHTML='<div class="empty-state">ዕቅዶችን በማምጣት ላይ…</div>';
- try{const data=await api("/admin/plans");plansCache=data.plans||[];
+ try{const data=await api("/admin/plans");plansCache=data.plans||[];syncProductPlans();
   if(!plansCache.length){list.innerHTML='<div class="empty-state">ገና የተመዘገበ ዕቅድ የለም።</div>';return}
   list.innerHTML=plansCache.map(p=>'<article class="plan-card"><div class="plan-top"><div><div class="plan-name">'+safe(p.name_am||p.name)+'</div><div class="plan-meta">'+safe(p.name)+' · '+safe(p.code)+'<br>'+({regular:"መደበኛ",item:"የእቃ",special:"ልዩ"}[p.category]||safe(p.category))+'</div></div><span class="plan-status '+(p.is_active?"":"off")+'">'+(p.is_active?"ንቁ":"ቦዝኗል")+'</span></div><div class="plan-values"><span class="plan-chip">ክፍያ: '+money(p.contribution_amount)+'</span><span class="plan-chip">ተረካቢ: '+money(p.payout_amount)+'</span><span class="plan-chip">ቆይታ: '+(p.duration_days??"—")+' ቀን</span></div><div class="plan-actions"><button type="button" data-edit="'+p.id+'">አስተካክል</button>'+(p.is_active?'<button type="button" class="deactivate" data-deactivate="'+p.id+'">አቦዝን</button>':'')+'</div></article>').join("");
  }catch(err){list.innerHTML='<div class="empty-state">'+safe(err.message)+'</div>'}
@@ -660,6 +697,79 @@ document.getElementById("memberList").addEventListener("click",async e=>{
  b.disabled=true;
  try{await api("/admin/members/"+b.dataset.member,{method:"PATCH",body:JSON.stringify({status:b.dataset.memberStatus})});memberMessage("የአባሉ ሁኔታ ተዘምኗል።","success");await loadMembers()}
  catch(err){memberMessage(err.message,"error");b.disabled=false}
+});
+
+const settingsMessage=(id,msg,type="info")=>{const el=document.getElementById(id);el.textContent=msg;el.className="status show "+type;};
+document.getElementById("signout").addEventListener("click",async()=>{
+ const b=document.getElementById("signout");b.disabled=true;
+ try{const result=await auth.signOut();if(result?.error)throw Error(result.error.message||"Logout failed");currentAuthPassword=null;adminBearer=null;location.reload()}
+ catch(err){settingsMessage("logoutStatus",err.message,"error");b.disabled=false}
+});
+document.getElementById("changePasswordForm").addEventListener("submit",async e=>{
+ e.preventDefault();const b=document.getElementById("changePasswordBtn"),old=document.getElementById("settingsCurrentPassword").value,next=document.getElementById("settingsNewPassword").value,confirm=document.getElementById("settingsConfirmPassword").value;
+ if(next!==confirm||next.length<12||old===next){settingsMessage("passwordStatus","አዲሱ ይለፍ ቃል 12 ቁምፊ ይኑረው፣ ከድጋሚው ጋር ይመሳሰል እና ከቀድሞው ይለይ።","error");return}
+ b.disabled=true;
+ try{const result=await auth.changePassword({currentPassword:old,newPassword:next,revokeOtherSessions:true});if(result?.error)throw Error(result.error.message||"Password change failed");currentAuthPassword=next;e.target.reset();settingsMessage("passwordStatus","የይለፍ ቃልዎ ተቀይሯል።","success");try{adminBearer=await neonAuth.getJWTToken()||adminBearer}catch{}}
+ catch(err){settingsMessage("passwordStatus",err.message||"የይለፍ ቃል መቀየር አልተሳካም።","error")}
+ finally{b.disabled=false}
+});
+let productsCache=[],previewObjects={};
+function syncProductPlans(){
+ const select=document.getElementById("productPlan"),value=select.value;
+ select.innerHTML='<option value="">ዕቅድ ይምረጡ</option>'+plansCache.filter(p=>["item","special"].includes(p.category)).map(p=>'<option value="'+safe(p.id)+'">'+safe(p.name_am||p.name)+' · '+safe(p.code)+'</option>').join("");
+ select.value=value;
+}
+function productMsg(message,type="info"){settingsMessage("productStatus",message,type)}
+function showPreview(kind,url){
+ const el=document.getElementById(kind+"Preview");
+ if(previewObjects[kind]){URL.revokeObjectURL(previewObjects[kind]);delete previewObjects[kind]}
+ if(url instanceof Blob){previewObjects[kind]=URL.createObjectURL(url);url=previewObjects[kind]}
+ el.hidden=!url;if(url)el.src=url;else el.removeAttribute("src");
+}
+for(const kind of ["photo","video"]){
+ const input=document.getElementById(kind==="photo"?"productPhoto":"productVideo");
+ input.addEventListener("change",()=>{const f=input.files[0];if(!f)return;if(f.size>(kind==="photo"?5:20)*1024*1024){input.value="";productMsg("ፋይሉ ከተፈቀደው መጠን በላይ ነው።","error");return}showPreview(kind,f)});
+}
+function mediaUrl(url){try{const u=new URL(url);return u.protocol==="https:"&&u.hostname==="br-gentle-shape-bg8nznul.storage.c-9.eu-central-1.aws.neon.tech"?u.href:""}catch{return ""}}
+async function loadProducts(){
+ if(!canOpenView("plansView"))return;const list=document.getElementById("productList");
+ list.innerHTML='<div class="empty-state">የእቃዎች መረጃ በመጫን ላይ…</div>';
+ try{const data=await api("/admin/products");productsCache=data.products||[];list.innerHTML=productsCache.map(p=>'<article class="plan-card"><div class="plan-top"><div><div class="plan-name">'+safe(p.name)+'</div><div class="plan-meta">'+safe(p.plan_name)+' · '+safe([p.brand,p.model].filter(Boolean).join(" "))+'</div></div><span class="plan-status '+(p.is_active?"":"off")+'">'+(p.is_active?"ንቁ":"ቦዝኗል")+'</span></div>'+(mediaUrl(p.photo_url)?'<img class="product-photo-card" loading="lazy" src="'+safe(mediaUrl(p.photo_url))+'" alt="'+safe(p.name)+'">':'')+(mediaUrl(p.video_url)?'<video class="product-video-card" controls playsinline preload="none" src="'+safe(mediaUrl(p.video_url))+'"></video>':'')+'<div class="plan-meta product-desc">'+safe(p.description)+'</div><div class="plan-meta product-desc">'+safe(p.specifications||"")+'</div><div class="plan-meta">'+safe(p.warranty||"")+'</div><div class="plan-values"><span class="plan-chip">'+money(p.estimated_value)+'</span></div><div class="plan-actions"><button type="button" data-edit-product="'+safe(p.id)+'">አስተካክል</button></div></article>').join("")||'<div class="empty-state">እስካሁን እቃ አልተመዘገበም።</div>'}
+ catch(err){list.innerHTML='<div class="empty-state">'+safe(err.message)+'</div>'}
+}
+function resetProduct(){document.getElementById("productForm").reset();document.getElementById("productId").value="";document.getElementById("cancelProduct").hidden=true;showPreview("photo",null);showPreview("video",null)}
+function editProduct(p){
+ resetProduct();const fields={productId:p.id,productPlan:p.plan_id,productName:p.name,productBrand:p.brand,productModel:p.model,productValue:p.estimated_value,productSpecs:p.specifications,productWarranty:p.warranty,productDescription:p.description};
+ for(const [id,value] of Object.entries(fields))document.getElementById(id).value=value??"";
+ document.getElementById("productActive").checked=!!p.is_active;document.getElementById("cancelProduct").hidden=false;showPreview("photo",mediaUrl(p.photo_url));showPreview("video",mediaUrl(p.video_url));document.getElementById("productForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("refreshProducts").addEventListener("click",()=>{loadPlans();loadProducts()});
+document.getElementById("cancelProduct").addEventListener("click",resetProduct);
+document.getElementById("productList").addEventListener("click",e=>{const b=e.target.closest("[data-edit-product]");if(b){const p=productsCache.find(x=>x.id===b.dataset.editProduct);if(p)editProduct(p)}});
+async function uploadProductMedia(id,kind,file){
+ const bearer=await neonAuth.getJWTToken()||adminBearer;
+ const response=await fetch("https://br-gentle-shape-bg8nznul-adminapi.compute.c-9.eu-central-1.aws.neon.tech/admin/products/"+id+"/"+kind,{method:"POST",headers:{Authorization:"Bearer "+bearer,"Content-Type":file.type},body:file});
+ const data=await response.json().catch(()=>({}));if(!response.ok)throw Error(data.error||"Upload failed ("+response.status+")");
+}
+document.getElementById("productForm").addEventListener("submit",async e=>{
+ e.preventDefault();const b=document.getElementById("saveProduct"),val=id=>document.getElementById(id).value.trim();b.disabled=true;
+ let id=val("productId"),saved=false;
+ try{
+  const photo=document.getElementById("productPhoto").files[0],video=document.getElementById("productVideo").files[0];
+  if(photo&&(!["image/jpeg","image/png","image/webp"].includes(photo.type)||photo.size>5*1024*1024))throw Error("ፎቶ JPG, PNG, WEBP እና ከ5 MB በታች ይሁን።");
+  if(video&&(!["video/mp4","video/quicktime"].includes(video.type)||video.size>20*1024*1024))throw Error("ቪዲዮ MP4, MOV እና ከ20 MB በታች ይሁን።");
+  const active=document.getElementById("productActive").checked;
+  const body={plan_id:val("productPlan"),name:val("productName"),brand:val("productBrand"),model:val("productModel"),estimated_value:val("productValue")===""?null:Number(val("productValue")),specifications:val("productSpecs"),warranty:val("productWarranty"),description:val("productDescription"),is_active:(photo||video)?false:active};
+  productMsg("የእቃው መረጃ በመቀመጥ ላይ…");
+  const token=await neonAuth.getJWTToken();if(token)adminBearer=token;
+  const d=await api("/admin/products"+(id?"/"+id:""),{method:id?"PATCH":"POST",body:JSON.stringify(body)});
+  id=d.product.id;saved=true;document.getElementById("productId").value=id;document.getElementById("cancelProduct").hidden=false;
+  if(photo){productMsg("ፎቶ በመጫን ላይ…");await uploadProductMedia(id,"photo",photo);document.getElementById("productPhoto").value=""}
+  if(video){productMsg("ቪዲዮ በመጫን ላይ…");await uploadProductMedia(id,"video",video);document.getElementById("productVideo").value=""}
+  if((photo||video)&&active)await api("/admin/products/"+id,{method:"PATCH",body:JSON.stringify({...body,is_active:true})});
+  resetProduct();productMsg("የእቃው መረጃ እና የተመረጡት ፋይሎች ተቀምጠዋል።","success");await loadProducts();
+ }catch(err){productMsg((saved?"መረጃው ተቀምጧል፤ የቀረውን ፋይል ድጋሚ ይሞክሩ። ":"")+(err.message||"ስህተት"),"error");if(saved)await loadProducts()}
+ finally{b.disabled=false}
 });
 </script>
 </body>
