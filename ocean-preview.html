@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D5C75">
+<title>Ocean Blue Preview | ጥላ እቁብ | Tilla Equb</title>
+<link rel="icon" type="image/svg+xml" href="assets/tilla-equb-mark.svg?v=official-logo-20261212">
+<style>
+:root{
+ --burgundy-dark:#073847;--burgundy-deep:#0d5c75;--burgundy:#0d5c75;
+ --burgundy-rich:#13798e;--burgundy-light:#199fb1;
+ --gold-dark:#0d5c75;--gold:#199fb1;--gold-light:#a5d1e1;--gold-soft:#cde9f0;
+ --ivory:#f4fafb;--cream:#f5f9fa;--white:#fff;--text:#241a1d;--muted:#796e71;
+ --line:#f5f9f9;--success:#19835d;--danger:#b33b45;
+ --burgundy-gradient:linear-gradient(145deg,#073847 0%,#0d5c75 45%,#137c91 100%);
+ --burgundy-gradient-soft:linear-gradient(135deg,#0d5c75,#137c91);
+ --gold-gradient:linear-gradient(135deg,#d4edf3 0%,#199fb1 55%,#168497 100%);
+ --premium-gradient:linear-gradient(135deg,#083f52 0%,#0d5c75 55%,#199fb1 100%);
+ --shadow:0 15px 40px rgba(13,92,117,.14);--shadow-small:0 7px 20px rgba(13,92,117,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:#f5f9f9}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Ethiopic",Arial,sans-serif;color:var(--text)}
+button,input,select{font:inherit}button{border:0;cursor:pointer}
+.app{width:100%;max-width:430px;min-height:100dvh;margin:auto;background:var(--ivory);position:relative;overflow:hidden;box-shadow:0 0 55px #0002}
+.screen{display:none;min-height:100dvh;background:var(--ivory);padding-bottom:95px}.screen.active{display:block}
+.topbar{min-height:75px;padding:calc(18px + env(safe-area-inset-top)) 17px 15px;background:var(--burgundy-gradient);color:white;display:flex;align-items:center;gap:12px}
+.topbar h2{flex:1;text-align:center;margin-right:42px;font-size:17px}
+.back,.bell{width:42px;height:42px;border-radius:13px;background:#ffffff1c;color:white;font-size:25px}
+.page{padding:18px 16px 110px}.card{background:white;border:1px solid #f5f9f9d9;border-radius:20px;box-shadow:var(--shadow-small)}
+.primary{width:100%;min-height:54px;border-radius:16px;background:var(--burgundy-gradient-soft);color:white;font-weight:800;box-shadow:0 11px 25px #0d5c7533}
+.gold-btn{background:var(--gold-gradient);color:var(--burgundy-deep)}
+.section-title{margin:23px 2px 12px;display:flex;justify-content:space-between;align-items:center}
+.section-title h3{font-size:16px}.section-title span{color:var(--burgundy);font-size:11px;font-weight:700}
+.muted{color:var(--muted)}.small{font-size:11px;line-height:1.55}
+.pill{display:inline-flex;align-items:center;padding:6px 9px;border-radius:30px;background:#f3fafc;color:#20606d;font-size:9px;font-weight:900}
+.field{width:100%;height:49px;padding:0 13px;border:1px solid var(--line);border-radius:13px;background:white;outline:none}
+.field:focus{border-color:var(--burgundy-rich);box-shadow:0 0 0 3px #13798e1a}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}
+/* splash */
+#splash{padding:0;background:radial-gradient(circle at 83% 13%,#a5d1e138,transparent 24%),radial-gradient(circle at 10% 88%,#199fb122,transparent 25%),var(--burgundy-gradient);color:white}
+.splash{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px 28px;position:relative;overflow:hidden}
+.decor-ring{position:absolute;width:500px;height:160px;border:1px solid #a5d1e159;border-radius:50%;transform:rotate(-35deg);top:65px;left:-170px}.decor-ring.two{top:auto;bottom:60px;left:70px}
+.logo{width:112px;height:112px;border-radius:50%;padding:5px;background:var(--gold-gradient);box-shadow:0 17px 45px #0004;position:relative;z-index:2}
+.logo-inner{width:100%;height:100%;border-radius:50%;background:var(--burgundy-gradient);display:grid;place-items:center;position:relative}
+.logo-inner:before{content:"";width:47px;height:47px;border:11px solid var(--gold-light);border-top-color:transparent;border-radius:50%;transform:rotate(-38deg)}
+.logo-dot{position:absolute;top:28px;width:17px;height:17px;border-radius:50%;background:var(--gold-soft)}
+.splash h1{margin-top:18px;font-size:39px;letter-spacing:-1px}.splash .amh{color:var(--gold-light);font-size:25px;font-weight:800}
+.tag{margin-top:12px;opacity:.8;text-align:center;line-height:1.55;font-size:12px}.powered{position:absolute;bottom:25px;font-size:10px;opacity:.65}
+/* auth */
+.auth{padding:calc(30px + env(safe-area-inset-top)) 22px 40px}
+.auth-back{width:42px;height:42px;border-radius:13px;background:#f5f9fa;color:var(--burgundy);font-size:25px}
+.auth-brand{display:flex;align-items:center;gap:11px;margin-top:45px}
+.auth-brand-icon{width:50px;height:50px;border-radius:50%;background:var(--burgundy-gradient);color:var(--gold-light);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:var(--shadow-small)}
+.auth-brand h2{color:var(--burgundy-deep);font-size:23px}
+.auth h1{margin-top:32px;color:var(--burgundy-deep);font-size:27px}
+.auth p{color:var(--muted);font-size:13px;line-height:1.6;margin-top:9px}
+.phone{height:59px;display:flex;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:25px}
+.prefix{min-width:94px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);font-weight:700}
+.phone input{flex:1;min-width:0;border:0;outline:0;padding:0 14px;font-size:17px}
+.auth .primary{margin-top:18px}.legal{text-align:center;font-size:10px!important;margin-top:20px!important}
+.otp-row{display:flex;gap:7px;margin-top:28px}.otp{width:100%;min-width:0;height:55px;border:1px solid var(--line);border-radius:13px;background:white;outline:0;text-align:center;font-size:22px;font-weight:800}
+.otp:focus{border-color:var(--burgundy-rich);box-shadow:0 0 0 3px #13798e1a}
+/* home */
+.home-header{padding:calc(39px + env(safe-area-inset-top)) 17px 68px;background:radial-gradient(circle at 90% 0,#a5d1e130,transparent 27%),var(--burgundy-gradient);color:white}
+.user-row{display:flex;align-items:center;gap:11px}.avatar{width:49px;height:49px;border-radius:50%;background:var(--gold-gradient);color:var(--burgundy-deep);display:grid;place-items:center;font-weight:900;border:2px solid #ffffffb3}
+.user-row h3{font-size:15px}.user-row small{color:var(--gold-soft);font-size:10px}
+.home-body{padding:0 16px 110px;margin-top:-42px;position:relative}
+.id-mini{padding:14px;display:flex;align-items:center;gap:12px}.id-icon{width:46px;height:46px;border-radius:14px;background:#f3fafb;color:var(--burgundy);display:grid;place-items:center;font-size:21px}
+.id-mini h4{font-size:13px}.id-mini p{color:var(--muted);font-size:10px;margin-top:3px}.verified{margin-left:auto;padding:6px 8px;border-radius:20px;background:#f3fafc;color:#20606d;font-size:9px;font-weight:900}
+.balance-card{margin-top:12px;padding:16px;color:white;background:var(--premium-gradient);border:1px solid #199fb180;position:relative;overflow:hidden}
+.balance-card:after{content:"";position:absolute;width:130px;height:130px;border:18px solid #ffffff0d;border-radius:50%;right:-45px;top:-55px}
+.balance-label{font-size:10px;color:#cde9f0}.balance-amount{font-size:27px;font-weight:900;margin-top:5px}.balance-foot{font-size:10px;color:#ffffffb8;margin-top:5px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.hero{min-height:153px;border-radius:21px;padding:15px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero.regular{background:linear-gradient(145deg,#083f52,#0d5c75)}.hero.special{background:radial-gradient(circle at 100% 0,#b9e2eb4d,transparent 35%),linear-gradient(145deg,#125970,#199fb1)}
+.hero.item{background:linear-gradient(145deg,#1d5763,#0d5c75)}
+.hero-icon{width:43px;height:43px;border-radius:13px;background:#ffffff20;color:var(--gold-light);display:grid;place-items:center;font-size:21px}
+.hero h3{margin-top:12px;font-size:15px}.hero p{margin-top:5px;font-size:10px;line-height:1.45;opacity:.82}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.quick{min-height:87px;border-radius:17px;background:white;border:1px solid #f5f9fa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#403235;font-size:10px;font-weight:700;box-shadow:0 5px 15px #0B1D35100b}
+.quick-icon{width:36px;height:36px;border-radius:12px;background:#f3fafb;color:var(--burgundy);display:grid;place-items:center;font-size:17px}
+.nav{position:absolute;bottom:0;left:0;right:0;min-height:79px;padding:8px 6px max(8px,env(safe-area-inset-bottom));background:#fffffff7;border-top:1px solid #f5f9fa;display:flex;justify-content:space-around;z-index:50}
+.nav button{min-width:55px;background:transparent;color:#8d8285;font-size:9px}.nav button b{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:var(--burgundy);font-weight:800}
+/* catalog */
+.search{height:48px;border:1px solid var(--line);border-radius:14px;background:white;padding:0 13px;display:flex;align-items:center;gap:7px}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent}
+.tabs{display:flex;padding:4px;margin-top:12px;border-radius:14px;background:#f5f9fa;gap:3px}
+.tabs button{flex:1;padding:9px 4px;border-radius:11px;background:transparent;font-size:10px;color:#66585c}
+.tabs button.on{background:var(--burgundy);color:white}
+.group{margin-top:11px;padding:14px;display:flex;align-items:center;gap:11px}.group-icon{width:45px;height:45px;border-radius:14px;background:#f3fafb;color:var(--burgundy);display:grid;place-items:center;font-size:20px}
+.group-info{flex:1;min-width:0}.group-info h4{font-size:13px}.group-info p{margin-top:3px;color:var(--muted);font-size:9px}
+.join{padding:9px 12px;border-radius:11px;background:var(--burgundy);color:white;font-size:10px;font-weight:800;white-space:nowrap}
+.package{padding:16px;margin-bottom:12px;position:relative;overflow:hidden}.package.featured{color:white;border:0;background:radial-gradient(circle at 95% 5%,#a5d1e142,transparent 32%),var(--premium-gradient)}
+.package-top{display:flex;align-items:center;gap:11px}.package-icon{width:45px;height:45px;border-radius:14px;background:#f3fafc;color:var(--burgundy);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.package h3{font-size:14px}.package p{margin-top:4px;color:var(--muted);font-size:10px;line-height:1.45}.package.featured p{color:#ffffffbf}
+.package-row{display:flex;justify-content:space-between;gap:10px;margin-top:13px;font-size:11px}.package-row strong{font-size:13px}
+.amount-card{padding:19px}.amount-label{color:var(--muted);font-size:11px}.amount{margin:4px 0 7px;font-size:29px;font-weight:900;color:var(--burgundy-deep)}
+.info{min-height:51px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f5f9fa;font-size:11px;gap:10px}.info:last-child{border:0}.info span{color:var(--muted)}.info b{color:var(--burgundy-deep);text-align:right}
+.requirements{margin-top:14px;padding:16px}.req{margin-top:12px;display:flex;align-items:center;gap:9px;font-size:11px}.check{width:22px;height:22px;border-radius:50%;background:#e1f2ea;color:var(--success);display:grid;place-items:center;font-weight:900}
+/* common list */
+.action{padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:11px}.action-icon{width:43px;height:43px;border-radius:13px;background:#f3fafb;color:var(--burgundy);display:grid;place-items:center;font-size:18px;flex-shrink:0}.action-copy{flex:1;min-width:0}.action h4{font-size:12px}.action p{margin-top:3px;color:var(--muted);font-size:9px}
+.input-label{display:block;font-size:11px;font-weight:800;color:var(--burgundy-deep);margin:14px 0 7px}
+/* draw */
+#draw{background:radial-gradient(circle at center,#199fb124,transparent 40%),linear-gradient(160deg,#07303d,#115268 55%,#0d5c75);color:white}
+.draw-content{padding:15px 16px 110px}.wheel-wrap{width:310px;max-width:88vw;aspect-ratio:1;margin:25px auto;position:relative}
+.pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-bottom:33px solid var(--gold-light);z-index:5}
+.wheel{width:100%;height:100%;border-radius:50%;border:8px solid var(--gold);background:conic-gradient(#f3fafc 0 30deg,#bcdbe1 30deg 60deg,#f3fafc 60deg 90deg,#bcdbe1 90deg 120deg,#f3fafc 120deg 150deg,#bcdbe1 150deg 180deg,#f3fafc 180deg 210deg,#bcdbe1 210deg 240deg,#f3fafc 240deg 270deg,#bcdbe1 270deg 300deg,#f3fafc 300deg 330deg,#bcdbe1 330deg 360deg);transition:transform 3.2s cubic-bezier(.14,.74,.16,1);box-shadow:0 0 45px #199fb13d}
+.spin{position:absolute;width:116px;height:116px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--burgundy-gradient);color:white;border:4px solid var(--gold-light);font-weight:900;z-index:3}
+.result{padding:15px;color:var(--text);text-align:center}
+/* scanner */
+#scanner{background:#090708;color:white}.scan-head{padding:calc(20px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center}.scan-head h3{flex:1;text-align:center;margin-right:42px}
+.scan-frame{height:370px;margin:20px 17px;border-radius:24px;background:linear-gradient(145deg,#262122,#0e0c0d);display:grid;place-items:center;position:relative}
+.document{width:82%;height:210px;padding:17px;border-radius:12px;background:#f5f9f9}.doc-title{height:34px;background:#dbe5e7;border-radius:7px}.doc-body{display:flex;gap:12px;margin-top:15px}.doc-photo{width:65px;height:80px;border-radius:6px;background:#c3c9cb}.doc-lines{flex:1}.doc-lines i{display:block;height:7px;margin-bottom:9px;border-radius:20px;background:#c9d3d5}
+.corner{position:absolute;width:42px;height:42px;border-style:solid;border-color:var(--gold-light)}.c1{left:18px;top:18px;border-width:3px 0 0 3px}.c2{right:18px;top:18px;border-width:3px 3px 0 0}.c3{left:18px;bottom:18px;border-width:0 0 3px 3px}.c4{right:18px;bottom:18px;border-width:0 3px 3px 0}
+.scan-types{padding:0 17px;display:flex;gap:8px;overflow:auto}.scan-types button{white-space:nowrap;padding:9px 13px;border-radius:20px;background:#1d181a;color:#aaa;font-size:10px}.scan-types button.on{background:var(--gold);color:var(--burgundy-deep);font-weight:800}
+.shutter{width:68px;height:68px;border-radius:50%;border:5px solid white;background:transparent;padding:5px;display:block;margin:22px auto}.shutter:after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:white}
+/* digital id/profile */
+.digital-card{padding:21px;border-radius:24px;color:white;border:1px solid var(--gold);background:radial-gradient(circle at 87% 10%,#a5d1e13b,transparent 28%),var(--burgundy-gradient);box-shadow:0 18px 42px #0d5c7540}
+.id-top{display:flex;justify-content:space-between;color:var(--gold-soft);font-size:10px;font-weight:800}.id-person{display:flex;gap:13px;align-items:center;margin-top:23px}.id-photo{width:65px;height:65px;border-radius:50%;background:var(--gold-gradient);color:var(--burgundy-deep);display:grid;place-items:center;font-size:24px;font-weight:900;border:2px solid var(--gold-soft)}
+.id-person h3{font-size:17px}.id-person p{margin-top:4px;font-size:10px;opacity:.72}
+.qr{width:92px;height:92px;margin:22px auto 7px;border:8px solid white;border-radius:7px;background:repeating-conic-gradient(#073847 0 25%,#fff 0 50%) 0/12px 12px}
+.profile-head{padding:20px;text-align:center}.big-avatar{width:80px;height:80px;margin:auto;border-radius:50%;background:var(--gold-gradient);color:var(--burgundy-deep);display:grid;place-items:center;font-size:29px;font-weight:900;border:3px solid white}.profile-head h3{margin-top:10px}.profile-head p{color:var(--muted);font-size:10px;margin-top:4px}
+.menu{margin-top:13px;overflow:hidden}.menu button{width:100%;min-height:55px;padding:0 15px;display:flex;align-items:center;gap:11px;background:white;border-bottom:1px solid #f5f9fa;text-align:left}.menu button:last-child{border:0}.menu .mi{width:29px;color:var(--burgundy);font-size:17px}.menu b{flex:1;font-size:12px}
+.toast{position:fixed;z-index:200;bottom:100px;left:50%;transform:translateX(-50%) translateY(25px);background:#213238;color:white;border:1px solid #199fb159;border-radius:25px;padding:11px 16px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:90vw}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:11px}
+@media(min-width:700px){body{padding:25px 0}.app{min-height:850px;border-radius:30px}.screen,.splash{min-height:850px}}
+
+/* TILLA EQUb premium navy & gold visual refresh */
+:root{
+ --burgundy-dark:#073847;--burgundy-deep:#0d5c75;--burgundy:#0d5c75;
+ --burgundy-rich:#13798e;--burgundy-light:#199fb1;
+ --ivory:#f3f8fa;--cream:#e6f2f6;--text:#103b49;--muted:#6a838b;
+ --line:#d6e8ee;
+ --burgundy-gradient:linear-gradient(145deg,#073847 0%,#0d5c75 48%,#137c91 100%);
+ --burgundy-gradient-soft:linear-gradient(135deg,#0d5c75,#13798e);
+ --premium-gradient:linear-gradient(135deg,#083f52 0%,#0d5c75 58%,#199fb1 100%);
+ --shadow:0 15px 40px rgba(13,92,117,.14);
+ --shadow-small:0 7px 20px rgba(13,92,117,.08);
+}
+html,body{background:#eaf2f4}
+.app{background:var(--ivory)}
+.screen{background:var(--ivory)}
+.topbar{background:var(--burgundy-gradient)}
+#splash{background:radial-gradient(circle at 83% 13%,#a5d1e138,transparent 24%),radial-gradient(circle at 10% 88%,#199fb122,transparent 25%),var(--burgundy-gradient)}
+.home-header{background:radial-gradient(circle at 90% 0,#a5d1e130,transparent 27%),var(--burgundy-gradient)}
+.hero.regular{background:linear-gradient(145deg,#083f52,#0d5c75)}
+.hero.special{background:radial-gradient(circle at 100% 0,#b9e2eb4d,transparent 35%),linear-gradient(145deg,#0d5c75,#199fb1)}
+.hero.item{background:linear-gradient(145deg,#1d5763,#0d5c75)}
+.tabs{background:#e9f1f4}
+.tabs button.on,.join{background:#0d5c75}
+.join{color:#fff}
+.card{border-color:#e1ecef}
+.quick{border-color:#e6eef0;box-shadow:0 5px 15px #0d5c750b}
+.nav{border-top-color:#e4eef1}
+.nav button.active{color:#0d5c75}
+.field:focus,.otp:focus{border-color:#13798e;box-shadow:0 0 0 3px #13798e1a}
+.auth-back{background:#e9f1f4;color:#0d5c75}
+.auth-brand h2,.auth h1{color:#0d5c75}
+.auth-brand-icon{background:var(--burgundy-gradient);color:var(--gold-light)}
+.section-title span{color:#13798e}
+.amount{color:#0d5c75}
+.info b{color:#0d5c75}
+.input-label{color:#0d5c75}
+.digital-card{background:radial-gradient(circle at 87% 10%,#a5d1e13b,transparent 28%),var(--burgundy-gradient)}
+.spin{background:var(--burgundy-gradient)}
+.menu .mi{color:#13798e}
+.package.featured{background:radial-gradient(circle at 95% 5%,#a5d1e142,transparent 32%),var(--premium-gradient)}
+#draw{background:radial-gradient(circle at center,#199fb124,transparent 40%),linear-gradient(160deg,#073847,#0d5c75 55%,#0d5c75)}
+@media (prefers-reduced-motion:no-preference){
+ .card,.hero,.quick,.package,.action{transition:transform .22s ease,box-shadow .22s ease}
+ .hero:active,.quick:active,.package:active,.action:active{transform:scale(.985)}
+}
+
+.auth-switch{display:flex;gap:5px;padding:4px;margin-top:28px;border-radius:14px;background:#e9f1f4}
+.auth-switch button{flex:1;min-height:42px;border-radius:10px;background:transparent;color:#647f88;font-size:11px;font-weight:800}
+.auth-switch button.selected{background:#0d5c75;color:white;box-shadow:0 4px 12px #0d5c7522}
+#signup .auth-brand{margin-top:25px}
+#signup .auth-switch{margin-top:22px}
+#signup .auth h1{margin-top:25px}
+#signup .field{margin-bottom:1px}
+#signup .primary{margin-top:18px}
+
+/* App-first guest browsing */
+#home .home-header .user-row h3{font-size:14px}
+.guest-note{margin-top:8px;color:#cde9f0;font-size:10px}
+#profile .profile-head{padding:22px;text-align:center}
+#profile .profile-head p{margin-top:6px}
+
+/* TILLA EQUb: fixed full-screen layouts for every screen */
+html,body{width:100%;height:100%;min-height:0;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0}
+.app{width:100%;max-width:430px;height:100dvh;min-height:0;max-height:100dvh;overflow:hidden}
+.screen{display:none;width:100%;height:100dvh;min-height:0;max-height:100dvh;padding:0!important;overflow:hidden;overscroll-behavior:none;position:relative}
+.screen.active{display:flex;flex-direction:column}
+#splash.active{display:flex;justify-content:center;align-items:stretch}
+.splash{width:100%;height:100%;min-height:0;flex:1}
+.topbar{flex:0 0 auto;min-height:65px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:10px}
+.page{flex:1 1 auto;min-height:0;height:auto;overflow:hidden;padding:12px 14px 12px}
+.auth{flex:1;min-height:0;overflow:hidden;padding:calc(15px + env(safe-area-inset-top)) 20px 12px;gap:0}
+.auth-brand{margin-top:clamp(10px,4dvh,30px)}
+.auth-switch{margin-top:clamp(10px,3dvh,18px)}
+.auth h1{margin-top:clamp(14px,3dvh,24px);font-size:clamp(21px,5vw,26px)}
+.auth p{font-size:12px;line-height:1.45}
+.auth .phone{height:50px;margin-top:14px;flex:0 0 auto}
+.auth .primary{min-height:48px;margin-top:14px;flex:0 0 auto}
+.auth .legal{margin-top:10px!important}
+#signup.auth{padding-top:calc(9px + env(safe-area-inset-top))}
+#signup .auth-brand{margin-top:8px}
+#signup .auth-switch{margin-top:10px}
+#signup h1{margin-top:12px}
+#signup .input-label{margin:8px 0 4px}
+#signup .field{height:42px;flex:0 0 auto}
+#signup .phone{height:44px;margin-top:0}
+#signup .primary{margin-top:10px}
+#otp h1{margin-top:clamp(24px,7dvh,48px)!important}
+.home-header{flex:0 0 auto;padding:calc(18px + env(safe-area-inset-top)) 14px 15px}
+.home-body{position:absolute;top:112px;bottom:calc(67px + env(safe-area-inset-bottom));left:0;right:0;overflow:hidden;margin:0;padding:0 12px 8px}
+.home-body .card{margin-bottom:8px!important;padding:10px 11px!important}
+.home-body .section-title{margin:9px 2px 6px}
+.home-body .hero-grid,.home-body .quick-grid{gap:7px}
+.home-body .hero{min-height:0;padding:9px}
+.home-body .hero-icon{width:34px;height:34px;margin-bottom:4px}
+.home-body .hero h3{margin-top:5px;font-size:13px}
+.home-body .hero p{font-size:9px;line-height:1.25}
+.home-body .quick{min-height:49px;padding:5px;gap:3px}
+.home-body .quick-icon{width:27px;height:27px}
+.nav{min-height:62px;bottom:0;padding:5px 5px max(5px,env(safe-area-inset-bottom))}
+#draw .draw-content{flex:1;min-height:0;overflow:hidden;padding:8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+#draw .wheel-wrap{width:min(66vw,39dvh,270px);max-width:100%;margin:0 auto;flex:0 1 auto}
+#draw .result{width:100%;padding:10px}
+#scanner.active{display:flex}
+.scan-head{flex:0 0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px}
+.scan-frame{height:min(37dvh,270px);min-height:125px;flex:0 1 auto;margin:8px 14px}
+.scan-types{flex:0 0 auto;overflow:hidden;flex-wrap:wrap;justify-content:center;gap:4px;padding:0 8px}
+.scan-types button{padding:6px 8px;font-size:10px}
+.shutter{flex:0 0 auto;width:52px;height:52px;margin:9px auto}
+#scanner>div:last-child{padding:0 8px 8px}
+.package{margin-bottom:7px;padding:11px}
+.action{margin-bottom:7px;padding:10px}
+.section-title{margin:12px 2px 7px}
+.profile-head{padding:12px}
+.profile-head .big-avatar{width:58px;height:58px}
+.menu{margin-top:7px}
+.menu button{min-height:43px}
+.digital-card{padding:13px}
+.qr{width:68px;height:68px;margin:8px auto 4px}
+@media(max-height:740px){
+ .home-header{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:10px}
+ .home-body{top:100px;bottom:calc(58px + env(safe-area-inset-bottom))}
+ .home-body .section-title{margin:6px 2px 4px}
+ .home-body .hero{padding:7px}
+ .home-body .hero-icon{width:30px;height:30px}
+ .home-body .quick{min-height:42px;font-size:9px}
+ .nav{min-height:55px}
+ .auth-brand{margin-top:8px}
+ .auth-switch{margin-top:9px}
+ .auth h1{margin-top:12px}
+ #signup .auth-brand{margin-top:3px}
+ #signup h1{margin-top:8px}
+ #signup .input-label{margin:6px 0 3px}
+ #signup .field{height:39px}
+ #signup .phone{height:41px}
+ #signup .primary{min-height:43px}
+ .scan-frame{height:31dvh;min-height:110px}
+ .shutter{width:46px;height:46px;margin:6px auto}
+}
+@media(min-width:700px){.app{max-width:430px}}
+
+
+/* TILLA EQUb visual polish · layout + graphic system */
+:root{
+ --navy-950:#0f3440;--navy-900:#083f52;--navy-800:#0d5c75;--navy-700:#0d5c75;
+ --navy-600:#13798e;--gold-500:#199fb1;--gold-300:#a5d1e1;
+ --surface:#FFFFFF;--surface-soft:#f3f8fa;--ink:#103b49;
+ --muted:#6e868e;--stroke:#e0ebef;
+ --shadow-card:0 12px 30px rgba(13,92,117,.09);
+}
+body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1 100%)}
+.app{background:var(--surface-soft);box-shadow:0 24px 70px rgba(13,92,117,.18)}
+.screen{background:linear-gradient(180deg,#F7F9FC 0%,#f1f6f8 100%)}
+.topbar{background:linear-gradient(115deg,var(--navy-950),var(--navy-800) 62%,var(--navy-700));box-shadow:0 8px 24px #0f344024}
+.topbar h2{font-weight:850;letter-spacing:.1px}
+.back,.bell{border:1px solid #ffffff24;backdrop-filter:blur(8px)}
+.home-header{position:relative;isolation:isolate;overflow:hidden;padding-bottom:26px;background:radial-gradient(circle at 88% 12%,#a5d1e142,transparent 24%),linear-gradient(120deg,#0f3440 0%,#0d5c75 58%,#276e85 100%)}
+.home-header:before,.home-header:after{content:"";position:absolute;z-index:-1;border:1px solid #a5d1e135;border-radius:50%;pointer-events:none}
+.home-header:before{width:250px;height:250px;right:-105px;top:-155px;box-shadow:0 0 0 18px #a5d1e108,0 0 0 38px #a5d1e106}
+.home-header:after{width:115px;height:115px;right:18px;bottom:-85px;box-shadow:0 0 0 13px #a5d1e109}
+.user-row{position:relative;z-index:1}
+.avatar{box-shadow:0 5px 18px #0004}
+.home-header .primary.gold-btn{border:1px solid #f2fafb;box-shadow:0 8px 22px #0003,inset 0 1px #fff8}
+.home-body .card{border:1px solid #e2edf0;box-shadow:var(--shadow-card)}
+.home-body .section-title h3{font-size:15px;font-weight:850;color:#1f4d5c}
+.home-body .section-title span{letter-spacing:1.2px;font-size:9px}
+.hero{border:1px solid #ffffff1e;box-shadow:0 12px 26px #083f5220;isolation:isolate;cursor:pointer}
+.hero:before{content:"";position:absolute;z-index:-1;width:120px;height:120px;right:-38px;bottom:-66px;border:1px solid #ffffff2b;border-radius:50%;box-shadow:0 0 0 12px #ffffff08,0 0 0 26px #ffffff06}
+.hero:after{content:"";position:absolute;z-index:-1;width:54px;height:54px;right:16px;top:16px;border-radius:50%;background:radial-gradient(circle,#ffffff14,transparent 70%)}
+.hero.regular{background:linear-gradient(145deg,#103743,#0d5c75 72%,#13798e)}
+.hero.special{background:radial-gradient(circle at 100% 0,#b9e2eb65,transparent 42%),linear-gradient(145deg,#0d5c75,#199fb1)}
+.hero.item{background:radial-gradient(circle at 100% 0,#d9eff465,transparent 40%),linear-gradient(145deg,#1d5763,#0d5c75)}
+.hero-icon{border:1px solid #ffffff30;background:linear-gradient(145deg,#ffffff2b,#ffffff10);box-shadow:inset 0 1px #ffffff40,0 5px 13px #0002;font-size:20px}
+.hero h3{font-weight:850;letter-spacing:.1px}
+.quick{border-radius:16px;border:1px solid #e2edf0;background:linear-gradient(180deg,#fff,#f9fbfd);box-shadow:0 6px 16px #0d5c750c;color:#335a67}
+.quick-icon{background:linear-gradient(145deg,#f3fafc,#f3fafb);border:1px solid #e4f3f6;color:#0d5c75;box-shadow:inset 0 1px #fff}
+.nav{background:#ffffffed;backdrop-filter:blur(18px);box-shadow:0 -8px 24px #0d5c750b;border-top:1px solid #e0ebef}
+.nav button{font-weight:700;transition:color .18s ease}
+.nav button.active{color:#0d5c75}
+.card,.package,.action,.group,.amount-card,.requirements,.menu{border:1px solid #e2edf0;box-shadow:var(--shadow-card)}
+.package{border-radius:18px}
+.package-icon,.group-icon,.action-icon,.id-icon{background:linear-gradient(145deg,#f3fafc,#f4fafb);border:1px solid #f4fafb;color:#0d5c75}
+.package.featured{border:1px solid #199fb1;box-shadow:0 14px 30px #0d5c7526}
+.tabs{padding:5px;border:1px solid #e0ebef}
+.tabs button{font-weight:750}
+.tabs button.on{box-shadow:0 5px 12px #0d5c7525}
+.field,.phone,.otp{border-color:#d6e8ee;box-shadow:0 2px 5px #0d5c7505}
+.primary{background:linear-gradient(120deg,#0d5c75,#13798e);box-shadow:0 9px 22px #0d5c7525;font-weight:850}
+.gold-btn{background:linear-gradient(120deg,#d0ecf1,#199fb1 65%,#168497);color:#0d5c75}
+.section-title{align-items:center}
+.digital-card{position:relative;overflow:hidden;box-shadow:0 18px 42px #0d5c7530}
+.digital-card:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #a5d1e14d;border-radius:50%;right:-70px;bottom:-100px;box-shadow:0 0 0 15px #a5d1e109,0 0 0 32px #a5d1e107;pointer-events:none}
+#draw .wheel{box-shadow:0 0 0 5px #a5d1e118,0 14px 40px #0005}
+#draw .spin{box-shadow:0 7px 20px #0005}
+.toast{background:#083f52;border-color:#199fb188;box-shadow:0 12px 30px #0004}
+@media (hover:hover){
+ .hero:hover,.quick:hover,.package:hover,.action:hover{transform:translateY(-3px);box-shadow:0 16px 30px #0d5c751b}
+ .nav button:hover{color:#81c1ce}
+}
+@media(min-width:760px){
+ body{display:flex;align-items:stretch;justify-content:center;padding:0}
+ .app{max-width:1180px;height:100dvh;max-height:100dvh;border-radius:0;box-shadow:0 0 70px #0f344020}
+ .home-header{padding:28px 42px 30px}
+ .home-header .user-row h3{font-size:19px!important}
+ .home-header .user-row small{font-size:12px}
+ .home-header .avatar{width:58px;height:58px}
+ .home-body{top:145px;left:0;right:0;bottom:78px;padding:0 42px 12px;max-width:1180px;margin:auto}
+ .home-body .card{max-width:100%;padding:16px 18px!important}
+ .home-body .section-title{margin:16px 2px 10px}
+ .home-body .hero-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .home-body .hero{min-height:160px;padding:17px}
+ .home-body .hero-icon{width:48px;height:48px;font-size:23px}
+ .home-body .hero h3{font-size:16px;margin-top:12px}
+ .home-body .hero p{font-size:11px;line-height:1.45}
+ .home-body .quick-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+ .home-body .quick{min-height:88px;font-size:11px}
+ .home-body .quick-icon{width:39px;height:39px}
+ .nav{min-height:70px;padding:8px 18px max(8px,env(safe-area-inset-bottom))}
+ .nav button{font-size:11px}
+ .nav button b{font-size:22px}
+ .topbar{padding-left:36px;padding-right:36px}
+ .page{width:min(100%,920px);margin:0 auto;padding:22px 26px 18px}
+ .auth{width:min(100%,520px);margin:0 auto}
+ .draw-content{max-width:720px;margin:0 auto;width:100%}
+}
+@media(max-width:759px){
+ .home-body .hero{min-height:clamp(88px,12.5dvh,112px)}
+ .home-body .quick{min-height:clamp(47px,7dvh,60px)}
+ .home-body .hero-grid{gap:8px}
+ .home-body .quick-grid{gap:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero,.quick,.package,.action,.join,.primary{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+ .hero:active,.quick:active,.package:active,.action:active{transform:scale(.98)}
+ .primary:active,.join:active{filter:brightness(1.06);transform:translateY(1px)}
+}
+
+
+/* Restored Tilla Equb identity styles */
+/* Tilla Equb official logo */
+.brand-avatar{width:54px;height:54px;flex:0 0 54px;object-fit:contain;border-radius:50%;padding:2px;background:#fff;border:1.5px solid #199fb1;box-shadow:0 5px 15px #0e465928}
+.home-header .user-row h3{font-size:14px;line-height:1.5;color:#fff}
+@media(min-width:700px){.app{max-width:480px}}
+
+/* PROFESSIONAL HOME LAYOUT — compact brand, true vertical flow, scrollable content */
+#home.active{display:flex;flex-direction:column;min-height:0}
+#home .home-header{flex:0 0 auto;position:relative;isolation:isolate;overflow:hidden;padding:calc(12px + env(safe-area-inset-top)) 14px 15px;background:radial-gradient(circle at 90% 0,#a5d1e134,transparent 27%),linear-gradient(120deg,#0f3440 0%,#0d5c75 58%,#276e85 100%)}
+#home .user-row{display:flex;align-items:center;gap:11px;min-height:50px}
+#home .brand-avatar{display:block;width:48px;height:48px;min-width:48px;flex:0 0 48px;object-fit:contain;border-radius:50%;padding:3px;background:#fff;border:1.5px solid #9fd5e0;box-shadow:0 5px 15px #0e465928}
+#home .user-row>div{flex:1;min-width:0}
+#home .user-row h3{font-size:14px;line-height:1.35;font-weight:850;color:#fff}
+#home .user-row small{display:block;margin-top:4px;color:#daf0f4;font-size:10px;line-height:1.35}
+#home .home-header .bell{flex:0 0 auto;width:auto;min-width:52px;height:39px;padding:0 12px;border:1px solid #ffffff35;border-radius:12px;background:#ffffff18;font-size:12px;font-weight:800}
+#home .home-header .row{margin-top:12px!important}
+#home .home-header .row .primary{min-height:44px;margin:0;border:1px solid #f2fafb;border-radius:13px;font-size:13px;box-shadow:0 7px 18px #0003,inset 0 1px #fff8}
+#home .home-body{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;flex:1 1 auto;min-height:0;height:auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0;padding:14px 14px 22px}
+#home .home-body::-webkit-scrollbar{width:4px}
+#home .home-body::-webkit-scrollbar-thumb{background:#ccdde3;border-radius:20px}
+#home .home-body>.card{margin:0 0 13px!important;padding:12px 13px!important;border-radius:16px}
+#home .home-body>.card b{font-size:12px!important}
+#home .home-body>.card p{font-size:11px;line-height:1.5}
+#home .section-title{display:flex;align-items:center;justify-content:space-between;margin:15px 2px 9px}
+#home .section-title h3{font-size:15px;font-weight:850;color:#1f4d5c}
+#home .section-title span{font-size:9px;letter-spacing:1.2px;color:#647f88;font-weight:800}
+#home .hero-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#home .hero{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;min-height:124px;padding:13px;border-radius:18px;border:1px solid #ffffff30;box-shadow:0 9px 22px #083f5218}
+#home .hero-icon{width:36px;height:36px;margin:0 0 6px;border-radius:11px;font-size:18px}
+#home .hero h3{margin:3px 0 4px;font-size:13px;line-height:1.35;font-weight:850}
+#home .hero p{font-size:10px;line-height:1.4;max-width:100%;color:#ffffffdf}
+#home .quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#home .quick{display:flex;min-width:0;min-height:72px;padding:8px 5px;border-radius:15px;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;line-height:1.3;text-align:center;font-weight:800}
+#home .quick-icon{width:32px;height:32px;margin:0;border-radius:11px;font-size:16px}
+#home .nav{position:relative;inset:auto;left:auto;right:auto;bottom:auto;display:flex;flex:0 0 auto;justify-content:space-around;align-items:center;min-height:64px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #e0ebef;background:#ffffffed;box-shadow:0 -8px 24px #0d5c750b;backdrop-filter:blur(18px);z-index:50}
+#home .nav button{flex:1;min-width:0;min-height:46px;font-size:10px;font-weight:750}
+#home .nav button b{display:block;font-size:20px;line-height:1;margin-bottom:4px}
+#home .nav button.active{color:#0d5c75}
+.toast{bottom:calc(74px + env(safe-area-inset-bottom));left:50%;width:min(90vw,430px);max-width:calc(100vw - 28px);white-space:normal;text-align:center;padding:11px 15px;border-radius:14px;font-size:11px;line-height:1.45;box-shadow:0 12px 30px #0004}
+.splash-logo{display:block;width:126px;height:126px;object-fit:contain;padding:7px;border-radius:30px;background:#fff;border:1px solid #b9dfe7;box-shadow:0 16px 42px #0003;position:relative;z-index:2}
+.splash h1{margin-top:20px;font-size:32px;letter-spacing:0;font-weight:900}
+.splash .amh{font-size:18px;color:#c3e6ee;font-weight:800;margin-top:3px}
+.splash .tag{margin-top:12px;font-size:12px;line-height:1.6}
+.auth-brand-icon{display:block;object-fit:contain;padding:3px;background:#fff;border:1px solid #c1e3e9;box-shadow:0 5px 14px #0d5c751c}
+@media(max-height:740px){#home .home-header{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:10px}#home .brand-avatar{width:44px;height:44px;min-width:44px;flex-basis:44px}#home .home-header .row{margin-top:8px!important}#home .home-body{padding-top:10px}#home .hero{min-height:108px;padding:10px}#home .quick{min-height:64px}#home .section-title{margin:11px 2px 7px}#home .nav{min-height:58px}}
+@media(min-width:760px){body{display:flex;justify-content:center;align-items:stretch;padding:0}.app{width:100%;max-width:1180px;height:100dvh;max-height:100dvh;border-radius:0}#home .home-header{padding:22px 38px 20px}#home .brand-avatar{width:58px;height:58px;min-width:58px;flex-basis:58px}#home .user-row h3{font-size:18px}#home .user-row small{font-size:12px}#home .home-header .row{max-width:330px}#home .home-body{padding:20px 38px 25px}#home .home-body>.card{padding:15px 17px!important}#home .section-title{margin:17px 2px 11px}#home .section-title h3{font-size:18px}#home .hero-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}#home .hero{min-height:162px;padding:17px}#home .hero-icon{width:46px;height:46px;font-size:22px;margin-bottom:11px}#home .hero h3{font-size:16px}#home .hero p{font-size:12px}#home .quick-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}#home .quick{min-height:88px;font-size:11px}#home .quick-icon{width:39px;height:39px;font-size:19px}#home .nav{min-height:70px;padding:7px 20px}#home .nav button{font-size:11px}}
+
+
+/* TILLA SIGNATURE GRAPHICS — visible watermark, refined cards, layered hero */
+#home .home-header{background:radial-gradient(ellipse at 84% 8%,#8ecbd842 0,transparent 30%),radial-gradient(ellipse at 4% 100%,#329abd4a 0,transparent 40%),linear-gradient(125deg,#0d3744 0%,#1a5264 52%,#1d6a83 100%);position:relative;isolation:isolate}
+#home .home-header:before{content:"";position:absolute;z-index:-1;width:250px;height:250px;right:-105px;top:-120px;border:1px solid #c1e3ea66;border-radius:50%;box-shadow:0 0 0 18px #c1e3ea0b,0 0 0 38px #c1e3ea08}
+#home .home-header:after{content:"";position:absolute;z-index:-1;width:170px;height:170px;left:-90px;bottom:-120px;border:1px solid #5acaf055;border-radius:50%;box-shadow:0 0 0 18px #5acaf00b,0 0 0 38px #5acaf008}
+#home .home-body{isolation:isolate}
+#home .home-body:before{content:"";position:fixed;z-index:-1;pointer-events:none;right:-62px;top:34%;width:230px;height:230px;background:url("assets/tilla-equb-mark.svg?v=official-logo-20261212") center/contain no-repeat;opacity:.045;filter:grayscale(.25)}
+#home .hero{border:1px solid #ffffff38;box-shadow:0 12px 28px #0f3f4f20,inset 0 1px #ffffff20;isolation:isolate}
+#home .hero:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(circle at 100% 0,#ffffff2b 0,transparent 42%),linear-gradient(125deg,transparent 45%,#ffffff0b 46%,transparent 47%)}
+#home .hero:after{content:"";position:absolute;z-index:-1;width:120px;height:120px;right:-38px;bottom:-65px;border:1px solid #ffffff2c;border-radius:50%;box-shadow:0 0 0 12px #ffffff0b,0 0 0 25px #ffffff08}
+#home .hero.regular{background:linear-gradient(145deg,#0f3d4d,#23708a)}
+#home .hero.special{background:radial-gradient(circle at 92% 10%,#b9e2eb55,transparent 38%),linear-gradient(145deg,#124c60,#227692)}
+#home .hero.item{background:radial-gradient(circle at 90% 0,#d4edf366,transparent 42%),linear-gradient(145deg,#1d5763,#2f8c9f)}
+#home .quick{border:1px solid #e2ecef;box-shadow:0 8px 22px #083f5212,inset 0 1px #fff;border-radius:17px}
+#home .quick-icon{background:linear-gradient(145deg,#f3fafc,#e0f1f4);box-shadow:inset 0 0 0 1px #acd5dd66,0 3px 8px #28606c12}
+#home .balance-card{background:radial-gradient(circle at 100% 0,#bde4ec40,transparent 40%),linear-gradient(125deg,#0f3d4d,#23708a);border:1px solid #add9e288;box-shadow:0 14px 30px #0f3f4f28}
+#home .section-title h3{letter-spacing:.1px}
+#home .nav{box-shadow:0 -8px 28px #0f3f4f12;border-top:1px solid #dce9ed}
+.splash{background-image:radial-gradient(circle at 85% 18%,#9fd6e133,transparent 25%),radial-gradient(circle at 10% 84%,#34a5cb2c,transparent 27%),linear-gradient(145deg,#0d3744,#1a5264 55%,#1d6881)}
+.splash:before{content:"";position:absolute;width:min(90vw,440px);aspect-ratio:1;border:1px solid #c2e4eb55;border-radius:50%;box-shadow:0 0 0 22px #c2e4eb0b,0 0 0 52px #c2e4eb08,0 0 0 92px #55b6d608;transform:translateY(-12px)}
+.splash-logo{width:148px;height:148px;padding:5px;border-radius:38px;background:linear-gradient(145deg,#fff,#f4f9fb);border:1px solid #b7dee6;box-shadow:0 18px 48px #0004,0 0 0 9px #ffffff0b}
+.splash h1{position:relative;z-index:2;text-shadow:0 4px 20px #0003}
+.auth-brand-icon{width:48px;height:48px;min-width:48px;border-radius:14px}
+
+
+/* TILLA DASHBOARD PROFESSIONAL 20261215 */
+#home{background:#f4f9fb;color:#0d5c75}
+#home .home-header{flex:0 0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 13px;border-radius:0 0 24px 24px;overflow:hidden;background:radial-gradient(ellipse at 100% 12%,#4098b666,transparent 55%),linear-gradient(135deg,#0d3846,#1a5669 65%,#247691)}
+#home .td-top,#home .td-brand,#home .td-tools,#home .td-join,#home .td-welcome{display:flex;align-items:center;justify-content:space-between;gap:9px;position:relative}
+#home .td-brand{justify-content:flex-start}
+#home .td-brand img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:13px;padding:3px;border:1px solid #aed8e1}
+#home .td-brand strong{display:block;color:#fff;font-size:16px;line-height:1.3;font-weight:900}
+#home .td-brand small{display:block;color:#bbe2ea;letter-spacing:1.7px;font-size:8px;font-weight:800;margin-top:2px}
+#home .td-tools{gap:7px}
+#home .td-tools button{height:39px;border-radius:11px;padding:0 12px;font-size:12px;font-weight:800;background:#ffffff12;border:1px solid #ffffff35;color:#d8eff4}
+#home .td-tools #td-full{width:39px;padding:8px;display:grid;place-items:center}
+#home .td-tools .td-login{background:#ffffffec;color:#205e72;border:0}
+#home .td-tools .td-login span{color:#368595;margin-left:3px}
+#home svg{display:block;width:23px;height:23px}
+#home .td-welcome{margin:clamp(10px,1.9dvh,19px) 0 10px}
+#home .td-welcome small{font-size:8px;letter-spacing:1.5px;color:#cbe9ef;font-weight:800}
+#home .td-welcome h1{font-size:clamp(19px,5vw,27px);line-height:1.35;color:#fff;margin:3px 0}
+#home .td-welcome p{font-size:11px;color:#d4e8ee}
+#home .td-welcome img{width:58px;height:58px;opacity:.32;object-fit:contain}
+#home .td-join{background:#ffffff10;border:1px solid #ffffff25;border-radius:13px;padding:8px 9px 8px 12px}
+#home .td-join strong{display:block;color:#fff;font-size:11px}
+#home .td-join small{display:block;color:#d7e7ec;font-size:9px;margin-top:3px}
+#home .td-join button{flex-shrink:0;min-height:36px;padding:7px 11px;background:linear-gradient(135deg,#d4edf3,#199fb1);border-radius:9px;color:#0d5c75;font-size:11px;font-weight:900}
+#home .td-join button span{margin-left:4px}
+#home .home-body{position:relative;inset:auto;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:clamp(10px,1.8dvh,18px) 14px 5px;margin:0}
+#home .td-heading{display:flex;justify-content:space-between;align-items:flex-end;margin:0 2px 8px}
+#home .td-heading small{font-size:8px;letter-spacing:1.6px;font-weight:900;color:#367b89}
+#home .td-heading h2{font-size:16px;margin-top:2px;color:#1f5364}
+#home .td-heading>span{font-size:10px;color:#667f88}
+#home .td-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1;min-height:0;max-height:170px}
+#home .td-cat{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;min-height:0;text-align:left;padding:10px 9px;border-radius:17px;background:linear-gradient(155deg,#fff,#eaf5f8);border:1px solid #ddecf1;box-shadow:0 6px 18px #0d5c750e;color:#1d5d73}
+#home .td-special{background:linear-gradient(145deg,#0d5c75,#2b728a);color:white;border-color:#2e7086}
+#home .td-item{background:linear-gradient(145deg,#f3fafc,#f4fafb);border-color:#deeff2}
+#home .td-cat-icon{width:35px;height:35px;display:grid;place-items:center;background:#deeff4;color:#237793;border-radius:11px;margin-bottom:8px}
+#home .td-special .td-cat-icon{background:#ffffff20;color:#d2edf2}
+#home .td-item .td-cat-icon{background:#aed9e140;color:#236471}
+#home .td-cat strong{font-size:clamp(10px,2.9vw,13px);line-height:1.4;white-space:nowrap}
+#home .td-cat small{font-size:9px;line-height:1.4;margin-top:4px;opacity:.8}
+#home .td-arrow{position:absolute;right:8px;top:8px;font-size:14px;color:#71b6c4}
+#home .td-short-head{margin-top:clamp(10px,1.8dvh,18px)}
+#home .td-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:7px;flex:1;min-height:0;max-height:190px}
+#home .td-shortcuts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:0;padding:5px 2px;border:1px solid #e2ecef;border-radius:14px;background:#fff;box-shadow:0 3px 12px #0d5c7508;color:#23596b}
+#home .td-shortcuts button span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#eef6f9;color:#23718b}
+#home .td-shortcuts button svg{width:20px;height:20px}
+#home .td-shortcuts button strong{font-size:10px;line-height:1.25}
+#home .td-foot{text-align:center;font-size:8px;color:#8da3ab;margin-top:auto;padding:6px 0 2px}
+#home .nav{flex:0 0 auto;position:relative;inset:auto;min-height:0;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dde9ed}
+#home .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:43px;color:#768f98;font-size:10px;border-radius:11px}
+#home .nav button svg{width:22px;height:22px}
+#home .nav button.active{color:#20667d;background:#eef6f9}
+#home button:focus-visible{outline:2px solid #199fb1;outline-offset:2px}
+@media(max-height:690px){#home .home-header{padding-top:calc(7px + env(safe-area-inset-top));padding-bottom:9px}#home .td-welcome{margin:7px 0}#home .td-welcome img{width:42px;height:42px}#home .td-join{padding:5px 8px}#home .td-join button{min-height:30px}#home .td-cat{padding:5px 7px}#home .td-cat-icon{width:27px;height:27px;margin-bottom:4px}#home .td-cat-icon svg{width:19px;height:19px}#home .td-shortcuts button span{width:25px;height:25px}#home .td-shortcuts button svg{width:17px;height:17px}#home .td-heading h2{font-size:14px}#home .td-heading{margin-bottom:5px}#home .td-foot{padding-top:3px}}
+@media(min-width:760px){#home .home-header{padding:22px 38px 20px}#home .home-body{padding:20px 38px 10px}#home .td-cats{gap:14px;max-height:210px}#home .td-cat{padding:20px}#home .td-cat strong{font-size:19px}#home .td-cat small{font-size:13px}#home .td-shortcuts{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr;max-height:125px;gap:12px}#home .td-shortcuts button strong{font-size:13px}#home .td-heading h2{font-size:20px}}
+
+
+/* TILLA SHARED NAV 20261215 */
+.app{display:flex;flex-direction:column;position:relative}
+.app>.screen.active{height:auto;max-height:none;min-height:0;flex:1 1 0;overflow:hidden}
+.app>.screen.auth.active{padding:calc(10px + env(safe-area-inset-top)) 20px 10px!important;overflow:auto;overscroll-behavior:contain}
+.app>.screen .page{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.app>.screen .page::-webkit-scrollbar,.app>.screen.auth::-webkit-scrollbar{display:none}
+#home.active{height:auto;flex:1 1 0}
+#tillaNav{position:relative;inset:auto;width:100%;flex:0 0 auto;display:flex;align-items:center;justify-content:space-around;gap:5px;min-height:0;padding:6px 7px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #dde9ed;background:#fff;box-shadow:0 -7px 25px #0d5c7510;z-index:60}
+#tillaNav button{min-width:0;flex:1;min-height:44px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#728d96;font-weight:750;font-size:10px;border-radius:11px;background:transparent;position:relative}
+#tillaNav button svg{display:block;width:23px;height:23px}
+#tillaNav button.active{color:#20667d;background:#eef6f9}
+#tillaNav button.active:after{content:"";position:absolute;top:0;width:18px;height:2px;border-radius:2px;background:#199fb1}
+#tillaNav button:focus-visible{outline:2px solid #199fb1}
+.app>.screen .topbar:not(:has(.back)) h2{margin:0}
+#profile .profile-head{padding:12px}
+#profile .profile-head .big-avatar{width:52px;height:52px}
+#profile .menu button{min-height:43px}
+#profile .page>.row{margin:8px 0!important}
+#profile .page>.primary{margin-top:8px!important}
+#splash.active .splash{min-height:0;height:100%}
+.tilla-opening{position:absolute;inset:0;z-index:150;display:flex;justify-content:center;align-items:center;overflow:hidden;background:radial-gradient(circle at 50% 35%,#2f7c95,#0d5c75 48%,#0d3643 90%);color:white;transition:opacity .35s ease,visibility .35s;pointer-events:none}
+.tilla-opening.done{opacity:0;visibility:hidden}
+.opening-brand{text-align:center;position:relative;z-index:1;animation:tillaOpenIn .7s cubic-bezier(.2,.7,.2,1) both}
+.opening-logo{width:105px;height:105px;border-radius:26px;background:#fff;margin:0 auto 18px;padding:6px;box-shadow:0 0 0 6px #bce4ec33,0 18px 45px #0004}
+.opening-logo img{width:100%;height:100%;object-fit:contain}
+.opening-brand h1{font-size:32px;line-height:1.3;margin:0 0 6px}
+.opening-brand strong{font-size:12px;letter-spacing:3px;color:#bce4ec}
+.opening-brand small{display:block;font-size:10px;color:#b4ced7;margin-top:13px}
+.opening-line{width:130px;height:3px;background:#ffffff25;border-radius:10px;margin:21px auto 0;overflow:hidden}
+.opening-line i{display:block;height:100%;border-radius:10px;background:#c2e6ed;animation:tillaLoad 1.15s ease both}
+.opening-orbit{position:absolute;width:min(82%,390px);aspect-ratio:1;border-radius:50%;border:1px solid #bce4ec44;box-shadow:0 0 0 25px #bce4ec0d,0 0 0 60px #bce4ec08;animation:tillaOrbit 1.3s ease-out both}
+@keyframes tillaOpenIn{from{transform:translateY(18px) scale(.9);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes tillaLoad{from{width:0}to{width:100%}}
+@keyframes tillaOrbit{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+#draw{background:radial-gradient(ellipse at 50% 48%,#286b8288 0,transparent 58%),linear-gradient(160deg,#0d3643,#154d5f 60%,#1d647c);color:white}
+#draw .draw-top{background:transparent;box-shadow:none;border-bottom:1px solid #ffffff0d;min-height:48px;padding:calc(10px + env(safe-area-inset-top)) 14px 9px}
+#draw .draw-top h2{font-size:15px;margin:0}
+#draw .draw-content{display:flex;flex:1 1 0;min-height:0;overflow:hidden;width:100%;padding:clamp(8px,1.8dvh,20px) 16px 9px;gap:clamp(6px,1.5dvh,14px);justify-content:space-between;align-items:center}
+.draw-intro{text-align:center;flex:0 0 auto}
+.draw-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #b6dfe750;border-radius:20px;color:#d8eff4;font-size:8px;letter-spacing:1.4px;font-weight:800}
+.draw-tag i{width:6px;height:6px;border-radius:50%;background:#b0dce5}
+.draw-intro h1{font-size:clamp(17px,4.6vw,24px);margin-top:7px;line-height:1.3;color:#fff}
+.draw-intro p{font-size:11px;margin-top:4px;color:#c3dce5}
+.draw-stage{display:grid;place-items:center;width:100%;flex:1 1 0;min-height:0}
+#draw .wheel-wrap{width:min(74vw,39dvh,320px);max-width:100%;max-height:100%;aspect-ratio:1;flex:none;margin:0;position:relative;padding:12px;border-radius:50%;background:linear-gradient(145deg,#f3fafc,#3b95a7 40%,#bae3eb 65%,#256a78);box-shadow:0 0 0 7px #a5d1e118,0 15px 40px #0006;isolation:isolate}
+#draw .draw-rim{position:absolute;inset:0;z-index:2;pointer-events:none}
+#draw .draw-rim i{position:absolute;inset:3px;transform:rotate(var(--a))}
+#draw .draw-rim i:before{content:"";position:absolute;top:0;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#f3fafc;box-shadow:0 0 3px #fff8}
+#draw .wheel{width:100%;height:100%;border:2px solid #eff9fa;border-radius:50%;background:repeating-conic-gradient(from -15deg,#d1ecf2 0deg 29deg,#4091a1 29deg 30deg,#216a82 30deg 59deg,#cbeaf0 59deg 60deg);box-shadow:inset 0 0 24px #103d4d70;transition:transform 3.2s cubic-bezier(.14,.74,.16,1)}
+#draw .wheel:after{content:"";position:absolute;inset:14%;border:1px solid #fff6;border-radius:50%;background:radial-gradient(circle,transparent 48%,#ffffff09 49%,transparent 50%)}
+#draw .pointer{top:-9px;left:50%;transform:translateX(-50%);width:26px;height:34px;border:0;background:linear-gradient(150deg,#f3fafc,#3b94a6);clip-path:polygon(0 0,100% 0,100% 25%,50% 100%,0 25%);z-index:5;filter:drop-shadow(0 3px 3px #0006)}
+#draw .spin{width:42%;height:42%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:4px solid #d0ecf1;background:radial-gradient(circle at 30% 20%,#2b738b,#134758 80%);box-shadow:0 6px 20px #0007,inset 0 0 0 2px #ffffff20;color:#fff;font-size:clamp(10px,2.9vw,14px);line-height:1.25}
+#draw .spin svg{width:30%;height:30%;color:#d1ecf2}
+#draw .spin:disabled{cursor:default}
+.draw-status{width:100%;max-width:450px;flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:15px;background:#ffffff0d;border:1px solid #bce4ec36}
+.draw-status-icon{width:37px;height:37px;border-radius:11px;background:#bbe3eb18;color:#d8eff4;display:grid;place-items:center;flex-shrink:0}
+.draw-status-icon svg{width:21px;height:21px}
+.draw-status small{font-size:9px;color:#b8d3dc;display:block;margin-bottom:3px}
+.draw-status strong{font-size:13px;color:#fff;display:block}
+.draw-status-light{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#bbe3eb}
+#draw.is-spinning .draw-status-light{animation:drawPulse .8s alternate infinite}
+@keyframes drawPulse{to{opacity:.25;box-shadow:0 0 0 7px #bbe3eb22}}
+.draw-disclaimer{font-size:9px;line-height:1.45;text-align:center;color:#bad3dc;max-width:420px;flex:0 0 auto}
+@media(max-height:690px){#draw .draw-content{padding:6px 12px;gap:5px}#draw .wheel-wrap{width:min(66vw,35dvh,270px);padding:9px}#draw .draw-top{min-height:40px}#draw .draw-intro h1{margin-top:4px}#draw .draw-status{padding:6px 9px}#draw .draw-status-icon{width:30px;height:30px}#tillaNav{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}#tillaNav button{min-height:40px}}
+@media(min-width:760px){#tillaNav{padding:7px 20px calc(7px + env(safe-area-inset-bottom))}#tillaNav button{max-width:180px;min-height:48px}#draw .wheel-wrap{width:min(36dvh,340px)}}
+@media(prefers-reduced-motion:reduce){.opening-brand,.opening-line i,.opening-orbit,.draw-status-light{animation:none!important}.tilla-opening{transition:none}#draw .wheel{transition:none}}
+
+/* TILLA DYNAMIC DRAW 20261215 */
+#draw .draw-content{justify-content:flex-start;padding:8px 13px;gap:7px;overflow:hidden;max-width:680px}
+#draw .draw-top{min-height:42px;padding:calc(7px + env(safe-area-inset-top)) 12px 7px}
+#draw .dd-controls,#draw .dd-counts,#draw .dd-status,#draw .dd-key{width:100%;flex:0 0 auto;max-width:500px}
+.dd-controls{border:1px solid #ffffff22;background:#ffffff09;padding:9px;border-radius:14px}
+.dd-line{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.dd-line button{background:#ffffff12;border:1px solid #ffffff20;color:#d6eef3;padding:5px 10px;border-radius:8px;font-size:10px}
+.dd-selects{display:grid;grid-template-columns:1.3fr 1fr;gap:7px}
+.dd-selects label{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:9px;color:#c0dce5}
+.dd-selects label[hidden]{display:none}
+.dd-selects select{height:35px;width:100%;min-width:0;background:#1f6176;border:1px solid #ffffff29;color:#fff;border-radius:8px;padding:0 6px;font-size:11px}
+.dd-date{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.dd-date>div{min-width:0;border-top:1px solid #ffffff18;padding-top:6px}
+.dd-date small{display:block;color:#adced9;font-size:9px}
+.dd-date strong{display:block;color:#e3f3f7;font-size:10px;line-height:1.35;margin-top:3px;overflow-wrap:anywhere}
+.dd-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dd-counts>div{border-radius:10px;padding:5px 3px;text-align:center;background:#ffffff0c;border:1px solid #ffffff19}
+.dd-counts strong{display:block;font-size:18px;line-height:1.2;color:#d9f0f4}
+.dd-counts small{font-size:9px;color:#c6dee6}
+.dd-counts>div:nth-child(2) strong{color:#86dfbd}
+.dd-counts>div:nth-child(3) strong{color:#b0c6ce}
+#draw .draw-stage{container-type:size;flex:1 1 0;min-height:0}
+#draw .wheel-wrap{width:min(72vw,32dvh,320px);width:min(72vw,100cqh,350px);height:auto;max-height:none;aspect-ratio:1;flex:none;padding:10px}
+#draw .wheel{background:#1f5466;position:relative;overflow:hidden}
+#draw .wheel:after{display:none}
+#draw .wheel svg{display:block;width:100%;height:100%;overflow:hidden}
+#draw .spin{width:36%;height:36%;gap:4px;border-width:3px;padding:5px}
+#draw .spin img{width:47%;height:47%;object-fit:contain;background:#fff;border-radius:50%;padding:2px}
+#draw .spin:disabled{opacity:1;cursor:default}
+#draw .spin span{font-size:clamp(8px,2.6vw,12px)}
+.dd-status{display:flex;align-items:center;gap:8px;background:#ffffff0d;border:1px solid #ffffff22;border-radius:13px;padding:8px 9px;min-height:53px}
+.dd-indicator{width:29px;height:29px;flex:0 0 29px;border-radius:10px;background:#199fb125;color:#d9eff4;display:grid;place-items:center;font-size:16px;font-weight:800}
+.dd-status>div:nth-child(2){flex:1;min-width:0}
+.dd-status small{display:block;color:#c0dce5;font-size:9px}
+.dd-status strong{display:block;color:#fff;font-size:12px;margin:2px 0}
+.dd-status p{font-size:9px;color:#bcd7e0;line-height:1.4;overflow-wrap:anywhere}
+.dd-status button{flex:0 0 auto;background:#bfe3ea;border-radius:8px;color:#0d5c75;padding:8px 10px;font-size:10px;font-weight:800}
+.dd-status button[hidden]{display:none}
+.dd-key{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 10px;color:#bbd7e0;font-size:8px;text-align:center}
+.dd-key span{display:inline-flex;align-items:center;gap:4px}
+.dd-key i{width:8px;height:8px;border-radius:3px;background:#199fb1}
+.dd-key span:nth-child(2) i{background:#537079}
+#ddNotice{color:#e0f2f6}
+@media(max-height:650px){#draw .draw-content{padding:5px 9px;gap:4px}.dd-controls{padding:6px}.dd-line{margin-bottom:4px}.dd-selects select{height:30px}.dd-date{margin-top:4px}.dd-counts>div{padding:3px}.dd-counts strong{font-size:15px}.dd-status{padding:5px;min-height:45px}.dd-status p{font-size:8px}#draw .wheel-wrap{padding:7px}}
+
+
+/* TILLA DASHBOARD REFINEMENT 20261215 */
+#home{background:#f3f8fa;color:#0d5c75}
+#home .home-header{padding:calc(13px + env(safe-area-inset-top)) 18px 15px;border-radius:0 0 26px 26px;background:radial-gradient(ellipse at 100% 5%,#2d667980,transparent 62%),linear-gradient(125deg,#0f3643,#1a4f60 70%,#226277);box-shadow:0 9px 24px #0d5c7512}
+#home .home-header:before,#home .home-header:after{display:none}
+#home .td-top{gap:10px;padding-bottom:11px;border-bottom:1px solid #ffffff20}
+#home .td-brand{gap:10px;min-width:0}
+#home .td-brand img{width:43px;height:43px;padding:3px;border-radius:12px;box-shadow:none}
+#home .td-brand strong{font-size:17px;line-height:1.2}
+#home .td-brand small{font-size:9px;letter-spacing:1.5px}
+#home .td-tools button{height:42px;border-radius:11px}
+#home .td-tools #td-full{width:42px;padding:10px}
+#home .td-tools .td-login{background:#f1f9fb;color:#0d5c75;padding:0 14px}
+#home .td-welcome{margin:clamp(11px,2.1dvh,23px) 0 12px}
+#home .td-welcome h1{font-size:clamp(23px,6vw,32px);letter-spacing:-.3px;line-height:1.3}
+#home .td-welcome small{font-size:9px;letter-spacing:2px;color:#bfe0e7}
+#home .td-welcome p{font-size:12px;line-height:1.4;color:#d9e9ef}
+#home .td-welcome img{width:64px;height:64px;opacity:.15;flex-shrink:0}
+#home .td-join{border:1px solid #b1d6dd55;background:#ffffff09;border-radius:12px;padding:9px 10px 9px 12px}
+#home .td-join strong{font-size:12px}
+#home .td-join small{font-size:10px;line-height:1.4}
+#home .td-join button{min-height:38px;border-radius:9px;background:#cce9ef;color:#0d5c75;font-size:12px;padding:8px 12px}
+#home .home-body{padding:clamp(12px,2dvh,21px) 16px 6px;overflow:hidden;gap:0}
+#home .home-body:before{display:none}
+#home .td-heading{margin:0 1px 9px;flex-shrink:0;align-items:flex-end}
+#home .td-heading small{font-size:9px;color:#2e6e7a;letter-spacing:1.5px}
+#home .td-heading h2{font-size:clamp(16px,4.5vw,20px);line-height:1.35;letter-spacing:-.15px;margin-top:2px}
+#home .td-heading>span{font-size:10px;color:#5b7881;white-space:nowrap}
+#home .td-cats{gap:9px;flex:1.05 1 0;max-height:180px;min-height:0}
+#home .td-cat{padding:12px 10px;border:1px solid #d6e8ee;border-radius:15px;background:#fff;box-shadow:0 4px 12px #0d5c7508;justify-content:space-between;gap:4px}
+#home .td-cat strong{font-size:clamp(11px,3.05vw,14px);line-height:1.3;white-space:normal}
+#home .td-cat small{font-size:10px;line-height:1.35;opacity:1;margin:0;color:#56757f}
+#home .td-cat-icon{width:38px;height:38px;flex-shrink:0;border-radius:11px;margin:0;background:#ebf4f7;color:#236f89}
+#home .td-arrow{top:11px;right:9px;color:#40808d;font-size:14px}
+#home .td-special{background:linear-gradient(145deg,#1b4d5d,#29687c);border-color:#316d82;color:#fff}
+#home .td-special small{color:#d7e8ed}
+#home .td-special .td-cat-icon{background:#ffffff12;color:#d4edf1}
+#home .td-special .td-arrow{color:#d4ecf1}
+#home .td-item{background:#f3fafc;border-color:#f4f9fa;color:#0d5c75}
+#home .td-item .td-cat-icon{background:#f3fafb;color:#2c6a76}
+#home .td-short-head{margin-top:clamp(12px,2dvh,19px)}
+#home .td-shortcuts{flex:1 1 0;gap:8px;max-height:196px}
+#home .td-shortcuts button{background:#fff;border:1px solid #e1ebee;box-shadow:0 3px 10px #0d5c7506;border-radius:13px;gap:6px;padding:4px}
+#home .td-shortcuts button span{width:34px;height:34px;border-radius:10px;background:#eff5f7;color:#256479}
+#home .td-shortcuts button strong{font-size:11px;font-weight:750;line-height:1.3;color:#2c5e6e}
+#home .td-foot{flex-shrink:0;padding:8px 0 2px;color:#6b868f;font-size:9px;letter-spacing:.15px}
+.app:has(#home.active)>#tillaNav{border-top:1px solid #dce9ee;background:#fff;box-shadow:0 -4px 16px #0d5c7508}
+.app:has(#home.active)>#tillaNav button.active{background:#e6f2f6;color:#0d5c75}
+@media (max-height:690px) and (max-width:759px){
+ #home .home-header{padding:calc(7px + env(safe-area-inset-top)) 13px 9px;border-radius:0 0 18px 18px}
+ #home .td-top{padding-bottom:6px}
+ #home .td-brand img{width:35px;height:35px}
+ #home .td-tools button{height:36px}
+ #home .td-tools #td-full{width:36px;padding:7px}
+ #home .td-welcome{margin:6px 0 7px}
+ #home .td-welcome h1{font-size:21px}
+ #home .td-welcome p{font-size:10px}
+ #home .td-welcome img{width:42px;height:42px}
+ #home .td-join{padding:5px 7px}
+ #home .td-join button{min-height:32px;font-size:10px}
+ #home .home-body{padding:8px 11px 3px}
+ #home .td-heading{margin-bottom:5px}
+ #home .td-heading h2{font-size:15px}
+ #home .td-short-head{margin-top:8px}
+ #home .td-cat{padding:6px 7px;gap:3px}
+ #home .td-cat-icon{width:27px;height:27px}
+ #home .td-cat-icon svg{width:18px;height:18px}
+ #home .td-cat small{font-size:9px}
+ #home .td-shortcuts{gap:5px}
+ #home .td-shortcuts button{gap:3px;padding:3px}
+ #home .td-shortcuts button span{width:25px;height:25px}
+ #home .td-shortcuts button strong{font-size:10px}
+ #home .td-foot{padding:4px 0 0;font-size:8px}
+}
+@media (min-width:760px){
+ #home .home-header{padding:20px 38px 23px}
+ #home .home-body{padding:20px 38px 10px}
+ #home .td-cats{gap:14px;max-height:220px}
+ #home .td-cat{padding:18px 22px}
+ #home .td-cat strong{font-size:20px}
+ #home .td-cat small{font-size:13px}
+ #home .td-shortcuts{max-height:132px;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr;gap:12px}
+ #home .td-shortcuts button strong{font-size:13px}
+}
+@media (min-width:760px) and (max-height:560px){
+ #home .home-header{padding:7px 22px 8px}
+ #home .td-top{padding-bottom:4px}
+ #home .td-welcome{margin:5px 0}
+ #home .td-welcome h1{font-size:22px}
+ #home .td-welcome img{display:none}
+ #home .td-join{padding:4px 8px}
+ #home .td-join button{min-height:30px}
+ #home .home-body{padding:7px 22px 3px}
+ #home .td-heading{margin-bottom:4px}
+ #home .td-heading h2{font-size:14px}
+ #home .td-cat{padding:5px 10px;gap:2px}
+ #home .td-cat-icon{width:25px;height:25px}
+ #home .td-cat-icon svg{width:17px;height:17px}
+ #home .td-cat strong{font-size:13px}
+ #home .td-cat small{font-size:10px}
+ #home .td-short-head{margin-top:5px}
+ #home .td-shortcuts button span{width:24px;height:24px}
+ #home .td-shortcuts button strong{font-size:10px}
+ #home .td-foot{padding:3px 0;font-size:8px}
+}
+
+
+/* Ocean Blue preview — color only */
+:root{--burgundy-dark:#073847;--burgundy-deep:#0D5C75;--burgundy:#0D5C75;--burgundy-rich:#137d91;--burgundy-light:#199FB1;--gold-dark:#0D5C75;--gold:#199FB1;--gold-light:#A5D1E1;--gold-soft:#d4edf3;--ivory:#f3f8fa;--cream:#e6f2f6;--text:#123c49;--muted:#536e78;--line:#d6e8ee;--burgundy-gradient:linear-gradient(135deg,#073847,#0D5C75 58%,#199FB1);--burgundy-gradient-soft:linear-gradient(135deg,#0D5C75,#137d91);--gold-gradient:linear-gradient(135deg,#d4edf3,#A5D1E1);--premium-gradient:linear-gradient(135deg,#073847,#0D5C75,#199FB1)}
+html,body,.app,#home{background:#f3f8fa}
+#home .home-header{background:linear-gradient(125deg,#0D5C75 0%,#10788e 70%,#199FB1 100%);box-shadow:0 8px 24px #0d5c7518}
+#home .td-welcome small,#home .td-brand small,#home .td-welcome p{color:#e1f4f8}
+#home .td-tools .td-login,#home .td-join button{background:#A5D1E1;color:#073847}
+#home .td-join{border-color:#ffffff50;background:#ffffff14}
+#home .td-heading small,#home .td-arrow{color:#0D5C75}
+#home .td-cat{background:#fff;border-color:#d6e8ee;color:#103b49}
+#home .td-cat small{color:#526d78}
+#home .td-cat-icon,#home .td-item .td-cat-icon,#home .td-shortcuts button span{background:#e3f1f5;color:#0D5C75}
+#home .td-special{background:linear-gradient(145deg,#0D5C75,#147f94);border-color:#0d5c75;color:#fff}
+#home .td-special small{color:#e5f6f9}
+#home .td-special .td-cat-icon{background:#ffffff22;color:#d4edf3}
+#home .td-special .td-arrow{color:#d4edf3}
+#home .td-item{background:#f0f8fa;border-color:#d6e8ee;color:#103b49}
+#home .td-shortcuts button{border-color:#d6e8ee;background:#fff}
+#home .td-shortcuts button strong{color:#103b49}
+.app:has(#home.active)>#tillaNav button.active{background:#e3f1f5;color:#0D5C75}
+.primary,.join{background:#0D5C75;color:#fff}
+.gold-btn{background:#A5D1E1;color:#073847}
+
+</style>
+</head>
+<body>
+<div class="app">
+<section id="splash" class="screen"><div class="splash">
+ <div class="decor-ring"></div><div class="decor-ring two"></div>
+ <img class="splash-logo" src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt="ጥላ እቁብ ሎጎ">
+ <h1>ጥላ እቁብ</h1><div class="amh">Tilla Equb</div>
+ <div class="tag">Save Together<br>Grow Together</div>
+ <button class="primary gold-btn" style="max-width:320px;margin-top:55px" onclick="go('login')">ይጀምሩ →</button>
+ <div class="powered">Powered by Kodov Softwares</div>
+</div></section>
+
+<section id="login" class="screen auth">
+ <button class="auth-back" onclick="go('home')">‹</button>
+ <div class="auth-brand"><img class="auth-brand-icon" src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt="ጥላ እቁብ"><div><h2>Tilla Equb</h2><div style="color:var(--gold-dark);font-weight:800">ጥላ እቁብ</div></div></div>
+ <div class="auth-switch"><button class="selected" onclick="go('login')">ግባ / Login</button><button onclick="go('signup')">አዲስ አባል / Sign Up</button></div>
+ <h1>እንኳን ደህና መጡ</h1><p>ነባር አባላት ለመግባት የስልክ ቁጥራቸውን ያስገቡ።</p>
+ <label class="input-label">የስልክ ቁጥር</label>
+ <div class="phone"><div class="prefix">🇪🇹 +251</div><input id="phone" type="tel" inputmode="numeric" maxlength="9" placeholder="9 12 34 56 78"></div>
+ <button class="primary" onclick="sendOTP()">በOTP ግባ →</button>
+ <p class="legal">በመቀጠል Terms & Privacy Policy ተቀብለዋል።</p>
+</section>
+
+<section id="signup" class="screen auth">
+ <button class="auth-back" onclick="go('splash')">‹</button>
+ <div class="auth-brand"><img class="auth-brand-icon" src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt="ጥላ እቁብ"><div><h2>Tilla Equb</h2><div style="color:var(--gold-dark);font-weight:800">ጥላ እቁብ</div></div></div>
+ <div class="auth-switch"><button onclick="go('login')">ግባ / Login</button><button class="selected" onclick="go('signup')">አዲስ አባል / Sign Up</button></div>
+ <h1>አዲስ አባል ይሁኑ</h1><p>የአባልነት መመዝገቢያ ቅጹን ይሙሉ።</p>
+ <label class="input-label" for="signupName">ሙሉ ስም</label><input class="field" id="signupName" autocomplete="name" placeholder="ሙሉ ስምዎን ያስገቡ">
+ <label class="input-label" for="signupPhone">የስልክ ቁጥር</label><div class="phone" style="margin-top:0"><div class="prefix">🇪🇹 +251</div><input id="signupPhone" type="tel" inputmode="numeric" maxlength="9" placeholder="9 12 34 56 78"></div>
+ <label class="input-label" for="signupEmail">ኢሜይል (አማራጭ)</label><input class="field" id="signupEmail" type="email" autocomplete="email" placeholder="example@email.com">
+ <p class="small muted" style="margin-top:12px">ስልክ ቁጥርዎ በOTP ይረጋገጣል። የመታወቂያ ሰነዶች በአባልነት ማረጋገጫ ደረጃ ይጠየቃሉ።</p>
+ <button class="primary" style="margin-top:18px" onclick="startRegistration()">መመዝገብ ቀጥል →</button>
+ <p class="legal">በመቀጠል Terms & Privacy Policy ተቀብለዋል።</p>
+</section>
+
+<section id="otp" class="screen auth">
+ <button class="auth-back" onclick="go('login')">‹</button><h1 style="margin-top:65px">ስልክዎን ያረጋግጡ</h1>
+ <p>ወደ <b id="otpPhone">+251 9••••••••</b> የተላከውን 6 አሃዝ ኮድ ያስገቡ።</p>
+ <div class="otp-row"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"></div>
+ <p class="small" style="text-align:center;margin-top:17px">ይህ የማሳያ ስሪት ነው፤ እውነተኛ OTP ማረጋገጫ ከBackend ጋር ይገናኛል።</p>
+ <button class="primary" style="margin-top:22px" onclick="verifyDemoOTP()">ወደ መተግበሪያው ግባ</button>
+</section>
+
+<section id="home" class="screen active">
+<header class="home-header">
+ <div class="td-top"><div class="td-brand"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt="ጥላ እቁብ ሎጎ"><div><strong>ጥላ እቁብ</strong><small>TILLA EQUB</small></div></div><div class="td-tools"><button id="td-full" aria-label="Fullscreen" title="Fullscreen" onclick="tillaFull()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button><button class="td-login" onclick="go('login')">ግባ <span>↗</span></button></div></div>
+ <div class="td-welcome"><div><small>WELCOME</small><h1>እንኳን ደህና መጡ</h1><p>የሚስማማዎትን እቁብ ይምረጡ።</p></div><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt="" aria-hidden="true"></div>
+ <div class="td-join"><div><strong>እንግዳ ተጠቃሚ</strong><small>ለመቀላቀል ብቻ ይመዝገቡ</small></div><button onclick="go('signup')">አዲስ አባል ሁን <span>→</span></button></div>
+</header>
+<div class="home-body">
+ <div class="td-heading"><div><small>EXPLORE</small><h2>የእቁብ አገልግሎቶች</h2></div><span>3 የእቁብ አይነቶች</span></div>
+ <div class="td-cats"><button class="td-cat td-regular" onclick="go('regular')"><span class="td-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9"/><circle cx="9" cy="7" r="4"/><path d="M16 3.2a4 4 0 0 1 0 7.6"/></svg></span><strong>መደበኛ እቁብ</strong><small>ቀን፣ ሳምንት፣ 10 ቀን፣ ወር</small><span class="td-arrow">↗</span></button><button class="td-cat td-special" onclick="go('special')"><span class="td-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.8 6.7 7.2.7-5.5 4.8 1.7 7-6.2-3.7L5.8 21l1.7-7L2 9.4l7.2-.7z"/></svg></span><strong>ልዩ እቁብ</strong><small>የ45 ቀን ዕቅዶች</small><span class="td-arrow">↗</span></button><button class="td-cat td-item" onclick="go('item')"><span class="td-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8H8a2.5 2.5 0 1 1 2.5-2.5L12 8zm0 0h4a2.5 2.5 0 1 0-2.5-2.5L12 8z"/></svg></span><strong>የእቃ እቁብ</strong><small>የቤት ዕቃ፣ መኪና እና ሌሎች</small><span class="td-arrow">↗</span></button></div>
+ <div class="td-heading td-short-head"><div><small>QUICK ACCESS</small><h2>ፈጣን አገልግሎቶች</h2></div></div>
+ <div class="td-shortcuts"><button onclick="go('myEqub')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/></svg></span><strong>የእኔ እቁብ</strong></button><button onclick="go('draw')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v7a4 4 0 0 1-8 0V3zM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 14v6M8 21h8"/></svg></span><strong>ዕጣ ማውጫ</strong></button><button onclick="go('payments')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18M15 12h6v4h-6a2 2 0 0 1 0-4z"/></svg></span><strong>ክፍያዎች</strong></button><button onclick="setScanReturn('home');go('scanner')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M7 12h10"/></svg></span><strong>ሰነድ ስካን</strong></button><button onclick="go('documents')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 16h6"/></svg></span><strong>ሰነዶች</strong></button><button onclick="go('profile')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span><strong>ፕሮፋይል</strong></button></div>
+ <div class="td-foot">Powered by Kodov Softwares</div>
+</div>
+
+</section>
+
+<section id="regular" class="screen"><div class="topbar"><h2>መደበኛ እቁብ</h2></div><div class="page">
+ <div class="search">🔎 <input id="groupSearch" placeholder="እቁብ ይፈልጉ..." oninput="filterGroups()"></div>
+ <div class="tabs" id="regularTabs"><button class="on" onclick="setRegularType('ሁሉም',this)">ሁሉም</button><button onclick="setRegularType('የቀን',this)">የቀን</button><button onclick="setRegularType('ሳምንታዊ',this)">ሳምንታዊ</button><button onclick="setRegularType('10 ቀን',this)">10 ቀን</button><button onclick="setRegularType('ወርሃዊ',this)">ወርሃዊ</button></div>
+ <div id="groupList"></div>
+ <p class="small muted" style="margin-top:14px">የሚታዩት እቁቦች ለማሳያ የተቀመጡ ናሙናዎች ናቸው።</p>
+</div></section>
+
+<section id="item" class="screen"><div class="topbar"><h2>የእቃ እቁብ</h2></div><div class="page">
+ <div class="package card" onclick="openItem('የቤት ቁሳቁስ','ሶፋ፣ ቴሌቪዥን፣ ፍሪጅ እና ሌሎች የቤት እቃዎች')"><div class="package-top"><div class="package-icon">🏠</div><div><h3>የቤት ቁሳቁስ</h3><p>በእቁብ የቤት እቃዎችን ያግኙ።</p></div></div></div>
+ <div class="package card" onclick="openItem('የመኪና እቁብ','የመኪና እቁብ ዕቅድና የአባልነት መስፈርቶች')"><div class="package-top"><div class="package-icon">🚗</div><div><h3>የመኪና እቁብ</h3><p>ለተለያዩ የመኪና አይነቶች የተዘጋጀ እቅድ።</p></div></div></div>
+ <div class="package card" onclick="openItem('ሌሎች እቃዎች','ሌሎች የተመረጡ እቃዎችን በእቁብ ያግኙ።')"><div class="package-top"><div class="package-icon">🎁</div><div><h3>ሌሎች</h3><p>ሌሎች የእቃ እቁብ አማራጮች።</p></div></div></div>
+ <div class="card" style="padding:14px;margin-top:15px"><b style="color:var(--burgundy);font-size:12px">ማስታወሻ</b><p class="small muted" style="margin-top:6px">የእቃ ዋጋ፣ የክፍያ መጠንና የማስረከቢያ ደንቦች በአድሚን ይወሰናሉ።</p></div>
+</div></section>
+
+<section id="itemDetails" class="screen"><div class="topbar"><button class="back" onclick="go('item')">‹</button><h2>የእቃ እቁብ ዝርዝር</h2></div><div class="page"><div class="amount-card card"><div id="itemTitle" class="amount-label">የቤት ቁሳቁስ</div><h2 style="color:var(--burgundy);margin-top:9px">የእቁብ መረጃ</h2><p id="itemDescription" class="small muted" style="margin-top:8px"></p><div class="info" style="margin-top:12px"><span>የክፍያ ዕቅድ</span><b>በአድሚን ይወሰናል</b></div><div class="info"><span>የአባልነት ሁኔታ</span><b>ማመልከቻ ይፈልጋል</b></div></div><button class="primary" style="margin-top:16px" onclick="toast('የእቃ እቁብ ማመልከቻ በBackend ሲገናኝ ይሰራል')">ለመቀላቀል ያመልክቱ</button></div></section>
+
+<section id="special" class="screen"><div class="topbar"><h2>45 ቀን ልዩ እቁብ</h2></div><div class="page">
+ <div class="card" style="padding:14px;margin-bottom:14px"><b style="color:var(--burgundy);font-size:12px">የ45 ቀን ልዩ እቁብ</b><p class="small muted" style="margin-top:5px">ከታች ያሉትን የክፍያ ዕቅዶች ይምረጡ። የመጨረሻ ውሎችና ብቁነት በድርጅቱ ይረጋገጣሉ።</p></div>
+ <div class="package card" onclick="openPackage('45 ቀን ልዩ እቁብ · 1,000','100,000 Br','1,000 Br','45 ቀን','በአድሚን ይረጋገጣል')"><div class="package-top"><div class="package-icon">✦</div><div><h3>45 ቀን · 1,000 Br</h3><p>የቀን ክፍያ 1,000 Br</p></div></div><div class="package-row"><span>የሚቀበሉት መጠን</span><strong>100,000 Br</strong></div></div>
+ <div class="package card featured" onclick="openPackage('45 ቀን ልዩ እቁብ · 2,000','200,000 Br','2,000 Br','45 ቀን','በአድሚን ይረጋገጣል')"><div class="package-top"><div class="package-icon">✦</div><div><h3>45 ቀን · 2,000 Br</h3><p>የቀን ክፍያ 2,000 Br</p></div></div><div class="package-row"><span>የሚቀበሉት መጠን</span><strong>200,000 Br</strong></div></div>
+ <div class="package card" onclick="openPackage('45 ቀን ልዩ እቁብ · 3,000','300,000 Br','3,000 Br','45 ቀን','በአድሚን ይረጋገጣል')"><div class="package-top"><div class="package-icon">✦</div><div><h3>45 ቀን · 3,000 Br</h3><p>የቀን ክፍያ 3,000 Br</p></div></div><div class="package-row"><span>የሚቀበሉት መጠን</span><strong>300,000 Br</strong></div></div>
+</div></section>
+
+<section id="packageDetails" class="screen"><div class="topbar"><button class="back" onclick="go('special')">‹</button><h2>የእቅድ ዝርዝር</h2></div><div class="page">
+ <div class="amount-card card"><div id="packageTitle" class="amount-label">45 ቀን ልዩ እቁብ</div><div id="packageAmount" class="amount">200,000 Br</div>
+ <div class="info"><span>የቀን ክፍያ</span><b id="packageDaily">2,000 Br</b></div><div class="info"><span>የክፍያ ጊዜ</span><b id="packagePayout">45 ቀን</b></div><div class="info"><span>ጠቅላላ ጊዜ</span><b id="packageTotal">በአድሚን ይረጋገጣል</b></div></div>
+ <div class="requirements card"><h3 style="font-size:14px">የሚያስፈልጉ ሰነዶች</h3><div class="req"><div class="check">✓</div>Fayda / ትክክለኛ መታወቂያ</div><div class="req"><div class="check">✓</div>ቼክ / ዋስትና ካስፈለገ</div><div class="req"><div class="check">✓</div>የንብረት ማስረጃ ካስፈለገ</div><div class="req"><div class="check">✓</div>ዋስትና ሰጪ ካስፈለገ</div></div>
+ <button class="primary" style="margin-top:17px" onclick="go('application')">ማመልከቻ ጀምር</button>
+</div></section>
+
+<section id="application" class="screen"><div class="topbar"><button class="back" onclick="go('packageDetails')">‹</button><h2>ማመልከቻ</h2></div><div class="page">
+ <div class="section-title"><h3>የሚያስፈልጉ ሰነዶች</h3></div>
+ <div class="action card"><div class="action-icon">▣</div><div class="action-copy"><h4>Fayda / National ID</h4><p>ፊትና ጀርባ</p></div><button class="join" onclick="setScanReturn('application');go('scanner')">Scan</button></div>
+ <div class="action card"><div class="action-icon">🚗</div><div class="action-copy"><h4>የንብረት ማስረጃ</h4><p>Vehicle / Property / Cheque</p></div><button class="join" onclick="setScanReturn('application');go('scanner')">Scan</button></div>
+ <div class="action card"><div class="action-icon">👤</div><div class="action-copy"><h4>ዋስትና ሰጪ</h4><p>ID & Supporting Documents</p></div><button class="join" onclick="setScanReturn('application');go('scanner')">Scan</button></div>
+ <button class="primary" style="margin-top:18px" onclick="submitApplication()">ማመልከቻ አስገባ</button>
+ <p class="small muted" style="margin-top:10px">ይህ የማሳያ ሂደት ነው፤ ማመልከቻ በእውነት አይላክም።</p>
+</div></section>
+
+<section id="draw" class="screen"><div class="topbar draw-top"><h2>የዕጣ ማውጫ</h2></div>
+<div class="draw-content"><div class="dd-controls"><div class="dd-line"><span class="draw-tag" id="ddMode"><i></i> DESIGN PREVIEW</span><button onclick="loadMemberDraws()">አድስ ↻</button></div>
+<div class="dd-selects"><label>የእኔ እቁብ<select id="ddGroup" onchange="changeDrawGroup()"><option value="">ለማየት ይግቡ</option></select></label><label id="ddCapacityLabel">የጎማ መጠን<select id="ddCapacity" onchange="renderDrawPreview()"><option value="10">10 አባላት</option><option value="50">50 አባላት</option><option value="100">100 አባላት</option><option value="200">200 አባላት</option></select></label><label id="ddRoundLabel" hidden>የዕጣ ዙር<select id="ddRound" onchange="renderMemberRound()"></select></label></div>
+<div class="dd-date"><div><small>የዕጣ ቀን / ሰዓት</small><strong id="ddDate">—</strong></div><div><small>የክፍያ መጨረሻ</small><strong id="ddDeadline">—</strong></div></div></div>
+<div class="dd-counts"><div><strong id="ddTotal">10</strong><small>የጎማ ክፍሎች</small></div><div><strong id="ddEligible">—</strong><small>ብቁ</small></div><div><strong id="ddBlank">—</strong><small>ባዶ</small></div></div>
+<div class="draw-stage"><div class="wheel-wrap"><div class="draw-rim"><i style="--a:0deg"></i><i style="--a:15deg"></i><i style="--a:30deg"></i><i style="--a:45deg"></i><i style="--a:60deg"></i><i style="--a:75deg"></i><i style="--a:90deg"></i><i style="--a:105deg"></i><i style="--a:120deg"></i><i style="--a:135deg"></i><i style="--a:150deg"></i><i style="--a:165deg"></i><i style="--a:180deg"></i><i style="--a:195deg"></i><i style="--a:210deg"></i><i style="--a:225deg"></i><i style="--a:240deg"></i><i style="--a:255deg"></i><i style="--a:270deg"></i><i style="--a:285deg"></i><i style="--a:300deg"></i><i style="--a:315deg"></i><i style="--a:330deg"></i><i style="--a:345deg"></i></div><div class="pointer"></div><div id="wheel" class="wheel"><svg id="ddWheelSvg" viewBox="0 0 320 320" role="img" aria-label="የዕጣ ጎማ"></svg></div><button class="spin" id="drawSpin" onclick="spinWheel()" aria-label="የጎማ እንቅስቃሴ ማሳያ"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt=""><span id="spinText">ማሳያ</span></button></div></div>
+<div class="dd-status" role="status" aria-live="polite"><div class="dd-indicator" id="ddIndicator">i</div><div><small>የእኔ የዕጣ ሁኔታ</small><strong id="drawStatusText">ገና አልገቡም</strong><p id="ddPersonal">የግል መረጃዎን ለማየት ይግቡ።</p></div><button id="ddLogin" onclick="go('login')">ግባ →</button></div>
+<div class="dd-key"><span><i></i> ብቁ</span><span><i></i> ባዶ / ብቁ ያልሆነ</span><span id="ddNotice">የንድፍ ማሳያ ብቻ</span></div></div></section>
+
+<section id="scanner" class="screen"><div class="scan-head"><button class="back" onclick="go(scanReturn)">‹</button><h3>Document Scanner</h3></div>
+ <div class="scan-frame"><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><div class="document"><div class="doc-title"></div><div class="doc-body"><div class="doc-photo"></div><div class="doc-lines"><i style="width:90%"></i><i style="width:65%"></i><i style="width:82%"></i><i style="width:55%"></i><i style="width:75%"></i></div></div></div></div>
+ <div class="scan-types"><button class="on">ID Card</button><button>Cheque</button><button>Vehicle Libre</button><button>Property</button><button>Guarantor</button></div>
+ <button class="shutter" onclick="captureDocument()"></button><div style="text-align:center;color:#999;font-size:10px">ይህ የካሜራ ማሳያ ነው፤ እውነተኛ Camera Access አልተገናኘም።</div>
+</section>
+
+<section id="myEqub" class="screen"><div class="topbar"><h2>የእኔ እቁብ</h2></div><div class="page">
+ <div class="card" style="padding:20px;text-align:center"><div style="font-size:32px">📋</div><h3 style="color:var(--burgundy);margin-top:8px">ገና ንቁ እቁብ የለም</h3><p class="small muted" style="margin-top:6px">እቁብ ሲቀላቀሉ የክፍያ ሁኔታዎና የዕጣ መረጃዎ እዚህ ይታያል።</p></div>
+ <button class="primary" style="margin-top:15px" onclick="go('regular')">እቁብ ይፈልጉ</button>
+</div></section>
+
+<section id="payments" class="screen"><div class="topbar"><h2>ክፍያዎች</h2></div><div class="page">
+ <div class="card" style="padding:15px;margin-bottom:14px"><div class="small muted">የክፍያ ሂሳብ</div><div class="amount">0.00 Br</div><div class="small muted">Demo balance · እውነተኛ ሂሳብ አልተገናኘም</div></div>
+ <div class="action card" onclick="toast('Deposit ከክፍያ አገልግሎት ጋር ሲገናኝ ይሰራል')"><div class="action-icon">↓</div><div class="action-copy"><h4>ገንዘብ አስገባ</h4><p>የእቁብ ክፍያ ይፈጽሙ</p></div>›</div>
+ <div class="action card" onclick="toast('Payout ከBackend ጋር ሲገናኝ ይሰራል')"><div class="action-icon">↑</div><div class="action-copy"><h4>ገንዘብ ተቀበል</h4><p>የሚወስዱትን ገንዘብ ይመልከቱ</p></div>›</div>
+ <div class="action card" onclick="toast('የክፍያ ታሪክ ገና አልተገናኘም')"><div class="action-icon">▤</div><div class="action-copy"><h4>የክፍያ ታሪክ</h4><p>ያለፉ ክፍያዎች</p></div>›</div>
+</div></section>
+
+<section id="documents" class="screen"><div class="topbar"><h2>ሰነዶቼ</h2></div><div class="page">
+ <div class="action card"><div class="action-icon">▣</div><div class="action-copy"><h4>Fayda / ID</h4><p>ገና አልተጫነም</p></div><button class="join" onclick="setScanReturn('documents');go('scanner')">ጨምር</button></div>
+ <div class="action card"><div class="action-icon">🚗</div><div class="action-copy"><h4>Vehicle Libre</h4><p>ሰነድ የለም</p></div><button class="join" onclick="setScanReturn('documents');go('scanner')">ጨምር</button></div>
+ <div class="action card"><div class="action-icon">⌂</div><div class="action-copy"><h4>Property Document</h4><p>ሰነድ የለም</p></div><button class="join" onclick="setScanReturn('documents');go('scanner')">ጨምር</button></div>
+</div></section>
+
+<section id="digitalId" class="screen"><div class="topbar"><button class="back" onclick="go('home')">‹</button><h2>የአባልነት መታወቂያ</h2></div><div class="page">
+ <div class="digital-card"><div class="id-top"><span>TILLA EQUB</span><span>MEMBER CARD</span></div><div class="id-person"><div class="id-photo">M</div><div><h3>Mickeyas Minda</h3><p>ID: TE-2026-004581</p><p>Ethiopia</p></div></div><div class="qr"></div><div style="text-align:center;font-size:9px;opacity:.7">QR verification will be connected to the server</div></div>
+ <p class="small muted" style="margin-top:12px">ይህ የአባልነት ካርድ የእይታ ናሙና ነው፤ የQR ማረጋገጫ አሁን አይሰራም።</p>
+</div></section>
+
+<section id="profile" class="screen"><div class="topbar"><h2>የእኔ ፕሮፋይል</h2></div><div class="page">
+ <div class="profile-head card"><div class="big-avatar">T</div><h3>እንግዳ ተጠቃሚ</h3><p>እቁቦችን ይመልከቱ፤ ለመቀላቀል ይመዝገቡ።</p><div style="margin-top:10px"><span class="pill">GUEST ACCESS</span></div></div>
+ <div class="row" style="margin:14px 0"><button class="primary grow" onclick="go('signup')">አዲስ አባል ሁን</button><button class="primary grow" style="background:#fff;color:#0d5c75;border:1px solid #d6e8ee;box-shadow:none" onclick="go('login')">ግባ</button></div>
+ <div class="menu card">
+  <button onclick="toast('የግል መረጃ ከBackend ጋር ይገናኛል')"><span class="mi">○</span><b>የግል መረጃ</b>›</button>
+  <button onclick="go('digitalId')"><span class="mi">▣</span><b>የአባልነት መታወቂያ</b>›</button>
+  <button onclick="go('documents')"><span class="mi">▤</span><b>ሰነዶቼ</b>›</button>
+  <button onclick="toast('የደህንነት ባህሪያት ከBackend ጋር ይገናኛሉ')"><span class="mi">♢</span><b>ደህንነትና ግላዊነት</b>›</button>
+  <button onclick="toast('የማሳወቂያ ቅንብሮች')"><span class="mi">♧</span><b>ማሳወቂያዎች</b>›</button>
+ </div>
+ <button class="primary" style="margin-top:15px;background:#fff;color:var(--danger);border:1px solid #edd5d8;box-shadow:none" onclick="go('home')">ወደ መነሻ ተመለስ</button>
+</div></section>
+
+<nav id="tillaNav" class="nav" aria-label="Main navigation"><button class="active" data-tab="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></button><button  data-tab="regular" onclick="go('regular')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9"/><circle cx="9" cy="7" r="4"/><path d="M16 3.2a4 4 0 0 1 0 7.6"/></svg><span>Equb</span></button><button  data-tab="draw" onclick="go('draw')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v7a4 4 0 0 1-8 0V3zM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 14v6M8 21h8"/></svg><span>Draw</span></button><button  data-tab="payments" onclick="go('payments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18M15 12h6v4h-6a2 2 0 0 1 0-4z"/></svg><span>Pay</span></button><button  data-tab="profile" onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="m19.4 15 .1.1 1.3 2.1-2.1 2.1-2.2-1.3-.2.1-2 .8-.5 2.6h-3l-.6-2.6-2-.8-.2-.1-2.2 1.3-2.1-2.1L5 15l-.8-2-.2-.3-2.5-.5v-3L4 8.7l.2-.3.8-2-1.3-2.1 2.1-2.1L8 3.5l2-.8.6-2h3l.5 2 2 .8 2.2-1.3 2.1 2.1-1.3 2.1.8 2 2.6.6v3l-2.6.5z" transform="translate(1 1) scale(.92)"/></svg><span>Settings</span></button></nav>
+<div id="tillaOpening" class="tilla-opening" aria-hidden="true"><div class="opening-orbit"></div><div class="opening-brand"><div class="opening-logo"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt=""></div><h1>ጥላ እቁብ</h1><strong>TILLA EQUB</strong><div class="opening-line"><i></i></div><small>Powered by Kodov Softwares</small></div></div>
+<div id="toast" class="toast"></div>
+</div>
+<script>
+
+async function tillaFull(){try{if(document.fullscreenElement){await document.exitFullscreen();}else if(document.documentElement.requestFullscreen&&document.fullscreenEnabled){await document.documentElement.requestFullscreen();}else{toast('ይህ ብራውዘር ሙሉ ስክሪንን አይደግፍም። ከHome Screen ይክፈቱ።');}}catch(e){toast('በዚህ ብራውዘር ሙሉ ስክሪን መክፈት አልተቻለም።');}}
+document.addEventListener('fullscreenchange',()=>{const b=document.getElementById('td-full');if(b){b.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Fullscreen');b.title=document.fullscreenElement?'Exit fullscreen':'Fullscreen';}});
+const screens=[...document.querySelectorAll('.screen')];
+const tabFor={home:'home',regular:'regular',item:'regular',itemDetails:'regular',special:'regular',packageDetails:'regular',application:'regular',myEqub:'regular',draw:'draw',payments:'payments',profile:'profile',documents:'profile',digitalId:'profile',login:'profile',signup:'profile',otp:'profile',scanner:'profile',splash:'home'};
+function go(id){if(!screens.some(s=>s.id===id))return;screens.forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#tillaNav [data-tab]').forEach(b=>{const selected=b.dataset.tab===tabFor[id];b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);if(id==='draw')loadMemberDraws()}
+const opening=document.getElementById('tillaOpening');
+if(opening){setTimeout(()=>opening.classList.add('done'),window.matchMedia('(prefers-reduced-motion: reduce)').matches?60:1250)}
+
+function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+function startRegistration(){const name=document.getElementById('signupName').value.trim();const p=document.getElementById('signupPhone').value.replace(/\D/g,'');const email=document.getElementById('signupEmail').value.trim();if(name.length<2){toast('ሙሉ ስምዎን ያስገቡ');return}if(p.length!==9||!p.startsWith('9')){toast('ትክክለኛ 9 አሃዝ የስልክ ቁጥር ያስገቡ');return}if(email&&!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)){toast('ትክክለኛ ኢሜይል ያስገቡ');return}document.getElementById('otpPhone').textContent='+251 '+p;window.pendingMember={name,phone:p,email};go('otp');toast('Demo ምዝገባ፤ OTP ከBackend ጋር ይገናኛል')}
+function sendOTP(){const p=document.getElementById('phone').value.replace(/\D/g,'');if(p.length!==9||!p.startsWith('9')){toast('ትክክለኛ 9 አሃዝ የስልክ ቁጥር ያስገቡ');return}document.getElementById('otpPhone').textContent='+251 '+p;go('otp')}
+const otpInputs=[...document.querySelectorAll('.otp')];
+otpInputs.forEach((input,i)=>{input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,1);if(input.value&&otpInputs[i+1])otpInputs[i+1].focus()});input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&otpInputs[i-1])otpInputs[i-1].focus()})});
+function verifyDemoOTP(){if(otpInputs.some(i=>!i.value)){toast('6 አሃዝ ኮዱን ያስገቡ');return}if(window.pendingMember){toast('Demo ምዝገባ ተጠናቋል፤ እውነተኛ አባልነት ለመመዝገብ Backend ያስፈልጋል');window.demoMember=window.pendingMember;window.pendingMember=null}else{toast('Demo sign-in · እውነተኛ OTP አልተረጋገጠም')}setTimeout(()=>{go('home');if(window.pendingJoin){toast('የእቁብ መቀላቀል ጥያቄ ከBackend ጋር ይላካል');window.pendingJoin=null}},500)}
+const groups=[
+ {name:'Bole Equb',area:'Bole • Addis Ababa',amount:'100 Br',frequency:'የቀን',members:12},
+ {name:'Ayat Equb',area:'Ayat • Addis Ababa',amount:'200 Br',frequency:'የቀን',members:15},
+ {name:'Saris Equb',area:'Saris • Addis Ababa',amount:'150 Br',frequency:'የቀን',members:10},
+ {name:'Weekly Growth Equb',area:'Addis Ababa',amount:'500 Br',frequency:'ሳምንታዊ',members:20},
+ {name:'Ten-Day Unity Equb',area:'Addis Ababa',amount:'1,000 Br',frequency:'10 ቀን',members:18},
+ {name:'Monthly Family Equb',area:'Addis Ababa',amount:'2,000 Br',frequency:'ወርሃዊ',members:25}
+];
+let selectedFrequency='ሁሉም';
+function renderGroups(){const q=(document.getElementById('groupSearch')?.value||'').toLowerCase();const list=groups.filter(g=>(selectedFrequency==='ሁሉም'||g.frequency===selectedFrequency)&&(g.name+' '+g.area).toLowerCase().includes(q));document.getElementById('groupList').innerHTML=list.length?list.map((g,i)=>`<div class="group card"><div class="group-icon">👥</div><div class="group-info"><h4>${g.name}</h4><p>${g.area}</p><p>${g.amount} / ${g.frequency} · ${g.members} አባላት</p></div><button class="join" onclick="joinGroup(this)">ጠይቅ</button></div>`).join(''):'<div class="empty">የተመረጠው አይነት እቁብ አልተገኘም።</div>'}
+function filterGroups(){renderGroups()}
+function setRegularType(type,button){selectedFrequency=type;document.querySelectorAll('#regularTabs button').forEach(b=>b.classList.remove('on'));button.classList.add('on');renderGroups()}
+function joinGroup(button){window.pendingJoin={label:button.dataset.group||button.closest('.group-card')?.querySelector('h3')?.textContent||'የተመረጠው እቁብ'};toast('ለመቀላቀል እባክዎ ይመዝገቡ');go('signup')}
+function openPackage(title,amount,daily,payout,total){document.getElementById('packageTitle').textContent=title;document.getElementById('packageAmount').textContent=amount;document.getElementById('packageDaily').textContent=daily;document.getElementById('packagePayout').textContent=payout;document.getElementById('packageTotal').textContent=total;go('packageDetails')}
+function openItem(title,description){document.getElementById('itemTitle').textContent=title;document.getElementById('itemDescription').textContent=description;go('itemDetails')}
+
+const drawApiBase='https://br-gentle-shape-bg8nznul-adminapi.compute.c-9.eu-central-1.aws.neon.tech';
+let drawGroups=[],drawRounds=[],drawRequest=0,drawPreview=true,drawRotation=0,drawBusy=false,spinRevision=0;
+const dd=id=>document.getElementById(id);
+function drawDate(v){if(!v)return '—';const d=new Date(v);if(!Number.isFinite(d.getTime()))return '—';return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Addis_Ababa',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)+' EAT'}
+function drawOptions(el,options,placeholder){el.replaceChildren();if(placeholder){const o=document.createElement('option');o.value='';o.textContent=placeholder;el.append(o)}for(const entry of options){const o=document.createElement('option');o.value=entry.id;o.textContent=entry.label;el.append(o)}}
+function drawWheel(slots,category,preview){spinRevision++;drawBusy=false;const svg=dd('ddWheelSvg'),n=slots.length;svg.replaceChildren();const ns='http://www.w3.org/2000/svg';const palettes={regular:['#a5d1e1','#137d91','#0d5c75','#199fb1'],item:['#a5d1e1','#126c68','#0d5c75','#308987'],special:['#a5d1e1','#537f8d','#0d5c75','#7765a1']};const palette=palettes[category]||palettes.regular;const node=(type,attrs)=>{const e=document.createElementNS(ns,type);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e};const point=(a,r)=>[160+Math.cos(a)*r,160+Math.sin(a)*r];if(!n)svg.append(node('circle',{cx:160,cy:160,r:159,fill:'#34475f'}));for(let i=0;i<n;i++){const s=slots[i],a=-Math.PI/2+i*2*Math.PI/n,b=a+2*Math.PI/n,p=point(a,159),q=point(b,159),fill=preview||s.eligible?palette[i%palette.length]:'#41536c';svg.append(n===1?node('circle',{cx:160,cy:160,r:159,fill}):node('path',{d:'M160 160 L'+p.join(' ')+' A159 159 0 0 1 '+q.join(' ')+' Z',fill,stroke:'#102b4c','stroke-width':n>100?.35:n>50?.65:1.2}));if((preview||s.eligible)&&n<=50){const xy=point((a+b)/2,n<=20?119:138),label=node('text',{x:xy[0],y:xy[1],'font-size':n<=20?11:5.3,'font-weight':700,fill:i%2===0?'#102b4c':'#fff','text-anchor':'middle','dominant-baseline':'central'});label.textContent=!preview&&s.mine?'★':String(i+1);svg.append(label)}}svg.append(node('circle',{cx:160,cy:160,r:135,fill:'none',stroke:'#ffffff3d','stroke-width':.8}));svg.setAttribute('aria-label',n+' የዕጣ ክፍሎች');dd('wheel').style.transition='none';dd('wheel').style.transform='rotate(0deg)';drawRotation=0;void dd('wheel').offsetWidth;dd('wheel').style.transition=''}
+function renderDrawPreview(message){drawPreview=true;dd('ddMode').textContent='DESIGN PREVIEW';dd('ddCapacityLabel').hidden=false;dd('ddRoundLabel').hidden=true;dd('ddDate').textContent='—';dd('ddDeadline').textContent='—';const n=Number(dd('ddCapacity').value)||10;dd('ddTotal').textContent=String(n);dd('ddEligible').textContent='—';dd('ddBlank').textContent='—';drawWheel(Array.from({length:n},()=>({eligible:false})),'regular',true);dd('drawSpin').disabled=false;dd('spinText').textContent='ማሳያ';dd('ddNotice').textContent='የንድፍ ማሳያ ብቻ';dd('ddIndicator').textContent='i';dd('drawStatusText').textContent=message||'ገና አልገቡም';dd('ddPersonal').textContent='የእውነተኛ ዕጣ መረጃ ከአባልነትዎ ጋር ይገናኛል።';dd('ddLogin').hidden=false}
+async function memberDrawFetch(path,token){const res=await fetch(drawApiBase+path,{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}
+async function loadMemberDraws(){const req=++drawRequest;const token=window.tillaMemberAccessToken;if(typeof token!=='string'||!token){drawGroups=[];drawOptions(dd('ddGroup'),[],'ለማየት ይግቡ');renderDrawPreview();return}dd('drawStatusText').textContent='በመጫን ላይ…';try{const data=await memberDrawFetch('/member/draw-groups',token);if(req!==drawRequest)return;drawGroups=data.groups||[];drawOptions(dd('ddGroup'),drawGroups.map(g=>({id:g.id,label:g.group_name+' · '+g.plan_name})),drawGroups.length?null:'ንቁ እቁብ የለም');if(drawGroups.length)await changeDrawGroup();else renderDrawPreview('ንቁ የእቁብ አባልነት የለም')}catch(e){if(req===drawRequest){drawGroups=[];drawOptions(dd('ddGroup'),[],'መረጃ አልተገኘም');renderDrawPreview('እውነተኛ መረጃ አልተገኘም')}}}
+async function changeDrawGroup(){const group=drawGroups.find(g=>g.id===dd('ddGroup').value);if(!group)return;const req=++drawRequest;try{const data=await memberDrawFetch('/member/draw-groups/'+encodeURIComponent(group.id)+'/rounds',window.tillaMemberAccessToken);if(req!==drawRequest)return;drawRounds=data.rounds||[];drawOptions(dd('ddRound'),drawRounds.map(r=>({id:r.id,label:'ዙር '+r.round_no+' · '+drawDate(r.draw_date)})),drawRounds.length?null:'የተያዘ ዕጣ የለም');dd('ddMode').textContent='MY EQUB';dd('ddCapacityLabel').hidden=true;dd('ddRoundLabel').hidden=false;drawPreview=false;dd('drawSpin').disabled=true;dd('spinText').textContent='የእኔ እቁብ';dd('ddLogin').hidden=true;if(drawRounds.length)await renderMemberRound();else{dd('ddDate').textContent='—';dd('ddDeadline').textContent='—';dd('ddTotal').textContent=String(group.member_count);dd('ddEligible').textContent='—';dd('ddBlank').textContent='—';drawWheel([],'regular',false);dd('drawStatusText').textContent='የተያዘ ዕጣ የለም';dd('ddPersonal').textContent='የዕጣ መርሐ ግብር ሲዘጋጅ ይታያል።';dd('ddNotice').textContent=''}}catch(e){if(req===drawRequest)renderDrawPreview('የዕጣ መረጃ አልተገኘም')}}
+async function renderMemberRound(){const round=drawRounds.find(r=>r.id===dd('ddRound').value);if(!round)return;const req=++drawRequest;dd('ddDate').textContent=drawDate(round.draw_date);dd('ddDeadline').textContent=drawDate(round.payment_deadline);dd('drawStatusText').textContent='በመፈተሽ ላይ…';dd('ddPersonal').textContent='';for(const id of ['ddTotal','ddEligible','ddBlank'])dd(id).textContent='—';drawWheel([],'regular',false);try{const d=await memberDrawFetch('/member/draw-rounds/'+encodeURIComponent(round.id),window.tillaMemberAccessToken);if(req!==drawRequest)return;const slots=d.slots||[];dd('ddTotal').textContent=String(slots.length);dd('ddEligible').textContent=d.configured?String(slots.filter(s=>s.eligible).length):'—';dd('ddBlank').textContent=d.configured?String(slots.filter(s=>!s.eligible).length):'—';drawWheel(slots,d.category,false);const mine=slots.find(s=>s.mine);dd('ddIndicator').textContent=!d.configured?'i':mine?.eligible?'✓':'—';dd('drawStatusText').textContent=!d.configured?'የክፍያ ጊዜ ገና አልተወሰነም':mine?.eligible?'ዕጣ ውስጥ ተካትተዋል':'አሁን ዕጣ ውስጥ አልተካተቱም';dd('ddPersonal').textContent=mine?.name?mine.name+' · '+(!d.configured?'ገና አልተወሰነም':mine.eligible?'ብቁ':'ባዶ'):'ብቁነት ገና አልተረጋገጠም።';dd('ddNotice').textContent='ብቁነት በአገልጋይ ይመረመራል'}catch(e){if(req===drawRequest){dd('drawStatusText').textContent='የዕጣ ሁኔታ አልተገኘም';dd('ddNotice').textContent='እንደገና ያድሱ'}}}
+function spinWheel(){if(!drawPreview||drawBusy)return;drawBusy=true;const rev=++spinRevision,b=dd('drawSpin');b.disabled=true;dd('spinText').textContent='በመዞር ላይ';drawRotation+=1080+Math.floor(Math.random()*360);dd('wheel').style.transform='rotate('+drawRotation+'deg)';setTimeout(()=>{if(rev!==spinRevision)return;drawBusy=false;if(drawPreview){dd('spinText').textContent='ማሳያ';b.disabled=false}},window.matchMedia('(prefers-reduced-motion: reduce)').matches?100:3300)}
+renderDrawPreview();
+
+let scanReturn='application';function setScanReturn(id){scanReturn=id}
+function captureDocument(){toast('የሰነድ ስካን እውነተኛ ካሜራ አልተገናኘም');setTimeout(()=>go(scanReturn),700)}
+function submitApplication(){toast('የማመልከቻ ማሳያ ተጠናቋል፤ አልተላከም');}
+document.querySelectorAll('.scan-types button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.scan-types button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+renderGroups();
+go('home');
+</script>
+</body>
+</html>
