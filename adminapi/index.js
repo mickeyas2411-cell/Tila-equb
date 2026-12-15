@@ -1,6 +1,6 @@
 import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { randomUUID } from "node:crypto";
+import { randomUUID, randomInt } from "node:crypto";
 const mediaBucket="tilla-equb-product-media";
 let mediaClient;
 function storageClient(){return mediaClient ||= new S3Client({endpoint:process.env.AWS_ENDPOINT_URL_S3,region:process.env.AWS_REGION,forcePathStyle:true,requestChecksumCalculation:"WHEN_REQUIRED",responseChecksumValidation:"WHEN_REQUIRED"})}
@@ -82,35 +82,82 @@ function validInteger(v) {
 }
 
 
-async function authenticateDrawMember(request){
+async function memberIdentity(request){
  const header=request.headers.get("authorization")||"";
- if(!header.startsWith("Bearer "))return null;
  const expected=process.env.NEON_AUTH_BASE_URL;
- if(!expected)return null;
+ if(!header.startsWith("Bearer ")||!expected)return null;
  let claims;try{({payload:claims}=await jwtVerify(header.slice(7),jwks,{issuer:[new URL(expected).origin,expected.replace(/\/$/,"")],requiredClaims:["sub","iss","exp"]}));}catch{return null;}
- if(typeof claims.sub!=="string")return null;
- const result=await pool.query("SELECT m.id,m.full_name FROM members m JOIN neon_auth.\"user\" au ON au.id::text=$1 AND COALESCE(au.banned,false)=false WHERE to_jsonb(m)->>'auth_user_id'=$1 AND m.status='active' LIMIT 1",[claims.sub]);
- return result.rows[0]||null;
+ if(typeof claims.sub!=="string"||!uuidPattern.test(claims.sub))return null;
+ const r=await pool.query('SELECT id::text AS id,name,email FROM neon_auth."user" WHERE id=$1::uuid AND "emailVerified"=true AND COALESCE(banned,false)=false',[claims.sub]);
+ return r.rows[0]||null;
 }
+async function authenticatedMember(request,activeOnly=true){
+ const identity=await memberIdentity(request);
+ if(!identity)return null;
+ const r=await pool.query("SELECT id,member_no,full_name,phone,email,status FROM members WHERE auth_user_id=$1 AND status IN ('pending','active') AND ($2::boolean=false OR status='active')",[identity.id,activeOnly]);
+ return r.rows[0]||null;
+}
+async function authenticateDrawMember(request){return authenticatedMember(request,true);}
+
+// One authoritative, transactional draw per round. No payout transfer occurs here.
+async function finalizeRegularDraw(id,adminId=null){
+ const db=await pool.connect();
+ try{
+  await db.query("BEGIN");
+  const group=await db.query("SELECT g.id FROM draws d JOIN equb_groups g ON g.id=d.group_id WHERE d.id=$1 FOR UPDATE OF g",[id]);
+  if(!group.rowCount){await db.query("ROLLBACK");return {code:404,error:"Draw not found"}}
+  const q=await db.query("SELECT d.*,g.status AS group_status,p.category FROM draws d JOIN equb_groups g ON g.id=d.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE d.id=$1 FOR UPDATE OF d",[id]);
+  const d=q.rows[0];
+  if(d.status==="completed"){await db.query("COMMIT");return {code:200,draw:{id:d.id,status:d.status,winner_membership_id:d.winner_membership_id,completed_at:d.completed_at}}}
+  if(d.status!=="scheduled"||!["open","active"].includes(d.group_status)||d.category!=="regular"||!d.payment_window_start||!d.payment_deadline||Number(d.required_contribution)<=0||!d.required_contribution||Date.parse(d.draw_date)>Date.now()){await db.query("ROLLBACK");return {code:409,error:"Draw not due or not configured"}}
+  const prior=await db.query("SELECT 1 FROM draws WHERE group_id=$1 AND ((round_no<$2 AND status='scheduled') OR (round_no>$2 AND status='completed')) LIMIT 1",[d.group_id,d.round_no]);
+  if(prior.rowCount){await db.query("ROLLBACK");return {code:409,error:"Earlier rounds must be resolved first"}}
+  await db.query("SELECT em.id FROM equb_memberships em JOIN members m ON m.id=em.member_id WHERE em.group_id=$1 ORDER BY em.id FOR UPDATE OF em,m",[d.group_id]);
+  const eligible=await db.query("SELECT em.id, (m.status='active' AND em.joined_at<=$3::timestamptz AND NOT EXISTS (SELECT 1 FROM draws prev WHERE prev.group_id=em.group_id AND prev.status='completed' AND prev.winner_membership_id=em.id) AND COALESCE((SELECT SUM(pr.amount) FROM payment_records pr WHERE pr.membership_id=em.id AND pr.member_id=em.member_id AND pr.status='approved' AND trim(pr.currency)='ETB' AND pr.payment_date BETWEEN $2::timestamptz AND $3::timestamptz AND pr.verified_at<=$4::timestamptz),0)>=$5::numeric) AS eligible FROM equb_memberships em JOIN members m ON m.id=em.member_id WHERE em.group_id=$1 AND em.status='active' ORDER BY em.joined_at,em.id",[d.group_id,d.payment_window_start,d.payment_deadline,d.draw_date,d.required_contribution]);
+  const slots=eligible.rows.map(x=>({id:x.id,eligible:x.eligible===true}));
+  const candidates=slots.filter(x=>x.eligible);
+  if(!candidates.length){await db.query("ROLLBACK");return {code:409,error:"No eligible members; draw remains scheduled"}}
+  const winner=candidates[randomInt(candidates.length)].id;
+  const result=await db.query("UPDATE draws SET status='completed',winner_membership_id=$2,conducted_by=$3,completed_at=now(),eligibility_snapshot=$4::jsonb WHERE id=$1 AND status='scheduled' RETURNING id,status,winner_membership_id,completed_at",[id,winner,adminId,JSON.stringify(slots)]);
+  if(!result.rowCount)throw Error("Draw already finalized");
+  if(adminId)await db.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,'draw_completed','draw',$2,jsonb_build_object('winner_membership_id',$3::text,'eligible_count',$4::int))",[adminId,id,winner,candidates.length]);
+  await db.query("COMMIT");return {code:200,draw:result.rows[0]};
+ }catch(e){await db.query("ROLLBACK").catch(()=>{});console.error("draw finalize",e?.code||e?.name);return {code:503,error:"Draw completion unavailable"}}finally{db.release()}
+}
+async function runScheduledDraws(request){
+ // Neon strips externally supplied x-neon-* headers. Match the trusted delivery envelope.
+ const invocation=request.headers.get("x-neon-trigger-invocation-id");
+ if(!invocation)return json({error:"Unauthorized"},401);
+ let b;try{b=await request.json()}catch{return json({error:"Invalid invocation"},400)}
+ if(b?.version!==1||b.invocation_id!==invocation||b.trigger?.type!=="schedule"||b.trigger?.name!=="tilla-regular-draws"||!Number.isFinite(Date.parse(b.data?.scheduled_at)))return json({error:"Invalid invocation"},401);
+ try{
+  const r=await pool.query("SELECT d.id FROM draws d JOIN equb_groups g ON g.id=d.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE d.status='scheduled' AND d.draw_date<=now() AND g.status IN ('open','active') AND p.category='regular' AND d.required_contribution>0 ORDER BY d.draw_date,d.round_no LIMIT 100");
+  let completed=0,blocked=0,failed=0;
+  for(const d of r.rows){const result=await finalizeRegularDraw(d.id);if(result.code===200)completed++;else if(result.code===409)blocked++;else failed++}
+  return json({completed,blocked,failed},failed?503:200);
+ }catch{return json({error:"Scheduled draws unavailable"},503)}
+}
+
 async function handleMemberDraw(request,path){
  if(request.method!=="GET")return json({error:"Method not allowed"},405);
  try{
  const member=await authenticateDrawMember(request);
  if(!member)return json({error:"Member authentication required"},401);
  if(path==="/member/draw-groups"){
- const r=await pool.query("SELECT g.id,g.group_name,p.name_am AS plan_name,p.category,g.member_limit,(SELECT count(*)::int FROM equb_memberships x WHERE x.group_id=g.id AND x.status='active') AS member_count FROM equb_memberships em JOIN equb_groups g ON g.id=em.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE em.member_id=$1 AND em.status='active' AND g.status IN ('open','active') ORDER BY g.group_name",[member.id]);return json({groups:r.rows});
+ const r=await pool.query("SELECT g.id,g.group_name,p.name_am AS plan_name,p.category,g.member_limit,(SELECT count(*)::int FROM equb_memberships x WHERE x.group_id=g.id AND x.status='active') AS member_count FROM equb_memberships em JOIN equb_groups g ON g.id=em.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE em.member_id=$1 AND em.status='active' AND g.status IN ('open','active','completed') AND p.category='regular' ORDER BY g.group_name",[member.id]);return json({groups:r.rows});
  }
  const gm=path.match(/^\/member\/draw-groups\/([0-9a-f-]{36})\/rounds$/i);
  if(gm&&uuidPattern.test(gm[1])){
- const access=await pool.query("SELECT 1 FROM equb_memberships em JOIN equb_groups g ON g.id=em.group_id WHERE em.member_id=$1 AND em.group_id=$2 AND em.status='active' AND g.status IN ('open','active')",[member.id,gm[1]]);if(!access.rowCount)return json({error:"Group not found"},404);
- const r=await pool.query("SELECT id,round_no,draw_date,to_jsonb(d)->>'payment_deadline' AS payment_deadline FROM draws d WHERE group_id=$1 AND status='scheduled' ORDER BY draw_date,round_no LIMIT 200",[gm[1]]);return json({rounds:r.rows});
+ const access=await pool.query("SELECT 1 FROM equb_memberships em JOIN equb_groups g ON g.id=em.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE em.member_id=$1 AND em.group_id=$2 AND em.status='active' AND g.status IN ('open','active','completed') AND p.category='regular'",[member.id,gm[1]]);if(!access.rowCount)return json({error:"Group not found"},404);
+ const r=await pool.query("SELECT id,round_no,draw_date,status,to_jsonb(d)->>'payment_deadline' AS payment_deadline FROM draws d WHERE group_id=$1 AND status IN ('scheduled','completed') ORDER BY draw_date DESC,round_no DESC LIMIT 200",[gm[1]]);return json({rounds:r.rows});
  }
  const dm=path.match(/^\/member\/draw-rounds\/([0-9a-f-]{36})$/i);
  if(dm&&uuidPattern.test(dm[1])){
- const r=await pool.query("SELECT d.id,d.group_id,d.draw_date,p.category,p.contribution_amount::text AS amount,to_jsonb(d)->>'payment_window_start' AS payment_window_start,to_jsonb(d)->>'payment_deadline' AS payment_deadline FROM draws d JOIN equb_groups g ON g.id=d.group_id JOIN equb_plans p ON p.id=g.plan_id JOIN equb_memberships em ON em.group_id=g.id AND em.member_id=$2 AND em.status='active' WHERE d.id=$1 AND d.status='scheduled' AND g.status IN ('open','active')",[dm[1],member.id]);if(!r.rowCount)return json({error:"Draw not found"},404);
+ const r=await pool.query("SELECT d.id,d.group_id,d.draw_date,d.status,d.winner_membership_id,d.completed_at,d.eligibility_snapshot,d.prize_amount,p.category,d.required_contribution::text AS amount,to_jsonb(d)->>'payment_window_start' AS payment_window_start,to_jsonb(d)->>'payment_deadline' AS payment_deadline FROM draws d JOIN equb_groups g ON g.id=d.group_id JOIN equb_plans p ON p.id=g.plan_id JOIN equb_memberships em ON em.group_id=g.id AND em.member_id=$2 AND em.status='active' WHERE d.id=$1 AND d.status IN ('scheduled','completed') AND g.status IN ('open','active','completed') AND p.category='regular'",[dm[1],member.id]);if(!r.rowCount)return json({error:"Draw not found"},404);
+ const completed=r.rows[0];if(completed.status==="completed"){const m=await pool.query("SELECT em.id,(SELECT w.full_name FROM equb_memberships wm JOIN members w ON w.id=wm.member_id WHERE wm.id=$3) AS winner_name FROM equb_memberships em WHERE em.group_id=$1 AND em.member_id=$2",[completed.group_id,member.id,completed.winner_membership_id]);const mine=m.rows[0]?.id;const snap=Array.isArray(completed.eligibility_snapshot)?completed.eligibility_snapshot:[];return json({category:completed.category,status:"completed",configured:true,won:mine===completed.winner_membership_id,winner_name:m.rows[0]?.winner_name||null,prize_amount:completed.prize_amount,completed_at:completed.completed_at,slots:snap.map(s=>({mine:s.id===mine,eligible:s.eligible,winner:s.id===completed.winner_membership_id,...(s.id===mine?{name:member.full_name}:{})}))});}
  const d=r.rows[0],start=Date.parse(d.payment_window_start),deadline=Date.parse(d.payment_deadline),drawAt=Date.parse(d.draw_date);
  const configured=!!d.amount&&Number(d.amount)>0&&Number.isFinite(start)&&Number.isFinite(deadline)&&start<=deadline&&deadline<=drawAt;
- const q=await pool.query("SELECT em.id,em.member_id=$2 AS mine,CASE WHEN $3::boolean THEN (m.status='active' AND em.joined_at<=$5::timestamptz AND COALESCE((SELECT SUM(pr.amount) FROM payment_records pr WHERE pr.membership_id=em.id AND pr.member_id=em.member_id AND pr.status='approved' AND trim(pr.currency)='ETB' AND pr.payment_date>=$4::timestamptz AND pr.payment_date<=$5::timestamptz AND pr.payment_date<=now()),0)>=$6::numeric) ELSE false END AS eligible FROM equb_memberships em JOIN members m ON m.id=em.member_id WHERE em.group_id=$1 AND em.status='active' ORDER BY em.joined_at,em.id",[d.group_id,member.id,configured,configured?d.payment_window_start:null,configured?d.payment_deadline:null,configured?d.amount:null]);return json({category:d.category,configured,slots:q.rows.map(s=>({mine:s.mine,eligible:s.eligible,...(s.mine?{name:member.full_name}:{})}))});
+ const q=await pool.query("SELECT em.id,em.member_id=$2 AS mine,CASE WHEN $3::boolean THEN (m.status='active' AND em.joined_at<=$5::timestamptz AND NOT EXISTS (SELECT 1 FROM draws prev WHERE prev.group_id=em.group_id AND prev.status='completed' AND prev.winner_membership_id=em.id) AND COALESCE((SELECT SUM(pr.amount) FROM payment_records pr WHERE pr.membership_id=em.id AND pr.member_id=em.member_id AND pr.status='approved' AND trim(pr.currency)='ETB' AND pr.payment_date>=$4::timestamptz AND pr.payment_date<=$5::timestamptz AND pr.payment_date<=now() AND pr.verified_at<=$7::timestamptz),0)>=$6::numeric) ELSE false END AS eligible FROM equb_memberships em JOIN members m ON m.id=em.member_id WHERE em.group_id=$1 AND em.status='active' ORDER BY em.joined_at,em.id",[d.group_id,member.id,configured,configured?d.payment_window_start:null,configured?d.payment_deadline:null,configured?d.amount:null,d.draw_date]);return json({category:d.category,status:d.status,configured,slots:q.rows.map(s=>({mine:s.mine,eligible:s.eligible,...(s.mine?{name:member.full_name}:{})}))});
  }
  return json({error:"Not found"},404);
  }catch{return json({error:"Draw information unavailable"},503);}
@@ -127,6 +174,66 @@ export default {
     }});
 
     const path = new URL(request.url).pathname.replace(/\/$/, "") || "/";
+    if (path === "/public/catalog" && request.method === "GET") {
+      try {
+        const plans = await pool.query("SELECT id,code,name,name_am,category,contribution_amount,interval_days,duration_days,payout_amount,description FROM equb_plans WHERE is_active=true ORDER BY category,contribution_amount NULLS LAST,code");
+        const groups = await pool.query("SELECT g.id,g.group_code,g.group_name,g.start_date,g.end_date,g.member_limit,p.id AS plan_id,p.category,p.contribution_amount,p.interval_days,(SELECT count(*)::int FROM equb_memberships em WHERE em.group_id=g.id AND em.status='active') AS member_count FROM equb_groups g JOIN equb_plans p ON p.id=g.plan_id WHERE g.status='open' AND p.is_active=true ORDER BY g.start_date,g.group_code LIMIT 500");
+        return json({plans:plans.rows,groups:groups.rows});
+      } catch { return json({error:"Catalog unavailable"},503); }
+    }
+    if(path==="/member/register" && request.method==="POST"){
+      try{
+        const identity=await memberIdentity(request);
+        if(!identity)return json({error:"Verified account required"},401);
+        const existing=await pool.query("SELECT id,member_no,full_name,phone,email,status FROM members WHERE auth_user_id=$1",[identity.id]);
+        if(existing.rowCount){if(!["active","pending"].includes(existing.rows[0].status))return json({error:"Member access disabled"},403);return json({member:existing.rows[0]});}
+        const body=await request.json();
+        const phone=typeof body.phone==="string"?body.phone.trim():"";
+        const name=String(identity.name||"").trim();
+        if(!/^\+251[79]\d{8}$/.test(phone)||name.length<2||name.length>160)return json({error:"Invalid name or phone"},400);
+        const admin=await pool.query("SELECT 1 FROM admin_users WHERE auth_user_id=$1",[identity.id]);
+        if(admin.rowCount)return json({error:"Use a separate member account"},403);
+        const result=await pool.query("INSERT INTO members(member_no,full_name,phone,email,auth_user_id,status) VALUES($1,$2,$3,$4,$5,'pending') RETURNING id,member_no,full_name,phone,email,status",["TE-"+randomUUID().replace(/-/g,"").slice(0,16).toUpperCase(),name,phone,identity.email,identity.id]);
+        return json({member:result.rows[0]},201);
+      }catch(e){if(e?.code==="23505")return json({error:"Registration already exists; contact administration"},409);return json({error:"Registration unavailable"},503);}
+    }
+    if(path==="/member/join" && request.method==="POST"){
+      const client=await pool.connect().catch(()=>null);
+      if(!client)return json({error:"Service unavailable"},503);
+      try{
+        const member=await authenticatedMember(request,true);
+        if(!member)return json({error:"Active member required"},403);
+        const body=await request.json();
+        if(!uuidPattern.test(body?.group_id||""))return json({error:"Invalid group"},400);
+        await client.query("BEGIN");
+        const g=await client.query("SELECT g.id,g.member_limit FROM equb_groups g JOIN equb_plans p ON p.id=g.plan_id WHERE g.id=$1 AND g.status='open' AND p.is_active=true FOR UPDATE OF g",[body.group_id]);
+        if(!g.rowCount){await client.query("ROLLBACK");return json({error:"Group not available"},409);}
+        const existing=await client.query("SELECT id,status FROM equb_memberships WHERE group_id=$1 AND member_id=$2",[body.group_id,member.id]);
+        if(existing.rowCount){await client.query("COMMIT");return json({membership:existing.rows[0]});}
+        const count=await client.query("SELECT count(*)::int AS n FROM equb_memberships WHERE group_id=$1 AND status IN ('pending','active')",[body.group_id]);
+        if(g.rows[0].member_limit!=null&&count.rows[0].n>=g.rows[0].member_limit){await client.query("ROLLBACK");return json({error:"Group is full"},409);}
+        const r=await client.query("INSERT INTO equb_memberships(member_id,group_id,status) VALUES($1,$2,'pending') RETURNING id,status",[member.id,body.group_id]);
+        await client.query("COMMIT");return json({membership:r.rows[0]},201);
+      }catch{await client.query("ROLLBACK").catch(()=>{});return json({error:"Join unavailable"},503);}finally{client.release();}
+    }
+    if (["/member/me","/member/memberships","/member/payments"].includes(path)) {
+      if (request.method !== "GET") return json({error:"Method not allowed"},405);
+      try {
+        const member=await authenticatedMember(request,path!=="/member/me");
+        if(!member) return json({error:"Member authentication required"},401);
+        if(path==="/member/me"){
+          const r=await pool.query("SELECT id,member_no,full_name,phone,email,status FROM members WHERE id=$1",[member.id]);
+          return json({member:r.rows[0]});
+        }
+        if(path==="/member/memberships"){
+          const r=await pool.query("SELECT em.id,em.joined_at,em.status,g.group_name,g.group_code,g.start_date,g.end_date,p.name_am,p.category,p.contribution_amount,p.interval_days,p.payout_amount FROM equb_memberships em JOIN equb_groups g ON g.id=em.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE em.member_id=$1 ORDER BY em.joined_at DESC LIMIT 200",[member.id]);
+          return json({memberships:r.rows});
+        }
+        const r=await pool.query("SELECT id,membership_id,amount,currency,payment_date,payment_method,reference_no,status,verified_at FROM payment_records WHERE member_id=$1 ORDER BY payment_date DESC,id DESC LIMIT 200",[member.id]);
+        return json({payments:r.rows});
+      }catch{return json({error:"Member service unavailable"},503);}
+    }
+    if(path==="/internal/regular-draws"&&request.method==="POST")return runScheduledDraws(request);
     if (path.startsWith("/member/draw-")) return handleMemberDraw(request,path);
     if (path === "/health" && request.method === "GET") {
       try { await pool.query("SELECT 1"); return json({ status: "ok", service: "Tilla Equb Admin API", database: "connected" }); }
@@ -147,6 +254,133 @@ export default {
 
     try {
       const admin = await authenticate(request);
+
+      const finalizeMatch=path.match(/^\/admin\/draws\/([0-9a-f-]{36})\/complete$/i);
+      if(finalizeMatch&&uuidPattern.test(finalizeMatch[1])&&request.method==="POST"){
+        if(!hasPermission(admin,"draws"))return json({error:"Permission denied"},403);
+        const result=await finalizeRegularDraw(finalizeMatch[1],admin.id);
+        return json(result.draw?{draw:result.draw}:{error:result.error},result.code);
+      }
+      if(path==="/admin/draws/groups"&&request.method==="GET"){
+        if(!hasPermission(admin,"draws"))return json({error:"Permission denied"},403);
+        const r=await pool.query("SELECT g.id,g.group_name,g.status,g.start_date,g.end_date,p.name_am,p.contribution_amount FROM equb_groups g JOIN equb_plans p ON p.id=g.plan_id WHERE p.category='regular' AND g.status IN ('open','active') ORDER BY g.group_name LIMIT 200");
+        return json({groups:r.rows});
+      }
+      if(path==="/admin/draws"&&request.method==="GET"){
+        if(!hasPermission(admin,"draws"))return json({error:"Permission denied"},403);
+        const r=await pool.query("SELECT d.id,d.group_id,d.round_no,d.draw_date,d.status,d.prize_amount,d.completed_at,d.required_contribution,(SELECT m.full_name FROM equb_memberships em JOIN members m ON m.id=em.member_id WHERE em.id=d.winner_membership_id) AS winner_name,to_jsonb(d)->>'payment_window_start' AS payment_window_start,to_jsonb(d)->>'payment_deadline' AS payment_deadline,g.group_name FROM draws d JOIN equb_groups g ON g.id=d.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE p.category='regular' ORDER BY d.draw_date DESC LIMIT 200");
+        return json({draws:r.rows});
+      }
+      if(path==="/admin/draws"&&request.method==="POST"){
+        if(!hasPermission(admin,"draws"))return json({error:"Permission denied"},403);
+        const b=await request.json();
+        const parse=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(v)?Date.parse(v):NaN;
+        const start=parse(b?.payment_window_start),deadline=parse(b?.payment_deadline),draw=parse(b?.draw_date);
+        if(!uuidPattern.test(b?.group_id||"")||!Number.isInteger(b?.round_no)||b.round_no<1||b.round_no>10000||![start,deadline,draw].every(Number.isFinite)||start>deadline||deadline>draw||draw<=Date.now())return json({error:"Invalid draw schedule"},400);
+        const db=await pool.connect();
+        try{
+          await db.query("BEGIN");
+          const g=await db.query("SELECT g.id FROM equb_groups g JOIN equb_plans p ON p.id=g.plan_id WHERE g.id=$1 AND g.status IN ('open','active') AND p.category='regular' AND p.contribution_amount>0 AND ($2::timestamptz AT TIME ZONE 'Africa/Addis_Ababa')::date>=g.start_date AND ($3::timestamptz AT TIME ZONE 'Africa/Addis_Ababa')::date<=g.end_date FOR UPDATE OF g",[b.group_id,new Date(start).toISOString(),new Date(draw).toISOString()]);
+          if(!g.rowCount){await db.query("ROLLBACK");return json({error:"Regular group or date range invalid"},409);}
+          const overlap=await db.query("SELECT 1 FROM draws WHERE group_id=$1 AND status<>'cancelled' AND (payment_window_start IS NULL OR payment_deadline IS NULL OR (payment_window_start<=$3::timestamptz AND payment_deadline>=$2::timestamptz)) LIMIT 1",[b.group_id,new Date(start).toISOString(),new Date(deadline).toISOString()]);
+          if(overlap.rowCount){await db.query("ROLLBACK");return json({error:"Payment window overlaps another round or prior round is not configured"},409);}
+          const r=await db.query("INSERT INTO draws(group_id,round_no,draw_date,payment_window_start,payment_deadline,status,required_contribution,prize_amount) SELECT $1,$2,$3,$4,$5,'scheduled',p.contribution_amount,p.payout_amount FROM equb_groups g JOIN equb_plans p ON p.id=g.plan_id WHERE g.id=$1 RETURNING id,round_no,status,draw_date",[b.group_id,b.round_no,new Date(draw).toISOString(),new Date(start).toISOString(),new Date(deadline).toISOString()]);
+          await db.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,'draw_scheduled','draw',$2,jsonb_build_object('round',$3::integer))",[admin.id,r.rows[0].id,b.round_no]);
+          await db.query("COMMIT");return json({draw:r.rows[0]},201);
+        }catch(e){await db.query("ROLLBACK").catch(()=>{});if(e?.code==="23505")return json({error:"Round already exists"},409);return json({error:"Schedule unavailable; database migration may be required"},503);}finally{db.release();}
+      }
+
+      // Manual payment reconciliation. No money movement or self-approval by members.
+      if(path==="/admin/payments/memberships" && request.method==="GET"){
+        if(!hasPermission(admin,"payments"))return json({error:"Permission denied"},403);
+        const q=(new URL(request.url).searchParams.get("q")||"").trim().slice(0,100);
+        const r=await pool.query("SELECT em.id,m.member_no,m.full_name,g.group_name,p.contribution_amount FROM equb_memberships em JOIN members m ON m.id=em.member_id JOIN equb_groups g ON g.id=em.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE em.status='active' AND m.status='active' AND g.status IN ('open','active') AND ($1='' OR m.member_no ILIKE '%'||$1||'%' OR m.full_name ILIKE '%'||$1||'%') ORDER BY m.full_name,g.group_name LIMIT 100",[q]);
+        return json({memberships:r.rows});
+      }
+      if(path==="/admin/payments" && request.method==="GET"){
+        if(!hasPermission(admin,"payments"))return json({error:"Permission denied"},403);
+        const url=new URL(request.url);const status=url.searchParams.get("status")||"";
+        if(status&&!["pending","approved","rejected","reversed"].includes(status))return json({error:"Invalid status"},400);
+        const page=Math.min(10000,Math.max(1,parseInt(url.searchParams.get("page")||"1",10)||1));
+        const r=await pool.query("SELECT pr.id,pr.amount::text,pr.currency,pr.payment_date,pr.payment_method,pr.reference_no,pr.status,pr.verified_at,m.member_no,m.full_name,g.group_name FROM payment_records pr JOIN members m ON m.id=pr.member_id LEFT JOIN equb_memberships em ON em.id=pr.membership_id LEFT JOIN equb_groups g ON g.id=em.group_id WHERE ($1='' OR pr.status=$1) ORDER BY pr.created_at DESC,pr.id DESC LIMIT 51 OFFSET $2",[status,(page-1)*50]);
+        const totals=await pool.query("SELECT status,count(*)::int AS count,coalesce(sum(amount),0)::text AS amount FROM payment_records WHERE trim(currency)='ETB' GROUP BY status");
+        return json({payments:r.rows.slice(0,50),has_more:r.rows.length>50,page,totals:totals.rows});
+      }
+      if(path==="/admin/payments" && request.method==="POST"){
+        if(!hasPermission(admin,"payments"))return json({error:"Permission denied"},403);
+        const b=await request.json();
+        const amount=String(b?.amount??"");const ref=typeof b?.reference_no==="string"?b.reference_no.trim().toUpperCase():"";
+        const notes=typeof b?.notes==="string"?b.notes.trim():"";
+        const when=typeof b?.payment_date==="string"?Date.parse(b.payment_date):NaN;
+        if(!uuidPattern.test(b?.membership_id||"")||!/^\d{1,12}(\.\d{1,2})?$/.test(amount)||Number(amount)<=0||!["cash","bank_transfer","mobile_money","other"].includes(b?.payment_method)||ref.length<3||ref.length>120||notes.length>1000||!Number.isFinite(when)||when>Date.now())return json({error:"Invalid payment details"},400);
+        const db=await pool.connect();
+        try{
+          await db.query("BEGIN");
+          const access=await db.query("SELECT em.member_id FROM equb_memberships em JOIN members m ON m.id=em.member_id JOIN equb_groups g ON g.id=em.group_id WHERE em.id=$1 AND em.status='active' AND m.status='active' AND g.status IN ('open','active') FOR UPDATE OF g,em,m",[b.membership_id]);
+          if(!access.rowCount){await db.query("ROLLBACK");return json({error:"Active membership required"},409);}
+          const result=await db.query("INSERT INTO payment_records(member_id,membership_id,amount,currency,payment_date,payment_method,reference_no,status,notes) VALUES($1,$2,$3::numeric,'ETB',$4,$5,$6,'pending',$7) RETURNING id,status,amount::text",[access.rows[0].member_id,b.membership_id,amount,new Date(when).toISOString(),b.payment_method,ref,notes]);
+          await db.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,'payment_recorded','payment',$2,jsonb_build_object('reference',$3::text,'amount',$4::numeric))",[admin.id,result.rows[0].id,ref,amount]);
+          await db.query("COMMIT");return json({payment:result.rows[0]},201);
+        }catch(e){await db.query("ROLLBACK").catch(()=>{});if(e?.code==="23505")return json({error:"Payment reference already exists"},409);return json({error:"Payment recording failed"},503);}finally{db.release();}
+      }
+      const paymentMatch=path.match(/^\/admin\/payments\/([0-9a-f-]{36})$/i);
+      if(paymentMatch&&uuidPattern.test(paymentMatch[1])&&request.method==="PATCH"){
+        if(!hasPermission(admin,"payments"))return json({error:"Permission denied"},403);
+        const b=await request.json();if(!["approved","rejected"].includes(b?.status))return json({error:"Invalid status"},400);
+        const db=await pool.connect();
+        try{
+          await db.query("BEGIN");
+          const group=await db.query("SELECT g.id FROM payment_records pr JOIN equb_memberships em ON em.id=pr.membership_id JOIN equb_groups g ON g.id=em.group_id WHERE pr.id=$1 FOR UPDATE OF g",[paymentMatch[1]]);
+          if(!group.rowCount){await db.query("ROLLBACK");return json({error:"Payment not found"},404);}
+          const p=await db.query("SELECT pr.status,pr.payment_date,pr.member_id,em.member_id AS membership_member_id,em.status AS membership_status,m.status AS member_status FROM payment_records pr JOIN equb_memberships em ON em.id=pr.membership_id JOIN members m ON m.id=pr.member_id WHERE pr.id=$1 FOR UPDATE OF pr,em,m",[paymentMatch[1]]);
+          if(!p.rowCount||p.rows[0].status!=="pending"){await db.query("ROLLBACK");return json({error:"Payment already processed"},409);}
+          if(b.status==="approved"&&(p.rows[0].member_id!==p.rows[0].membership_member_id||p.rows[0].membership_status!=="active"||p.rows[0].member_status!=="active"||Date.parse(p.rows[0].payment_date)>Date.now())){await db.query("ROLLBACK");return json({error:"Payment is not eligible"},409);}
+          const r=await db.query("UPDATE payment_records SET status=$2,verified_by=$3,verified_at=now() WHERE id=$1 AND status='pending' RETURNING id,status",[paymentMatch[1],b.status,admin.id]);
+          await db.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,'payment_reviewed','payment',$2,jsonb_build_object('status',$3::text))",[admin.id,paymentMatch[1],b.status]);
+          await db.query("COMMIT");return json({payment:r.rows[0]});
+        }catch{await db.query("ROLLBACK").catch(()=>{});return json({error:"Payment review failed"},503);}finally{db.release();}
+      }
+
+      if(path==="/admin/groups" && request.method==="GET"){
+        if(!hasPermission(admin,"plans")&&!hasPermission(admin,"members"))return json({error:"Permission denied"},403);
+        const r=await pool.query("SELECT g.*,p.name_am AS plan_name,(SELECT count(*)::int FROM equb_memberships m WHERE m.group_id=g.id AND m.status='active') AS active_count,(SELECT count(*)::int FROM equb_memberships m WHERE m.group_id=g.id AND m.status='pending') AS pending_count FROM equb_groups g JOIN equb_plans p ON p.id=g.plan_id ORDER BY g.created_at DESC LIMIT 200");
+        return json({groups:r.rows});
+      }
+      if(path==="/admin/groups" && request.method==="POST"){
+        if(!hasPermission(admin,"plans"))return json({error:"Permission denied"},403);
+        const body=await request.json();
+        const code=typeof body.group_code==="string"?body.group_code.trim():"",name=typeof body.group_name==="string"?body.group_name.trim():"";
+        const limit=body.member_limit;
+        const date=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+        if(!uuidPattern.test(body.plan_id||"")||!code||code.length>80||!name||name.length>160||!Number.isInteger(limit)||limit<2||limit>10000||!date(body.start_date)||!date(body.end_date)||body.end_date<body.start_date||!["draft","open"].includes(body.status))return json({error:"Invalid group details"},400);
+        const r=await pool.query("WITH created AS (INSERT INTO equb_groups(plan_id,group_code,group_name,start_date,end_date,member_limit,status) SELECT id,$2,$3,$4::date,$5::date,$6,$7 FROM equb_plans WHERE id=$1 AND is_active=true RETURNING *), logged AS (INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) SELECT $8,'group_created','equb_group',id::text,jsonb_build_object('status',status) FROM created RETURNING id) SELECT * FROM created",[body.plan_id,code,name,body.start_date,body.end_date,limit,body.status,admin.id]);
+        if(!r.rowCount)return json({error:"Active plan required"},400);return json({group:r.rows[0]},201);
+      }
+      if(path==="/admin/memberships" && request.method==="GET"){
+        if(!hasPermission(admin,"members"))return json({error:"Permission denied"},403);
+        const r=await pool.query("SELECT em.id,em.status,em.joined_at,m.member_no,m.full_name,m.status AS member_status,g.group_name FROM equb_memberships em JOIN members m ON m.id=em.member_id JOIN equb_groups g ON g.id=em.group_id ORDER BY CASE WHEN em.status='pending' THEN 0 ELSE 1 END,em.joined_at DESC LIMIT 200");
+        return json({memberships:r.rows});
+      }
+      const membershipMatch=path.match(/^\/admin\/memberships\/([0-9a-f-]{36})$/i);
+      if(membershipMatch&&uuidPattern.test(membershipMatch[1])&&request.method==="PATCH"){
+        if(!hasPermission(admin,"members"))return json({error:"Permission denied"},403);
+        const body=await request.json();if(!["active","withdrawn"].includes(body.status))return json({error:"Invalid status"},400);
+        const db=await pool.connect();
+        try{
+          await db.query("BEGIN");
+          const g=await db.query("SELECT g.id,g.member_limit,g.status FROM equb_groups g JOIN equb_memberships em ON em.group_id=g.id WHERE em.id=$1 FOR UPDATE OF g",[membershipMatch[1]]);
+          if(!g.rowCount){await db.query("ROLLBACK");return json({error:"Membership not found"},404);}
+          const m=await db.query("SELECT em.id,em.status,m.status AS member_status FROM equb_memberships em JOIN members m ON m.id=em.member_id WHERE em.id=$1 FOR UPDATE OF em,m",[membershipMatch[1]]);
+          if(m.rows[0]?.status!=="pending"){await db.query("ROLLBACK");return json({error:"Membership already processed"},409);}
+          if(body.status==="active"){
+            const n=await db.query("SELECT count(*)::int AS n FROM equb_memberships WHERE group_id=$1 AND status='active'",[g.rows[0].id]);
+            if(m.rows[0].member_status!=="active"||g.rows[0].status!=="open"||(g.rows[0].member_limit!=null&&n.rows[0].n>=g.rows[0].member_limit)){await db.query("ROLLBACK");return json({error:"Member or group not eligible"},409);}
+          }
+          const r=await db.query("UPDATE equb_memberships SET status=$2 WHERE id=$1 RETURNING id,status",[membershipMatch[1],body.status]);
+          await db.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,'membership_status_updated','equb_membership',$2,jsonb_build_object('status',$3::text))",[admin.id,membershipMatch[1],body.status]);
+          await db.query("COMMIT");return json({membership:r.rows[0]});
+        }catch{await db.query("ROLLBACK").catch(()=>{});return json({error:"Membership update failed"},503);}finally{db.release();}
+      }
 
       if (path === "/admin/me" && request.method === "GET") {
         return json({ admin: {
@@ -241,7 +475,7 @@ export default {
           "(SELECT COUNT(*)::int FROM equb_groups) AS groups_total, " +
           "(SELECT COUNT(*)::int FROM equb_memberships WHERE status = 'active') AS memberships_active, " +
           "(SELECT COUNT(*)::int FROM payment_records WHERE status = 'pending') AS payments_pending, " +
-          "(SELECT COALESCE(SUM(amount),0)::numeric(14,2)::text FROM payment_records WHERE status = 'verified') AS payments_verified_total, " +
+          "(SELECT COALESCE(SUM(amount),0)::numeric(14,2)::text FROM payment_records WHERE status = 'approved') AS payments_verified_total, " +
           "(SELECT COALESCE(SUM(amount),0)::numeric(14,2)::text FROM expenses) AS expenses_total, " +
           "(SELECT COUNT(*)::int FROM draws) AS draws_total"
         );
