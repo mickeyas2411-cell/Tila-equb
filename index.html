@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0D5C75">
-<meta name="tilla-theme-version" content="ocean-20261216-v2">
+<meta name="tilla-theme-version" content="ocean-20261216-v3">
 <title>ጥላ እቁብ | Tilla Equb</title>
 <link rel="icon" type="image/svg+xml" href="assets/tilla-equb-mark.svg?v=official-logo-20261212">
 <style>
@@ -721,7 +721,13 @@ body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1
  --burgundy-gradient-soft:linear-gradient(125deg,#0D5C75,#199FB1);
  --premium-gradient:linear-gradient(135deg,#0D5C75,#199FB1);
 }
-#home .home-header, .topbar, .draw-top {
+/* Match the supplied Ocean Blue swatch on the member dashboard. */
+#home .home-header {
+ background:linear-gradient(to right,#0D5C75 0%,#199FB1 50%,#A5D1E1 100%);
+}
+#home .td-brand, #home .td-welcome {text-shadow:0 1px 3px #073847;}
+#home .td-tools #td-full {background:#f1f9fb;color:#0D5C75;border-color:#D6E8EE;}
+.topbar, .draw-top {
  background:linear-gradient(125deg,#0D5C75 0%,#137D91 52%,#199FB1 100%);
 }
 .splash {background-image:linear-gradient(145deg,#0D5C75 0%,#137D91 52%,#199FB1 100%);}
