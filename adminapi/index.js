@@ -1,3 +1,30 @@
+import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { randomUUID } from "node:crypto";
+const mediaBucket="tilla-equb-product-media";
+let mediaClient;
+function storageClient(){return mediaClient ||= new S3Client({endpoint:process.env.AWS_ENDPOINT_URL_S3,region:process.env.AWS_REGION,forcePathStyle:true,requestChecksumCalculation:"WHEN_REQUIRED",responseChecksumValidation:"WHEN_REQUIRED"})}
+const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+async function productMedia(row){
+ const sign=key=>key?getSignedUrl(storageClient(),new GetObjectCommand({Bucket:mediaBucket,Key:key}),{expiresIn:900}):null;
+ const {photo_key,video_key,...publicFields}=row;
+ return {...publicFields,photo_url:await sign(photo_key),video_url:await sign(video_key)};
+}
+async function readMedia(request,max){
+ const length=Number(request.headers.get("content-length")||0);
+ if(length>max||!request.body)return null;
+ const reader=request.body.getReader();let count=0;const chunks=[];
+ try{while(true){const {done,value}=await reader.read();if(done)break;count+=value.byteLength;if(count>max){await reader.cancel();return null}chunks.push(Buffer.from(value))}}
+ finally{reader.releaseLock()}
+ return Buffer.concat(chunks,count);
+}
+function validMedia(buffer,type){
+ if(type==="image/jpeg")return buffer.length>3&&buffer[0]===255&&buffer[1]===216&&buffer[2]===255;
+ if(type==="image/png")return buffer.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
+ if(type==="image/webp")return buffer.toString("ascii",0,4)==="RIFF"&&buffer.toString("ascii",8,12)==="WEBP";
+ if(type==="video/mp4"||type==="video/quicktime")return buffer.toString("ascii",4,8)==="ftyp";
+ return false;
+}
 import { Pool } from "pg";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
@@ -211,6 +238,54 @@ export default {
           [memberMatch[1],body.status,admin.id]);
         if(!result.rowCount) return json({error:"Member not found or closed"},404);
         return json({member:result.rows[0]});
+      }
+
+
+      // Product catalog for item and special Equb plans. All writes require plans permission.
+      if(path==="/admin/products" && request.method==="GET"){
+        if(!hasPermission(admin,"plans"))return json({error:"Permission denied"},403);
+        const result=await pool.query("SELECT p.*,e.name_am AS plan_name,e.category FROM equb_products p JOIN equb_plans e ON e.id=p.plan_id ORDER BY p.created_at DESC LIMIT 200");
+        return json({products:await Promise.all(result.rows.map(productMedia))});
+      }
+      const productMatch=path.match(/^\/admin\/products\/([0-9a-f-]{36})$/i);
+      if((path==="/admin/products"&&request.method==="POST")||(productMatch&&request.method==="PATCH")){
+        if(!hasPermission(admin,"plans"))return json({error:"Permission denied"},403);
+        const body=await request.json();
+        if(!body||typeof body!=="object"||Array.isArray(body))return json({error:"Invalid product"},400);
+        const fields=["name","brand","model","specifications","warranty","description"];
+        const caps={name:160,brand:160,model:160,specifications:6000,warranty:1000,description:10000};
+        if(!uuidPattern.test(body.plan_id||"")||typeof body.name!=="string"||!body.name.trim()||typeof body.description!=="string"||!body.description.trim()||!validAmount(body.estimated_value)||typeof body.is_active!=="boolean"||fields.some(k=>body[k]!=null&&(typeof body[k]!=="string"||body[k].length>caps[k])))return json({error:"Invalid product information"},400);
+        const plan=await pool.query("SELECT id FROM equb_plans WHERE id=$1 AND category IN ('item','special')",[body.plan_id]);
+        if(!plan.rowCount)return json({error:"Choose an item or special Equb plan"},400);
+        const vals=[body.plan_id,...fields.map(k=>body[k]?.trim()||null),body.estimated_value??null,body.is_active];
+        let result;
+        if(productMatch){
+          if(!uuidPattern.test(productMatch[1]))return json({error:"Invalid product ID"},400);
+          result=await pool.query("UPDATE equb_products SET plan_id=$1,name=$2,brand=$3,model=$4,specifications=$5,warranty=$6,description=$7,estimated_value=$8,is_active=$9,updated_at=now() WHERE id=$10 RETURNING *",[...vals,productMatch[1]]);
+        }else result=await pool.query("INSERT INTO equb_products(plan_id,name,brand,model,specifications,warranty,description,estimated_value,is_active) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *",vals);
+        if(!result.rowCount)return json({error:"Product not found"},404);
+        await pool.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,$2,'equb_product',$3,$4::jsonb)",[admin.id,productMatch?"product_updated":"product_created",result.rows[0].id,JSON.stringify({plan_id:body.plan_id})]);
+        return json({product:await productMedia(result.rows[0])},productMatch?200:201);
+      }
+      const mediaMatch=path.match(/^\/admin\/products\/([0-9a-f-]{36})\/(photo|video)$/i);
+      if(mediaMatch&&request.method==="POST"){
+        if(!hasPermission(admin,"plans"))return json({error:"Permission denied"},403);
+        const id=mediaMatch[1],kind=mediaMatch[2];
+        if(!uuidPattern.test(id))return json({error:"Invalid product ID"},400);
+        const type=(request.headers.get("content-type")||"").split(";")[0].trim().toLowerCase();
+        const allowed=kind==="photo"?{"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}:{"video/mp4":"mp4","video/quicktime":"mov"};
+        if(!Object.hasOwn(allowed,type))return json({error:"Unsupported file type"},415);
+        const exists=await pool.query("SELECT id FROM equb_products WHERE id=$1",[id]);
+        if(!exists.rowCount)return json({error:"Product not found"},404);
+        const bytes=await readMedia(request,(kind==="photo"?5:20)*1024*1024);
+        if(!bytes)return json({error:"File too large or missing"},413);
+        if(!validMedia(bytes,type))return json({error:"File content does not match its type"},415);
+        const key="products/"+id+"/"+kind+"-"+randomUUID()+"."+allowed[type];
+        await storageClient().send(new PutObjectCommand({Bucket:mediaBucket,Key:key,Body:bytes,ContentType:type,CacheControl:"private, max-age=300"}));
+        const column=kind==="photo"?"photo_key":"video_key";
+        await pool.query("UPDATE equb_products SET "+column+"=$1,updated_at=now() WHERE id=$2",[key,id]);
+        await pool.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,'product_media_uploaded','equb_product',$2,$3::jsonb)",[admin.id,id,JSON.stringify({kind,bytes:bytes.length})]);
+        return json({success:true,kind});
       }
 
       if (path === "/admin/plans" && request.method === "GET") {
