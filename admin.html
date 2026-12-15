@@ -302,6 +302,16 @@ body.admin-authenticated{
  .admin-authenticated #taskbar{margin-top:5px;width:100%!important}
 }
 
+
+/* Master-only account directory inside Settings */
+#masterAccountsSettings[hidden]{display:none!important}
+#masterAccountsStatus{margin-bottom:12px}
+.master-account-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;margin:12px 0}
+.master-account-field{min-width:0;background:#f4f7fb;border:1px solid #e4ebf4;border-radius:10px;padding:9px}
+.master-account-field span{display:block;font-size:10px;color:#66758c;margin-bottom:5px}
+.master-account-field strong{font-size:12px;color:#173b63;display:block;overflow-wrap:anywhere}
+.master-account-wide{grid-column:1/-1}.master-account-reset{width:100%;margin-top:10px}
+.master-account-password{display:block;color:#66758c;font-size:11px;line-height:1.6;margin-top:5px}
 </style>
 </head>
 <body>
@@ -390,6 +400,13 @@ body.admin-authenticated{
   <button id="changePasswordBtn" class="primary" type="submit">የይለፍ ቃል ቀይር</button>
   <div id="passwordStatus" class="status field full" role="status" aria-live="polite"></div>
  </form>
+ <section id="masterAccountsSettings" class="account-settings" hidden>
+  <div class="section-head"><h3>የተፈጠሩ አድሚኖች</h3><button id="refreshMasterAccounts" class="secondary" type="button">አድስ ↻</button></div>
+  <p class="plan-meta">Master Admin ብቻ · የMain እና Sub Admin መለያዎች፣ ፈቃዶች እና የመግቢያ መረጃ።</p>
+  <div id="masterAccountsCount" class="member-count" aria-live="polite"></div>
+  <div id="masterAccountsStatus" class="status" role="status" aria-live="polite"></div>
+  <div id="masterAccountsList" class="plan-list"></div>
+ </section>
  <div class="plan-card account-settings"><div class="plan-name">የመግቢያ ክፍለ ጊዜ</div><div class="plan-meta">ከአስተዳደር መለያዎ ይውጡ።</div><button id="signout" class="logout-settings" type="button">↪ Log out · ውጣ</button><div id="logoutStatus" class="status" role="status"></div></div>
 </section>
       <section id="plansView" class="admin-view">
@@ -476,7 +493,7 @@ if(params.get("reset")==="1"){
    e.preventDefault();const p=document.getElementById("newPassword").value, c=document.getElementById("confirmPassword").value;
    if(p!==c){show("የይለፍ ቃሎቹ አይመሳሰሉም።","error");return}
    const b=document.getElementById("resetSubmit");b.disabled=true;
-   try{const r=await auth.resetPassword({newPassword:p,token});if(r.error)throw new Error(r.error.message||"ማዘመን አልተሳካም።");show("የይለፍ ቃልዎ ተቀይሯል። አሁን MasterAdmin በሚለው የመግቢያ ስም ይግቡ።","success");history.replaceState({},document.title,window.location.pathname)}
+   try{const r=await auth.resetPassword({newPassword:p,token});if(r.error)throw new Error(r.error.message||"ማዘመን አልተሳካም።");show("የይለፍ ቃልዎ ተቀይሯል። አሁን በራስዎ የመግቢያ ስም ይግቡ።","success");history.replaceState({},document.title,window.location.pathname);const link=document.createElement("a");link.href=window.location.pathname;link.className="secondary";link.textContent="ወደ Login ተመለስ";link.style.cssText="display:block;text-align:center;margin-top:12px;text-decoration:none";form.replaceChildren(link)}
    catch(err){show(err.message||"ስህተት ተፈጥሯል።","error")}finally{b.disabled=false}
   });
  }else{show("የማዘጋጃ ሊንኩ ትክክለኛ አይደለም። እባክዎ አዲስ ሊንክ ይጠይቁ።","error")}
@@ -586,7 +603,7 @@ function switchView(id){
  document.querySelectorAll(".admin-view").forEach(x=>x.classList.toggle("active",x.id===id));
  document.querySelectorAll("#taskbar button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
- if(id==="plansView"){loadPlans().then(syncProductPlans);loadProducts();} if(id==="adminsView")loadAdmins(); if(id==="membersView"){memberPageNumber=1;loadMembers();}
+ if(id==="plansView"){loadPlans().then(syncProductPlans);loadProducts();} if(id==="adminsView")loadAdmins(); if(id==="membersView"){memberPageNumber=1;loadMembers();} if(id==="settingsView")loadMasterAccountsSettings();
 }
 function adminMessage(msg,type="info"){const el=document.getElementById("adminsStatus");el.textContent=msg;el.className="status show "+type}
 function updateAdminForm(){
@@ -813,6 +830,49 @@ document.getElementById("productForm").addEventListener("submit",async e=>{
   if((photo||video)&&active)await api("/admin/products/"+id,{method:"PATCH",body:JSON.stringify({...body,is_active:true})});
   resetProduct();productMsg("የእቃው መረጃ እና የተመረጡት ፋይሎች ተቀምጠዋል።","success");await loadProducts();
  }catch(err){productMsg((saved?"መረጃው ተቀምጧል፤ የቀረውን ፋይል ድጋሚ ይሞክሩ። ":"")+(err.message||"ስህተት"),"error");if(saved)await loadProducts()}
+ finally{b.disabled=false}
+});
+
+let masterAccountsCache=[],masterAccountsLoadId=0;
+const masterRoleLabels={master_admin:"Master Admin",main_admin:"Main Admin",sub_admin:"Sub Admin"};
+const masterPermLabels={overview:"Home",reports:"Reports",plans:"Equb Plans",members:"Members",payments:"Payments",draws:"Draws",settings:"Settings",admins:"Admin Management",all:"ሁሉም ፈቃዶች"};
+function masterAccountField(label,value,wide=false){
+ return '<div class="master-account-field'+(wide?' master-account-wide':'')+'"><span>'+safe(label)+'</span><strong>'+safe(value??"—")+'</strong></div>';
+}
+async function loadMasterAccountsSettings(){
+ const root=document.getElementById("masterAccountsSettings"),list=document.getElementById("masterAccountsList");
+ if(window.currentAdmin?.role!=="master_admin"){root.hidden=true;masterAccountsCache=[];list.replaceChildren();return}
+ root.hidden=false;const requestId=++masterAccountsLoadId;
+ list.innerHTML='<div class="empty-state">የአድሚኖች መረጃ በመጫን ላይ…</div>';
+ try{
+  const token=await neonAuth.getJWTToken();if(token)adminBearer=token;
+  const data=await api("/admin/admins");
+  if(requestId!==masterAccountsLoadId||window.currentAdmin?.role!=="master_admin")return;
+  const all=Array.isArray(data.admins)?data.admins:[];
+  masterAccountsCache=all.filter(x=>x.role!=="master_admin");
+  document.getElementById("masterAccountsCount").textContent="ጠቅላላ አድሚኖች: "+masterAccountsCache.length.toLocaleString();
+  const parentName=p=>{const parent=all.find(a=>a.id===p);return parent?(parent.username||parent.full_name):"—"};
+  list.innerHTML=masterAccountsCache.map(a=>{
+   const granted=Object.keys(a.permissions||{}).filter(k=>a.permissions[k]===true).map(k=>masterPermLabels[k]||k);
+   const date=a.created_at?new Date(a.created_at):null;
+   const dateLabel=date&&!Number.isNaN(date.getTime())?date.toLocaleString("en-GB",{timeZone:"Africa/Addis_Ababa",dateStyle:"medium",timeStyle:"short"}):"—";
+   return '<article class="plan-card"><div class="plan-top"><div><div class="plan-name">'+safe(a.full_name||a.username)+'</div><div class="plan-meta">'+safe(masterRoleLabels[a.role]||a.role)+'</div></div><span class="plan-status '+(a.is_active?'':'off')+'">'+(a.is_active?'ንቁ':'የታገደ')+'</span></div><div class="master-account-details">'+
+    masterAccountField("Username",a.username)+masterAccountField("የአድሚን ደረጃ",masterRoleLabels[a.role]||a.role)+masterAccountField("Email",a.email,true)+masterAccountField("የሚመራው አድሚን",parentName(a.parent_admin_id))+masterAccountField("የተፈጠረበት",dateLabel)+masterAccountField("Sub Admin መፍጠር",a.can_create_admins?"ይችላል":"አይችልም")+masterAccountField("ሁኔታ",a.is_active?"ንቁ":"የታገደ")+masterAccountField("የተሰጡ ፈቃዶች",granted.join(" · ")||"—",true)+
+    '</div><div class="master-account-field"><span>Password</span><strong>••••••••</strong><small class="master-account-password">የተጠበቀ ይለፍ ቃል። ነባሩን ማሳየት አይቻልም።</small></div><button type="button" class="secondary master-account-reset" data-reset-account="'+safe(a.id)+'">Reset Password · የይለፍ ቃል ማዘጋጃ</button></article>';
+  }).join("")||'<div class="empty-state">እስካሁን ሌላ አድሚን አልተፈጠረም።</div>';
+ }catch(err){if(requestId===masterAccountsLoadId){document.getElementById("masterAccountsCount").textContent="";list.innerHTML='<div class="empty-state">'+safe(err.message||"መረጃ ማምጣት አልተቻለም።")+'</div>'}}
+}
+document.getElementById("refreshMasterAccounts").addEventListener("click",loadMasterAccountsSettings);
+document.getElementById("masterAccountsList").addEventListener("click",async e=>{
+ const b=e.target.closest("[data-reset-account]");if(!b||window.currentAdmin?.role!=="master_admin")return;
+ const account=masterAccountsCache.find(a=>a.id===b.dataset.resetAccount);if(!account||!account.email)return;
+ if(!window.confirm(account.username+" — "+account.email+" ላይ የፓስወርድ ማዘጋጃ ሊንክ መላክ ይፈልጋሉ?"))return;
+ b.disabled=true;
+ try{
+  const result=await auth.requestPasswordReset({email:account.email,redirectTo:window.location.origin+window.location.pathname+"?reset=1"});
+  if(result?.error)throw Error(result.error.message||"የReset ጥያቄው አልተሳካም።");
+  settingsMessage("masterAccountsStatus","የይለፍ ቃል ማዘጋጃ ጥያቄው ተቀባይነት አግኝቷል። አድሚኑ የተመዘገበውን Email Inbox/Spam ይመልከት።","success");
+ }catch(err){settingsMessage("masterAccountsStatus",err.message||"የReset ጥያቄው አልተሳካም።","error")}
  finally{b.disabled=false}
 });
 </script>
