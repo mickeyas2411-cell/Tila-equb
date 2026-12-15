@@ -742,6 +742,21 @@ body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1
 #home .td-special .td-arrow{color:#A5D1E1;}
 #tillaNav button.active,.app:has(#home.active)>#tillaNav button.active{background:#E3F1F5;color:#0D5C75;}
 /* End Ocean Blue color palette. */
+/* Draw-only: Ocean Blue instrument face and a fixed result pointer. */
+#draw .wheel-wrap{background:conic-gradient(from 30deg,#0D5C75,#A5D1E1,#199FB1,#0D5C75,#A5D1E1,#0D5C75);box-shadow:0 0 0 1px #a5d1e194,0 0 0 6px #a5d1e115,0 16px 34px #03192291}
+#draw .draw-rim i:before{top:1px;width:2px;height:5px;left:calc(50% - 1px);border-radius:2px;background:#eaf8fc;box-shadow:none;opacity:.66}
+#draw .wheel{background:#0b3042;border:1px solid #c3e4ee;transition:none}
+#draw .pointer{top:-8px;width:20px;height:28px;background:linear-gradient(#f5fcff,#A5D1E1);clip-path:polygon(0 0,100% 0,80% 45%,50% 100%,20% 45%)}
+#draw .spin{border:1px solid #a5d1e1b8;background:radial-gradient(circle at 30% 15%,#0D5C75,#0a2b3a 80%);box-shadow:inset 0 0 0 4px #a5d1e115,0 4px 18px #061e2db3;color:#fff}
+#draw .spin img{background:#eaf8fc}
+#draw .spin:not(:disabled){cursor:pointer}
+#draw .spin:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#draw .draw-landed .pointer{background:linear-gradient(#fff,#A5D1E1)}
+#draw .draw-landed .dd-status{border-color:#a5d1e187;background:#a5d1e115}
+#draw .draw-landed .dd-indicator{background:#A5D1E1;color:#083242}
+#draw .wheel-result{fill:#199FB1}
+#draw .draw-landed .wheel-result{fill:#A5D1E1;stroke:#f5fcff;stroke-width:2}
+
 
 </style>
 </head>
@@ -836,7 +851,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1
 <div class="dd-selects"><label>የእኔ እቁብ<select id="ddGroup" onchange="changeDrawGroup()"><option value="">ለማየት ይግቡ</option></select></label><label id="ddCapacityLabel">የጎማ መጠን<select id="ddCapacity" onchange="renderDrawPreview()"><option value="10">10 አባላት</option><option value="50">50 አባላት</option><option value="100">100 አባላት</option><option value="200">200 አባላት</option></select></label><label id="ddRoundLabel" hidden>የዕጣ ዙር<select id="ddRound" onchange="renderMemberRound()"></select></label></div>
 <div class="dd-date"><div><small>የዕጣ ቀን / ሰዓት</small><strong id="ddDate">—</strong></div><div><small>የክፍያ መጨረሻ</small><strong id="ddDeadline">—</strong></div></div></div>
 <div class="dd-counts"><div><strong id="ddTotal">10</strong><small>የጎማ ክፍሎች</small></div><div><strong id="ddEligible">—</strong><small>ብቁ</small></div><div><strong id="ddBlank">—</strong><small>ባዶ</small></div></div>
-<div class="draw-stage"><div class="wheel-wrap"><div class="draw-rim"><i style="--a:0deg"></i><i style="--a:15deg"></i><i style="--a:30deg"></i><i style="--a:45deg"></i><i style="--a:60deg"></i><i style="--a:75deg"></i><i style="--a:90deg"></i><i style="--a:105deg"></i><i style="--a:120deg"></i><i style="--a:135deg"></i><i style="--a:150deg"></i><i style="--a:165deg"></i><i style="--a:180deg"></i><i style="--a:195deg"></i><i style="--a:210deg"></i><i style="--a:225deg"></i><i style="--a:240deg"></i><i style="--a:255deg"></i><i style="--a:270deg"></i><i style="--a:285deg"></i><i style="--a:300deg"></i><i style="--a:315deg"></i><i style="--a:330deg"></i><i style="--a:345deg"></i></div><div class="pointer"></div><div id="wheel" class="wheel"><svg id="ddWheelSvg" viewBox="0 0 320 320" role="img" aria-label="የዕጣ ጎማ"></svg></div><button class="spin" id="drawSpin" onclick="spinWheel()" aria-label="የጎማ እንቅስቃሴ ማሳያ"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt=""><span id="spinText">ማሳያ</span></button></div></div>
+<div class="draw-stage"><div class="wheel-wrap"><div class="draw-rim"><i style="--a:0deg"></i><i style="--a:15deg"></i><i style="--a:30deg"></i><i style="--a:45deg"></i><i style="--a:60deg"></i><i style="--a:75deg"></i><i style="--a:90deg"></i><i style="--a:105deg"></i><i style="--a:120deg"></i><i style="--a:135deg"></i><i style="--a:150deg"></i><i style="--a:165deg"></i><i style="--a:180deg"></i><i style="--a:195deg"></i><i style="--a:210deg"></i><i style="--a:225deg"></i><i style="--a:240deg"></i><i style="--a:255deg"></i><i style="--a:270deg"></i><i style="--a:285deg"></i><i style="--a:300deg"></i><i style="--a:315deg"></i><i style="--a:330deg"></i><i style="--a:345deg"></i></div><div class="pointer"></div><div id="wheel" class="wheel"><svg id="ddWheelSvg" viewBox="0 0 320 320" role="img" aria-label="የዕጣ ጎማ"></svg></div><button class="spin" id="drawSpin" onclick="spinWheel()" aria-label="የተመዘገበውን የዕጣ ውጤት ድጋሚ አሳይ"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt=""><span id="spinText">ማሳያ</span></button></div></div>
 <div class="dd-status" role="status" aria-live="polite"><div class="dd-indicator" id="ddIndicator">i</div><div><small>የእኔ የዕጣ ሁኔታ</small><strong id="drawStatusText">ገና አልገቡም</strong><p id="ddPersonal">የግል መረጃዎን ለማየት ይግቡ።</p></div><button id="ddLogin" onclick="go('login')">ግባ →</button></div>
 <div class="dd-key"><span><i></i> ብቁ</span><span><i></i> ባዶ / ብቁ ያልሆነ</span><span id="ddNotice">የዕጣ መረጃ ይጠበቃል</span></div></div></section>
 
@@ -917,13 +932,66 @@ let drawGroups=[],drawRounds=[],drawRequest=0,drawPreview=true,drawRotation=0,dr
 const dd=id=>document.getElementById(id);
 function drawDate(v){if(!v)return '—';const d=new Date(v);if(!Number.isFinite(d.getTime()))return '—';return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Addis_Ababa',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)+' EAT'}
 function drawOptions(el,options,placeholder){el.replaceChildren();if(placeholder){const o=document.createElement('option');o.value='';o.textContent=placeholder;el.append(o)}for(const entry of options){const o=document.createElement('option');o.value=entry.id;o.textContent=entry.label;el.append(o)}}
-function drawWheel(slots,category,preview){spinRevision++;drawBusy=false;const svg=dd('ddWheelSvg'),n=slots.length;svg.replaceChildren();const ns='http://www.w3.org/2000/svg';const palettes={regular:['#a5d1e1','#137d91','#0d5c75','#199fb1'],item:['#a5d1e1','#126c68','#0d5c75','#308987'],special:['#a5d1e1','#537f8d','#0d5c75','#7765a1']};const palette=palettes[category]||palettes.regular;const node=(type,attrs)=>{const e=document.createElementNS(ns,type);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e};const point=(a,r)=>[160+Math.cos(a)*r,160+Math.sin(a)*r];if(!n)svg.append(node('circle',{cx:160,cy:160,r:159,fill:'#34475f'}));for(let i=0;i<n;i++){const s=slots[i],a=-Math.PI/2+i*2*Math.PI/n,b=a+2*Math.PI/n,p=point(a,159),q=point(b,159),fill=preview||s.eligible?palette[i%palette.length]:'#41536c';svg.append(n===1?node('circle',{cx:160,cy:160,r:159,fill}):node('path',{d:'M160 160 L'+p.join(' ')+' A159 159 0 0 1 '+q.join(' ')+' Z',fill,stroke:'#102b4c','stroke-width':n>100?.35:n>50?.65:1.2}));if((preview||s.eligible)&&n<=50){const xy=point((a+b)/2,n<=20?119:138),label=node('text',{x:xy[0],y:xy[1],'font-size':n<=20?11:5.3,'font-weight':700,fill:i%2===0?'#102b4c':'#fff','text-anchor':'middle','dominant-baseline':'central'});label.textContent=!preview&&s.mine?'★':String(i+1);svg.append(label)}}svg.append(node('circle',{cx:160,cy:160,r:135,fill:'none',stroke:'#ffffff3d','stroke-width':.8}));svg.setAttribute('aria-label',n+' የዕጣ ክፍሎች');dd('wheel').style.transition='none';dd('wheel').style.transform='rotate(0deg)';drawRotation=0;void dd('wheel').offsetWidth;dd('wheel').style.transition=''}
+
+let wheelReplay=null, wheelMotion=null;
+const revealedDraws=new Set();
+function drawWheel(slots,category,preview){
+ const wheel=dd('wheel'),screen=dd('draw'),svg=dd('ddWheelSvg'),n=slots.length;
+ spinRevision++; if(wheelMotion)wheelMotion.cancel(); wheelMotion=null;wheelReplay=null;drawBusy=false;
+ screen.classList.remove('is-spinning','draw-landed');dd('drawSpin').disabled=true;
+ svg.replaceChildren();wheel.style.transform='rotate(0deg)';
+ const ns='http://www.w3.org/2000/svg',palette=['#0D5C75','#199FB1','#124b64','#146b81'];
+ const node=(type,attrs)=>{const e=document.createElementNS(ns,type);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e};
+ const point=(a,r)=>[160+Math.cos(a)*r,160+Math.sin(a)*r];
+ if(!n){
+   svg.append(node('circle',{cx:160,cy:160,r:159,fill:'#10394c'}));
+   svg.append(node('circle',{cx:160,cy:160,r:149,fill:'none',stroke:'#A5D1E1',opacity:.42,'stroke-dasharray':'1 8'}));
+   svg.append(node('circle',{cx:160,cy:160,r:119,fill:'none',stroke:'#199FB1',opacity:.45}));
+ }
+ for(let i=0;i<n;i++){
+   const s=slots[i],a=-Math.PI/2+i*2*Math.PI/n,b=a+2*Math.PI/n,p=point(a,159),q=point(b,159);
+   const fill=s.eligible?palette[i%palette.length]:'#244557';
+   const marks=s.winner===true?{class:'wheel-result'}:{};
+   svg.append(n===1?node('circle',{cx:160,cy:160,r:159,fill,...marks}):node('path',{d:'M160 160 L'+p.join(' ')+' A159 159 0 0 1 '+q.join(' ')+' Z',fill,stroke:'#0a2c3b','stroke-width':n>100?.35:n>50?.65:1.15,...marks}));
+   if(s.eligible&&n<=50){
+     const xy=point((a+b)/2,n<=20?115:139),label=node('text',{x:xy[0],y:xy[1],'font-size':n<=20?12:6,'font-weight':800,fill:i%palette.length===1||s.winner===true?'#072d3c':'#f5fcff','text-anchor':'middle','dominant-baseline':'central','aria-hidden':'true'});
+     label.textContent=s.mine?'★':String(i+1);svg.append(label);
+   }
+ }
+ svg.append(node('circle',{cx:160,cy:160,r:151,fill:'none',stroke:'#e2f2f6','stroke-width':.85,opacity:.45,'pointer-events':'none'}));
+ svg.setAttribute('aria-label',n?n+' የዕጣ ክፍሎች':'የዕጣ ጎማ፣ ገና ዙር የለም');
+}
+function drawResultAngle(index,count){return 360-(index+.5)*360/count}
+function showSavedDraw(slots,roundId){
+ const winners=slots.map((s,i)=>s.winner===true&&s.eligible===true?i:-1).filter(i=>i>=0);
+ if(winners.length!==1||slots.filter(s=>s.winner===true).length!==1)return;
+ wheelReplay={angle:drawResultAngle(winners[0],slots.length)};
+ if(!revealedDraws.has(roundId)){revealedDraws.add(roundId);spinWheel()}
+ else landDrawWheel();
+}
+function landDrawWheel(){
+ if(!wheelReplay)return;
+ dd('wheel').style.transform='rotate('+wheelReplay.angle+'deg)';
+ dd('draw').classList.remove('is-spinning');dd('draw').classList.add('draw-landed');
+ dd('spinText').textContent='ድጋሚ አሳይ';dd('drawSpin').disabled=false;drawBusy=false;
+}
+function spinWheel(){
+ if(!wheelReplay||drawBusy)return;
+ const wheel=dd('wheel'),screen=dd('draw'),reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced||typeof wheel.animate!=='function'){landDrawWheel();return}
+ const revision=++spinRevision;
+ drawBusy=true;dd('drawSpin').disabled=true;dd('spinText').textContent='ውጤት';
+ screen.classList.remove('draw-landed');screen.classList.add('is-spinning');
+ const from=wheel.style.transform||'rotate(0deg)',to='rotate('+(1440+wheelReplay.angle)+'deg)';
+ wheelMotion=wheel.animate([{transform:from},{transform:to}],{duration:4100,easing:'cubic-bezier(.13,.68,.14,1)',fill:'both'});
+ wheelMotion.onfinish=()=>{if(revision!==spinRevision)return;const done=wheelMotion;wheelMotion=null;landDrawWheel();done.cancel()};
+}
 function renderDrawPreview(message){drawPreview=false;dd('ddMode').textContent='የእኔ እቁብ';dd('ddCapacityLabel').hidden=true;dd('ddRoundLabel').hidden=true;dd('ddDate').textContent='—';dd('ddDeadline').textContent='—';dd('ddTotal').textContent='—';dd('ddEligible').textContent='—';dd('ddBlank').textContent='—';drawWheel([],'regular',false);dd('drawSpin').disabled=true;dd('spinText').textContent='ዕጣ የለም';dd('ddNotice').textContent='የተመዘገበ ዕጣ ሲኖር ይታያል።';dd('ddIndicator').textContent='i';dd('drawStatusText').textContent=message||'ገና አልገቡም';dd('ddPersonal').textContent='የዕጣ መረጃን ለማየት ይግቡ።';dd('ddLogin').hidden=false;}
 async function memberDrawFetch(path,token){const res=await fetch(drawApiBase+path,{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}
 async function loadMemberDraws(){const req=++drawRequest;const token=window.tillaMemberAccessToken;if(typeof token!=='string'||!token){drawGroups=[];drawOptions(dd('ddGroup'),[],'ለማየት ይግቡ');renderDrawPreview();return}dd('drawStatusText').textContent='በመጫን ላይ…';try{const data=await memberDrawFetch('/member/draw-groups',token);if(req!==drawRequest)return;drawGroups=data.groups||[];drawOptions(dd('ddGroup'),drawGroups.map(g=>({id:g.id,label:g.group_name+' · '+g.plan_name})),drawGroups.length?null:'ንቁ እቁብ የለም');if(drawGroups.length)await changeDrawGroup();else renderDrawPreview('ንቁ የእቁብ አባልነት የለም')}catch(e){if(req===drawRequest){drawGroups=[];drawOptions(dd('ddGroup'),[],'መረጃ አልተገኘም');renderDrawPreview('እውነተኛ መረጃ አልተገኘም')}}}
 async function changeDrawGroup(){const group=drawGroups.find(g=>g.id===dd('ddGroup').value);if(!group)return;const req=++drawRequest;try{const data=await memberDrawFetch('/member/draw-groups/'+encodeURIComponent(group.id)+'/rounds',window.tillaMemberAccessToken);if(req!==drawRequest)return;drawRounds=data.rounds||[];drawOptions(dd('ddRound'),drawRounds.map(r=>({id:r.id,label:'ዙር '+r.round_no+' · '+drawDate(r.draw_date)+(r.status==='completed'?' · ተጠናቋል':'')})),drawRounds.length?null:'የተያዘ ዕጣ የለም');dd('ddMode').textContent='MY EQUB';dd('ddCapacityLabel').hidden=true;dd('ddRoundLabel').hidden=false;drawPreview=false;dd('drawSpin').disabled=true;dd('spinText').textContent='የእኔ እቁብ';dd('ddLogin').hidden=true;if(drawRounds.length)await renderMemberRound();else{dd('ddDate').textContent='—';dd('ddDeadline').textContent='—';dd('ddTotal').textContent=String(group.member_count);dd('ddEligible').textContent='—';dd('ddBlank').textContent='—';drawWheel([],'regular',false);dd('drawStatusText').textContent='የተያዘ ዕጣ የለም';dd('ddPersonal').textContent='የዕጣ መርሐ ግብር ሲዘጋጅ ይታያል።';dd('ddNotice').textContent=''}}catch(e){if(req===drawRequest)renderDrawPreview('የዕጣ መረጃ አልተገኘም')}}
-async function renderMemberRound(){const round=drawRounds.find(r=>r.id===dd('ddRound').value);if(!round)return;const req=++drawRequest;dd('ddDate').textContent=drawDate(round.draw_date);dd('ddDeadline').textContent=drawDate(round.payment_deadline);dd('drawStatusText').textContent='በመፈተሽ ላይ…';dd('ddPersonal').textContent='';for(const id of ['ddTotal','ddEligible','ddBlank'])dd(id).textContent='—';drawWheel([],'regular',false);try{const d=await memberDrawFetch('/member/draw-rounds/'+encodeURIComponent(round.id),window.tillaMemberAccessToken);if(req!==drawRequest)return;const slots=d.slots||[];dd('ddTotal').textContent=String(slots.length);dd('ddEligible').textContent=d.configured?String(slots.filter(s=>s.eligible).length):'—';dd('ddBlank').textContent=d.configured?String(slots.filter(s=>!s.eligible).length):'—';drawWheel(slots,d.category,false);if(d.status==='completed'){dd('ddIndicator').textContent='✓';dd('drawStatusText').textContent=d.won?'ዕጣው ለእርስዎ ወጥቷል':'ዕጣው ተጠናቋል';dd('ddPersonal').textContent=(d.winner_name?'አሸናፊ፦ '+d.winner_name:'የዚህ ዙር ውጤት ተመዝግቧል።')+(d.prize_amount!=null?' · '+Number(d.prize_amount).toLocaleString('en-ET')+' Br':'');dd('ddNotice').textContent='ውጤቱ ከሰርቨር ተገኝቷል።';dd('spinText').textContent='ተጠናቋል';dd('drawSpin').disabled=true;return}dd('spinText').textContent='የእኔ እቁብ';const mine=slots.find(s=>s.mine);dd('ddIndicator').textContent=!d.configured?'i':mine?.eligible?'✓':'—';dd('drawStatusText').textContent=!d.configured?'የክፍያ ጊዜ ገና አልተወሰነም':mine?.eligible?'ዕጣ ውስጥ ተካትተዋል':'አሁን ዕጣ ውስጥ አልተካተቱም';dd('ddPersonal').textContent=mine?.name?mine.name+' · '+(!d.configured?'ገና አልተወሰነም':mine.eligible?'ብቁ':'ባዶ'):'ብቁነት ገና አልተረጋገጠም።';dd('ddNotice').textContent='ብቁነት በአገልጋይ ይመረመራል'}catch(e){if(req===drawRequest){dd('drawStatusText').textContent='የዕጣ ሁኔታ አልተገኘም';dd('ddNotice').textContent='እንደገና ያድሱ'}}}
-function spinWheel(){return;}
+async function renderMemberRound(){const round=drawRounds.find(r=>r.id===dd('ddRound').value);if(!round)return;const req=++drawRequest;dd('ddDate').textContent=drawDate(round.draw_date);dd('ddDeadline').textContent=drawDate(round.payment_deadline);dd('drawStatusText').textContent='በመፈተሽ ላይ…';dd('ddPersonal').textContent='';for(const id of ['ddTotal','ddEligible','ddBlank'])dd(id).textContent='—';drawWheel([],'regular',false);try{const d=await memberDrawFetch('/member/draw-rounds/'+encodeURIComponent(round.id),window.tillaMemberAccessToken);if(req!==drawRequest)return;const slots=d.slots||[];dd('ddTotal').textContent=String(slots.length);dd('ddEligible').textContent=d.configured?String(slots.filter(s=>s.eligible).length):'—';dd('ddBlank').textContent=d.configured?String(slots.filter(s=>!s.eligible).length):'—';drawWheel(slots,d.category,false);if(d.status==='completed'){dd('ddIndicator').textContent='✓';dd('drawStatusText').textContent=d.won?'ዕጣው ለእርስዎ ወጥቷል':'ዕጣው ተጠናቋል';dd('ddPersonal').textContent=(d.winner_name?'አሸናፊ፦ '+d.winner_name:'የዚህ ዙር ውጤት ተመዝግቧል።')+(d.prize_amount!=null?' · '+Number(d.prize_amount).toLocaleString('en-ET')+' Br':'');dd('ddNotice').textContent='ውጤቱ ከሰርቨር ተገኝቷል።';dd('spinText').textContent='ተጠናቋል';showSavedDraw(slots,round.id);return}dd('spinText').textContent='የእኔ እቁብ';const mine=slots.find(s=>s.mine);dd('ddIndicator').textContent=!d.configured?'i':mine?.eligible?'✓':'—';dd('drawStatusText').textContent=!d.configured?'የክፍያ ጊዜ ገና አልተወሰነም':mine?.eligible?'ዕጣ ውስጥ ተካትተዋል':'አሁን ዕጣ ውስጥ አልተካተቱም';dd('ddPersonal').textContent=mine?.name?mine.name+' · '+(!d.configured?'ገና አልተወሰነም':mine.eligible?'ብቁ':'ባዶ'):'ብቁነት ገና አልተረጋገጠም።';dd('ddNotice').textContent='ብቁነት በአገልጋይ ይመረመራል'}catch(e){if(req===drawRequest){dd('drawStatusText').textContent='የዕጣ ሁኔታ አልተገኘም';dd('ddNotice').textContent='እንደገና ያድሱ'}}}
+
 renderDrawPreview();
 
 let scanReturn='application';function setScanReturn(id){scanReturn=id}
