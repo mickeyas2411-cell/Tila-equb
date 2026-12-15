@@ -727,10 +727,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce7f4 0%,#edf1f6 48%,#e6ebf2
  <button class="auth-back" onclick="go('home')">‹</button>
  <div class="auth-brand"><img class="auth-brand-icon" src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt="ጥላ እቁብ"><div><h2>Tilla Equb</h2><div style="color:var(--gold-dark);font-weight:800">ጥላ እቁብ</div></div></div>
  <div class="auth-switch"><button class="selected" onclick="go('login')">ግባ / Login</button><button onclick="go('signup')">አዲስ አባል / Sign Up</button></div>
- <h1>እንኳን ደህና መጡ</h1><p>ነባር አባላት ለመግባት የስልክ ቁጥራቸውን ያስገቡ።</p>
- <label class="input-label">የስልክ ቁጥር</label>
- <div class="phone"><div class="prefix">🇪🇹 +251</div><input id="phone" type="tel" inputmode="numeric" maxlength="9" placeholder="9 12 34 56 78"></div>
- <button class="primary" onclick="sendOTP()">በOTP ግባ →</button>
+ <h1>እንኳን ደህና መጡ</h1><p>በኢሜይልና ፓስወርድ ይግቡ።</p>
+ <label class="input-label" for="memberEmail">ኢሜይል</label><input class="field" id="memberEmail" type="email" autocomplete="email" placeholder="example@email.com"><label class="input-label" for="memberPassword">ፓስወርድ</label><input class="field" id="memberPassword" type="password" autocomplete="current-password"><button class="primary" style="margin-top:18px" onclick="sendOTP()">ግባ →</button>
  <p class="legal">በመቀጠል Terms & Privacy Policy ተቀብለዋል።</p>
 </section>
 
@@ -741,17 +739,17 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce7f4 0%,#edf1f6 48%,#e6ebf2
  <h1>አዲስ አባል ይሁኑ</h1><p>የአባልነት መመዝገቢያ ቅጹን ይሙሉ።</p>
  <label class="input-label" for="signupName">ሙሉ ስም</label><input class="field" id="signupName" autocomplete="name" placeholder="ሙሉ ስምዎን ያስገቡ">
  <label class="input-label" for="signupPhone">የስልክ ቁጥር</label><div class="phone" style="margin-top:0"><div class="prefix">🇪🇹 +251</div><input id="signupPhone" type="tel" inputmode="numeric" maxlength="9" placeholder="9 12 34 56 78"></div>
- <label class="input-label" for="signupEmail">ኢሜይል (አማራጭ)</label><input class="field" id="signupEmail" type="email" autocomplete="email" placeholder="example@email.com">
- <p class="small muted" style="margin-top:12px">ስልክ ቁጥርዎ በOTP ይረጋገጣል። የመታወቂያ ሰነዶች በአባልነት ማረጋገጫ ደረጃ ይጠየቃሉ።</p>
+ <label class="input-label" for="signupEmail">ኢሜይል</label><input class="field" id="signupEmail" type="email" autocomplete="email" placeholder="example@email.com"><label class="input-label" for="signupPassword">ፓስወርድ</label><input class="field" id="signupPassword" type="password" minlength="12" autocomplete="new-password" placeholder="ቢያንስ 12 ቁምፊ">
+ <p class="small muted" style="margin-top:12px">ኢሜይልዎ በማረጋገጫ ኮድ ይረጋገጣል። የመታወቂያ ሰነዶች በአባልነት ማረጋገጫ ደረጃ ይጠየቃሉ።</p>
  <button class="primary" style="margin-top:18px" onclick="startRegistration()">መመዝገብ ቀጥል →</button>
  <p class="legal">በመቀጠል Terms & Privacy Policy ተቀብለዋል።</p>
 </section>
 
 <section id="otp" class="screen auth">
- <button class="auth-back" onclick="go('login')">‹</button><h1 style="margin-top:65px">ስልክዎን ያረጋግጡ</h1>
- <p>ወደ <b id="otpPhone">+251 9••••••••</b> የተላከውን 6 አሃዝ ኮድ ያስገቡ።</p>
+ <button class="auth-back" onclick="go('login')">‹</button><h1 style="margin-top:65px">ኢሜይልዎን ያረጋግጡ</h1>
+ <p>ወደ <b id="otpPhone">—</b> የተላከውን 6 አሃዝ ኮድ ያስገቡ።</p>
  <div class="otp-row"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"><input class="otp" maxlength="1" inputmode="numeric"></div>
- <p class="small" style="text-align:center;margin-top:17px">የSMS ማረጋገጫ አገልግሎቱ አሁን አይገኝም።</p>
+ <p class="small" style="text-align:center;margin-top:17px">የኢሜይል መልዕክትዎን ይመልከቱ።</p>
  <button class="primary" style="margin-top:22px" onclick="verifyMemberOTP()">ወደ መተግበሪያው ግባ</button>
 </section>
 
@@ -826,15 +824,14 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce7f4 0%,#edf1f6 48%,#e6ebf2
 </section>
 
 <section id="myEqub" class="screen"><div class="topbar"><h2>የእኔ እቁብ</h2></div><div class="page">
- <div class="card" style="padding:20px;text-align:center"><div style="font-size:32px">📋</div><h3 style="color:var(--burgundy);margin-top:8px">ገና ንቁ እቁብ የለም</h3><p class="small muted" style="margin-top:6px">እቁብ ሲቀላቀሉ የክፍያ ሁኔታዎና የዕጣ መረጃዎ እዚህ ይታያል።</p></div>
- <button class="primary" style="margin-top:15px" onclick="go('regular')">እቁብ ይፈልጉ</button>
+ <div class="member-live"></div><button class="primary" style="margin-top:15px" onclick="go('regular')">እቁብ ይፈልጉ</button>
 </div></section>
 
 <section id="payments" class="screen"><div class="topbar"><h2>ክፍያዎች</h2></div><div class="page">
- <div class="card" style="padding:15px;margin-bottom:14px"><div class="small muted">የክፍያ ሂሳብ</div><div class="amount">0.00 Br</div><div class="small muted">የሂሳብ መረጃ አልተገኘም</div></div>
+ <div class="member-live"></div>
  <div class="action card" onclick="toast('Deposit ከክፍያ አገልግሎት ጋር ሲገናኝ ይሰራል')"><div class="action-icon">↓</div><div class="action-copy"><h4>ገንዘብ አስገባ</h4><p>የእቁብ ክፍያ ይፈጽሙ</p></div>›</div>
  <div class="action card" onclick="toast('Payout ከBackend ጋር ሲገናኝ ይሰራል')"><div class="action-icon">↑</div><div class="action-copy"><h4>ገንዘብ ተቀበል</h4><p>የሚወስዱትን ገንዘብ ይመልከቱ</p></div>›</div>
- <div class="action card" onclick="toast('የክፍያ ታሪክ ገና አልተገናኘም')"><div class="action-icon">▤</div><div class="action-copy"><h4>የክፍያ ታሪክ</h4><p>ያለፉ ክፍያዎች</p></div>›</div>
+ <div class="action card" onclick="toast('የክፍያ ታሪክ ከላይ ይታያል')"><div class="action-icon">▤</div><div class="action-copy"><h4>የክፍያ ታሪክ</h4><p>ያለፉ ክፍያዎች</p></div>›</div>
 </div></section>
 
 <section id="documents" class="screen"><div class="topbar"><h2>ሰነዶቼ</h2></div><div class="page">
@@ -850,8 +847,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce7f4 0%,#edf1f6 48%,#e6ebf2
 
 <section id="profile" class="screen"><div class="topbar"><h2>የእኔ ፕሮፋይል</h2></div><div class="page">
  <div class="profile-head card"><div class="big-avatar">T</div><h3>እንግዳ ተጠቃሚ</h3><p>እቁቦችን ይመልከቱ፤ ለመቀላቀል ይመዝገቡ።</p><div style="margin-top:10px"><span class="pill">GUEST ACCESS</span></div></div>
- <div class="row" style="margin:14px 0"><button class="primary grow" onclick="go('signup')">አዲስ አባል ሁን</button><button class="primary grow" style="background:#fff;color:#173B63;border:1px solid #dce5ef;box-shadow:none" onclick="go('login')">ግባ</button></div>
- <div class="menu card">
+ <div id="memberGuestButtons" class="row" style="margin:14px 0"><button class="primary grow" onclick="go('signup')">አዲስ አባል ሁን</button><button class="primary grow" style="background:#fff;color:#173B63;border:1px solid #dce5ef;box-shadow:none" onclick="go('login')">ግባ</button></div>
+ <button id="memberSignOut" class="primary" hidden style="margin:14px 0" onclick="memberSignOut()">ውጣ</button><div class="menu card">
   <button onclick="toast('የግል መረጃ ከBackend ጋር ይገናኛል')"><span class="mi">○</span><b>የግል መረጃ</b>›</button>
   <button onclick="go('digitalId')"><span class="mi">▣</span><b>የአባልነት መታወቂያ</b>›</button>
   <button onclick="go('documents')"><span class="mi">▤</span><b>ሰነዶቼ</b>›</button>
@@ -871,7 +868,7 @@ async function tillaFull(){try{if(document.fullscreenElement){await document.exi
 document.addEventListener('fullscreenchange',()=>{const b=document.getElementById('td-full');if(b){b.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Fullscreen');b.title=document.fullscreenElement?'Exit fullscreen':'Fullscreen';}});
 const screens=[...document.querySelectorAll('.screen')];
 const tabFor={home:'home',regular:'regular',item:'regular',itemDetails:'regular',special:'regular',packageDetails:'regular',application:'regular',myEqub:'regular',draw:'draw',payments:'payments',profile:'profile',documents:'profile',digitalId:'profile',login:'profile',signup:'profile',otp:'profile',scanner:'profile',splash:'home'};
-function go(id){if(!screens.some(s=>s.id===id))return;screens.forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#tillaNav [data-tab]').forEach(b=>{const selected=b.dataset.tab===tabFor[id];b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);if(id==='draw')loadMemberDraws();if(id==='regular')loadProductionGroups()}
+function go(id){if(!screens.some(s=>s.id===id))return;screens.forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#tillaNav [data-tab]').forEach(b=>{const selected=b.dataset.tab===tabFor[id];b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);if(id==='draw')loadMemberDraws();if(id==='regular')loadProductionGroups();if(window.loadMemberScreen)window.loadMemberScreen(id)}
 const opening=document.getElementById('tillaOpening');
 if(opening){setTimeout(()=>opening.classList.add('done'),window.matchMedia('(prefers-reduced-motion: reduce)').matches?60:1250)}
 
@@ -913,5 +910,6 @@ document.querySelectorAll('.scan-types button').forEach(b=>b.addEventListener('c
 renderGroups();
 go('home');
 </script>
+<script type="module" src="assets/member-auth.js"></script>
 </body>
 </html>
