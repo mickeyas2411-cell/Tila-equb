@@ -127,6 +127,30 @@ export default {
     }});
 
     const path = new URL(request.url).pathname.replace(/\/$/, "") || "/";
+    if (path === "/public/catalog" && request.method === "GET") {
+      try {
+        const plans = await pool.query("SELECT id,code,name,name_am,category,contribution_amount,interval_days,duration_days,payout_amount,description FROM equb_plans WHERE is_active=true ORDER BY category,contribution_amount NULLS LAST,code");
+        const groups = await pool.query("SELECT g.id,g.group_code,g.group_name,g.start_date,g.end_date,g.member_limit,p.id AS plan_id,p.category,p.contribution_amount,p.interval_days,(SELECT count(*)::int FROM equb_memberships em WHERE em.group_id=g.id AND em.status='active') AS member_count FROM equb_groups g JOIN equb_plans p ON p.id=g.plan_id WHERE g.status='open' AND p.is_active=true ORDER BY g.start_date,g.group_code LIMIT 500");
+        return json({plans:plans.rows,groups:groups.rows});
+      } catch { return json({error:"Catalog unavailable"},503); }
+    }
+    if (["/member/me","/member/memberships","/member/payments"].includes(path)) {
+      if (request.method !== "GET") return json({error:"Method not allowed"},405);
+      try {
+        const member=await authenticateDrawMember(request);
+        if(!member) return json({error:"Member authentication required"},401);
+        if(path==="/member/me"){
+          const r=await pool.query("SELECT id,member_no,full_name,phone,email,status FROM members WHERE id=$1",[member.id]);
+          return json({member:r.rows[0]});
+        }
+        if(path==="/member/memberships"){
+          const r=await pool.query("SELECT em.id,em.joined_at,em.status,g.group_name,g.group_code,g.start_date,g.end_date,p.name_am,p.category,p.contribution_amount,p.interval_days,p.payout_amount FROM equb_memberships em JOIN equb_groups g ON g.id=em.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE em.member_id=$1 ORDER BY em.joined_at DESC LIMIT 200",[member.id]);
+          return json({memberships:r.rows});
+        }
+        const r=await pool.query("SELECT id,membership_id,amount,currency,payment_date,payment_method,reference_no,status,verified_at FROM payment_records WHERE member_id=$1 ORDER BY payment_date DESC,id DESC LIMIT 200",[member.id]);
+        return json({payments:r.rows});
+      }catch{return json({error:"Member service unavailable"},503);}
+    }
     if (path.startsWith("/member/draw-")) return handleMemberDraw(request,path);
     if (path === "/health" && request.method === "GET") {
       try { await pool.query("SELECT 1"); return json({ status: "ok", service: "Tilla Equb Admin API", database: "connected" }); }
