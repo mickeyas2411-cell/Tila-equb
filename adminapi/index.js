@@ -214,6 +214,47 @@ export default {
     try {
       const admin = await authenticate(request);
 
+      if(path==="/admin/groups" && request.method==="GET"){
+        if(!hasPermission(admin,"plans")&&!hasPermission(admin,"members"))return json({error:"Permission denied"},403);
+        const r=await pool.query("SELECT g.*,p.name_am AS plan_name,(SELECT count(*)::int FROM equb_memberships m WHERE m.group_id=g.id AND m.status='active') AS active_count,(SELECT count(*)::int FROM equb_memberships m WHERE m.group_id=g.id AND m.status='pending') AS pending_count FROM equb_groups g JOIN equb_plans p ON p.id=g.plan_id ORDER BY g.created_at DESC LIMIT 200");
+        return json({groups:r.rows});
+      }
+      if(path==="/admin/groups" && request.method==="POST"){
+        if(!hasPermission(admin,"plans"))return json({error:"Permission denied"},403);
+        const body=await request.json();
+        const code=typeof body.group_code==="string"?body.group_code.trim():"",name=typeof body.group_name==="string"?body.group_name.trim():"";
+        const limit=body.member_limit;
+        const date=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+        if(!uuidPattern.test(body.plan_id||"")||!code||code.length>80||!name||name.length>160||!Number.isInteger(limit)||limit<2||limit>10000||!date(body.start_date)||!date(body.end_date)||body.end_date<body.start_date||!["draft","open"].includes(body.status))return json({error:"Invalid group details"},400);
+        const r=await pool.query("WITH created AS (INSERT INTO equb_groups(plan_id,group_code,group_name,start_date,end_date,member_limit,status) SELECT id,$2,$3,$4::date,$5::date,$6,$7 FROM equb_plans WHERE id=$1 AND is_active=true RETURNING *), logged AS (INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) SELECT $8,'group_created','equb_group',id::text,jsonb_build_object('status',status) FROM created RETURNING id) SELECT * FROM created",[body.plan_id,code,name,body.start_date,body.end_date,limit,body.status,admin.id]);
+        if(!r.rowCount)return json({error:"Active plan required"},400);return json({group:r.rows[0]},201);
+      }
+      if(path==="/admin/memberships" && request.method==="GET"){
+        if(!hasPermission(admin,"members"))return json({error:"Permission denied"},403);
+        const r=await pool.query("SELECT em.id,em.status,em.joined_at,m.member_no,m.full_name,m.status AS member_status,g.group_name FROM equb_memberships em JOIN members m ON m.id=em.member_id JOIN equb_groups g ON g.id=em.group_id ORDER BY CASE WHEN em.status='pending' THEN 0 ELSE 1 END,em.joined_at DESC LIMIT 200");
+        return json({memberships:r.rows});
+      }
+      const membershipMatch=path.match(/^\/admin\/memberships\/([0-9a-f-]{36})$/i);
+      if(membershipMatch&&uuidPattern.test(membershipMatch[1])&&request.method==="PATCH"){
+        if(!hasPermission(admin,"members"))return json({error:"Permission denied"},403);
+        const body=await request.json();if(!["active","withdrawn"].includes(body.status))return json({error:"Invalid status"},400);
+        const db=await pool.connect();
+        try{
+          await db.query("BEGIN");
+          const g=await db.query("SELECT g.id,g.member_limit,g.status FROM equb_groups g JOIN equb_memberships em ON em.group_id=g.id WHERE em.id=$1 FOR UPDATE OF g",[membershipMatch[1]]);
+          if(!g.rowCount){await db.query("ROLLBACK");return json({error:"Membership not found"},404);}
+          const m=await db.query("SELECT em.id,em.status,m.status AS member_status FROM equb_memberships em JOIN members m ON m.id=em.member_id WHERE em.id=$1 FOR UPDATE OF em,m",[membershipMatch[1]]);
+          if(m.rows[0]?.status!=="pending"){await db.query("ROLLBACK");return json({error:"Membership already processed"},409);}
+          if(body.status==="active"){
+            const n=await db.query("SELECT count(*)::int AS n FROM equb_memberships WHERE group_id=$1 AND status='active'",[g.rows[0].id]);
+            if(m.rows[0].member_status!=="active"||g.rows[0].status!=="open"||(g.rows[0].member_limit!=null&&n.rows[0].n>=g.rows[0].member_limit)){await db.query("ROLLBACK");return json({error:"Member or group not eligible"},409);}
+          }
+          const r=await db.query("UPDATE equb_memberships SET status=$2 WHERE id=$1 RETURNING id,status",[membershipMatch[1],body.status]);
+          await db.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,'membership_status_updated','equb_membership',$2,jsonb_build_object('status',$3::text))",[admin.id,membershipMatch[1],body.status]);
+          await db.query("COMMIT");return json({membership:r.rows[0]});
+        }catch{await db.query("ROLLBACK").catch(()=>{});return json({error:"Membership update failed"},503);}finally{db.release();}
+      }
+
       if (path === "/admin/me" && request.method === "GET") {
         return json({ admin: {
           id: admin.id, username: admin.username, full_name: admin.full_name, email: admin.email,
