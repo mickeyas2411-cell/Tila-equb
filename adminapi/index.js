@@ -185,6 +185,34 @@ export default {
         return json({ admin: { username: admin.username, role: admin.role }, overview: result.rows[0] });
       }
 
+
+      // Members management — authenticated and permission-scoped.
+      if (path === "/admin/members" && request.method === "GET") {
+        if (!hasPermission(admin,"members")) return json({error:"Permission denied"},403);
+        const params = new URL(request.url).searchParams;
+        const q=(params.get("q")||"").trim().slice(0,120);
+        const status=params.get("status")||"";
+        if(status && !["pending","active","suspended","closed"].includes(status)) return json({error:"Invalid status"},400);
+        const page=Math.max(1,Math.min(100000,parseInt(params.get("page")||"1",10)||1));
+        const limit=25;
+        const values=[q,status];
+        const where=" WHERE ($1='' OR strpos(lower(full_name),lower($1))>0 OR strpos(lower(member_no),lower($1))>0 OR strpos(phone,$1)>0) AND ($2='' OR status=$2)";
+        const count=await pool.query("SELECT count(*)::int AS total FROM members"+where,values);
+        const rows=await pool.query("SELECT id,member_no,full_name,phone,email,status,created_at,updated_at FROM members"+where+" ORDER BY created_at DESC,id LIMIT $3 OFFSET $4",[...values,limit,(page-1)*limit]);
+        return json({members:rows.rows,total:count.rows[0].total,page,limit});
+      }
+      const memberMatch=path.match(/^\/admin\/members\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i);
+      if(memberMatch && request.method==="PATCH"){
+        if(!hasPermission(admin,"members")) return json({error:"Permission denied"},403);
+        const body=await request.json();
+        if(!body || Object.keys(body).length!==1 || !["active","suspended","pending"].includes(body.status)) return json({error:"Invalid member status"},400);
+        const result=await pool.query(
+          "WITH previous AS (SELECT id,status FROM members WHERE id=$1 AND status<>'closed' FOR UPDATE), changed AS (UPDATE members m SET status=$2,updated_at=now() FROM previous p WHERE m.id=p.id RETURNING m.id,m.member_no,m.status,p.status AS old_status), logged AS (INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) SELECT $3,'member_status_updated','member',id::text,jsonb_build_object('previous_status',old_status,'status',status) FROM changed RETURNING id) SELECT id,member_no,status FROM changed",
+          [memberMatch[1],body.status,admin.id]);
+        if(!result.rowCount) return json({error:"Member not found or closed"},404);
+        return json({member:result.rows[0]});
+      }
+
       if (path === "/admin/plans" && request.method === "GET") {
         if (!hasPermission(admin, "plans")) return json({ error: "Permission denied" }, 403);
         const result = await pool.query("SELECT id,code,name,name_am,category,contribution_amount,interval_days,duration_days,payout_amount,description,is_active,created_at,updated_at FROM equb_plans ORDER BY category,created_at");
