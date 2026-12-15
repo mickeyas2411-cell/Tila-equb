@@ -82,16 +82,23 @@ function validInteger(v) {
 }
 
 
-async function authenticateDrawMember(request){
+async function memberIdentity(request){
  const header=request.headers.get("authorization")||"";
- if(!header.startsWith("Bearer "))return null;
  const expected=process.env.NEON_AUTH_BASE_URL;
- if(!expected)return null;
+ if(!header.startsWith("Bearer ")||!expected)return null;
  let claims;try{({payload:claims}=await jwtVerify(header.slice(7),jwks,{issuer:[new URL(expected).origin,expected.replace(/\/$/,"")],requiredClaims:["sub","iss","exp"]}));}catch{return null;}
- if(typeof claims.sub!=="string")return null;
- const result=await pool.query("SELECT m.id,m.full_name FROM members m JOIN neon_auth.\"user\" au ON au.id::text=$1 AND COALESCE(au.banned,false)=false WHERE to_jsonb(m)->>'auth_user_id'=$1 AND m.status='active' LIMIT 1",[claims.sub]);
- return result.rows[0]||null;
+ if(typeof claims.sub!=="string"||!uuidPattern.test(claims.sub))return null;
+ const r=await pool.query('SELECT id::text AS id,name,email FROM neon_auth."user" WHERE id=$1::uuid AND "emailVerified"=true AND COALESCE(banned,false)=false',[claims.sub]);
+ return r.rows[0]||null;
 }
+async function authenticatedMember(request,activeOnly=true){
+ const identity=await memberIdentity(request);
+ if(!identity)return null;
+ const r=await pool.query("SELECT id,member_no,full_name,phone,email,status FROM members WHERE auth_user_id=$1 AND status IN ('pending','active') AND ($2::boolean=false OR status='active')",[identity.id,activeOnly]);
+ return r.rows[0]||null;
+}
+async function authenticateDrawMember(request){return authenticatedMember(request,true);}
+
 async function handleMemberDraw(request,path){
  if(request.method!=="GET")return json({error:"Method not allowed"},405);
  try{
@@ -134,10 +141,45 @@ export default {
         return json({plans:plans.rows,groups:groups.rows});
       } catch { return json({error:"Catalog unavailable"},503); }
     }
+    if(path==="/member/register" && request.method==="POST"){
+      try{
+        const identity=await memberIdentity(request);
+        if(!identity)return json({error:"Verified account required"},401);
+        const existing=await pool.query("SELECT id,member_no,full_name,phone,email,status FROM members WHERE auth_user_id=$1",[identity.id]);
+        if(existing.rowCount){if(!["active","pending"].includes(existing.rows[0].status))return json({error:"Member access disabled"},403);return json({member:existing.rows[0]});}
+        const body=await request.json();
+        const phone=typeof body.phone==="string"?body.phone.trim():"";
+        const name=String(identity.name||"").trim();
+        if(!/^\+251[79]\d{8}$/.test(phone)||name.length<2||name.length>160)return json({error:"Invalid name or phone"},400);
+        const admin=await pool.query("SELECT 1 FROM admin_users WHERE auth_user_id=$1",[identity.id]);
+        if(admin.rowCount)return json({error:"Use a separate member account"},403);
+        const result=await pool.query("INSERT INTO members(member_no,full_name,phone,email,auth_user_id,status) VALUES($1,$2,$3,$4,$5,'pending') RETURNING id,member_no,full_name,phone,email,status",["TE-"+randomUUID().replace(/-/g,"").slice(0,16).toUpperCase(),name,phone,identity.email,identity.id]);
+        return json({member:result.rows[0]},201);
+      }catch(e){if(e?.code==="23505")return json({error:"Registration already exists; contact administration"},409);return json({error:"Registration unavailable"},503);}
+    }
+    if(path==="/member/join" && request.method==="POST"){
+      const client=await pool.connect().catch(()=>null);
+      if(!client)return json({error:"Service unavailable"},503);
+      try{
+        const member=await authenticatedMember(request,true);
+        if(!member)return json({error:"Active member required"},403);
+        const body=await request.json();
+        if(!uuidPattern.test(body?.group_id||""))return json({error:"Invalid group"},400);
+        await client.query("BEGIN");
+        const g=await client.query("SELECT g.id,g.member_limit FROM equb_groups g JOIN equb_plans p ON p.id=g.plan_id WHERE g.id=$1 AND g.status='open' AND p.is_active=true FOR UPDATE OF g",[body.group_id]);
+        if(!g.rowCount){await client.query("ROLLBACK");return json({error:"Group not available"},409);}
+        const existing=await client.query("SELECT id,status FROM equb_memberships WHERE group_id=$1 AND member_id=$2",[body.group_id,member.id]);
+        if(existing.rowCount){await client.query("COMMIT");return json({membership:existing.rows[0]});}
+        const count=await client.query("SELECT count(*)::int AS n FROM equb_memberships WHERE group_id=$1 AND status IN ('pending','active')",[body.group_id]);
+        if(g.rows[0].member_limit!=null&&count.rows[0].n>=g.rows[0].member_limit){await client.query("ROLLBACK");return json({error:"Group is full"},409);}
+        const r=await client.query("INSERT INTO equb_memberships(member_id,group_id,status) VALUES($1,$2,'pending') RETURNING id,status",[member.id,body.group_id]);
+        await client.query("COMMIT");return json({membership:r.rows[0]},201);
+      }catch{await client.query("ROLLBACK").catch(()=>{});return json({error:"Join unavailable"},503);}finally{client.release();}
+    }
     if (["/member/me","/member/memberships","/member/payments"].includes(path)) {
       if (request.method !== "GET") return json({error:"Method not allowed"},405);
       try {
-        const member=await authenticateDrawMember(request);
+        const member=await authenticatedMember(request,path!=="/member/me");
         if(!member) return json({error:"Member authentication required"},401);
         if(path==="/member/me"){
           const r=await pool.query("SELECT id,member_no,full_name,phone,email,status FROM members WHERE id=$1",[member.id]);
@@ -265,7 +307,7 @@ export default {
           "(SELECT COUNT(*)::int FROM equb_groups) AS groups_total, " +
           "(SELECT COUNT(*)::int FROM equb_memberships WHERE status = 'active') AS memberships_active, " +
           "(SELECT COUNT(*)::int FROM payment_records WHERE status = 'pending') AS payments_pending, " +
-          "(SELECT COALESCE(SUM(amount),0)::numeric(14,2)::text FROM payment_records WHERE status = 'verified') AS payments_verified_total, " +
+          "(SELECT COALESCE(SUM(amount),0)::numeric(14,2)::text FROM payment_records WHERE status = 'approved') AS payments_verified_total, " +
           "(SELECT COALESCE(SUM(amount),0)::numeric(14,2)::text FROM expenses) AS expenses_total, " +
           "(SELECT COUNT(*)::int FROM draws) AS draws_total"
         );
