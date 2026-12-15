@@ -468,7 +468,7 @@ body:not(.admin-authenticated) .foot b{color:#eed396}
         <div id="membersStatus" class="status" role="status" aria-live="polite"></div>
         <div id="memberList" class="member-list"></div>
         <div class="member-pages"><button id="prevMembers" class="secondary" type="button" disabled>‹ ቀዳሚ</button><span id="memberPage">1</span><button id="nextMembers" class="secondary" type="button" disabled>ቀጣይ ›</button></div>
-      </section>
+      <div class="section-head"><h3>የእቁብ መቀላቀል ጥያቄዎች</h3><button id="refreshMemberships" type="button" class="secondary">አድስ ↻</button></div><div id="membershipMessage" class="status" role="status"></div><div id="membershipListAdmin" class="member-list"></div></section>
       <section id="reportsView" class="admin-view"><div class="section-head"><h3>Reports · ሪፖርቶች</h3></div><div id="reportStats" class="stats"></div><p class="dash-note">የገቢ፣ ወጪ፣ ክፍያ እና ዕጣ ሪፖርቶች። ዝርዝር ሪፖርት ሞጁሎች በቀጣይ ይጨመራሉ።</p></section>
       <section id="adminsView" class="admin-view">
         <div class="section-head"><h3>Admin Management · አድሚን ማስተዳደር</h3><button id="refreshAdmins" class="secondary" type="button">አድስ ↻</button></div>
@@ -563,7 +563,9 @@ body:not(.admin-authenticated) .foot b{color:#eed396}
   <div id="productStatus" class="status field full" role="status" aria-live="polite"></div>
  </form>
  <div id="productList" class="plan-list"></div>
-      </section>
+      <div class="section-head"><h3>የእቁብ ግሩፖች</h3><button id="refreshGroups" class="secondary" type="button">አድስ ↻</button></div>
+<form class="plan-form" id="groupForm"><div class="field full"><label>ዕቅድ</label><select id="groupPlan" required></select></div><div class="field"><label>ኮድ</label><input id="newGroupCode" required maxlength="80"></div><div class="field"><label>የግሩፕ ስም</label><input id="newGroupName" required maxlength="160"></div><div class="field"><label>የመነሻ ቀን</label><input id="groupStart" type="date" required></div><div class="field"><label>የመጨረሻ ቀን</label><input id="groupEnd" type="date" required></div><div class="field"><label>የአባል ብዛት</label><input id="groupLimit" type="number" min="2" max="10000" required></div><div class="field"><label>ሁኔታ</label><select id="groupStatus"><option value="draft">ዝግጅት</option><option value="open">ክፍት</option></select></div><button class="primary" type="submit">ግሩፕ ፍጠር</button></form><div id="groupMessage" class="status" role="status"></div><div id="groupListAdmin" class="plan-list"></div>
+</section>
     </div>
     <nav class="taskbar" id="taskbar" style="display:none"><button class="active" data-view="overviewView"><span class="ico">⌂</span>Home</button><button data-view="membersView"><span class="ico" aria-hidden="true">♙</span>Members</button><button data-view="plansView"><span class="ico" aria-hidden="true">▦</span>Equb</button><button data-view="reportsView"><span class="ico">▤</span>Reports</button><button data-view="adminsView"><span class="ico">♙</span>Admin</button><button data-view="settingsView"><span class="ico">⚙</span>Settings</button></nav>
     <div class="secure">♢ የተጠበቀ መግቢያ · Secure authentication</div>
@@ -720,7 +722,7 @@ function switchView(id){
  document.querySelectorAll(".admin-view").forEach(x=>x.classList.toggle("active",x.id===id));
  document.querySelectorAll("#taskbar button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
- if(id==="plansView"){loadPlans().then(syncProductPlans);loadProducts();} if(id==="adminsView")loadAdmins(); if(id==="membersView"){memberPageNumber=1;loadMembers();} if(id==="settingsView")loadMasterAccountsSettings();
+ if(id==="plansView"){loadPlans().then(()=>{syncProductPlans();loadAdminGroups()});loadProducts();} if(id==="adminsView")loadAdmins(); if(id==="membersView"){memberPageNumber=1;loadMembers();loadAdminMemberships();} if(id==="settingsView")loadMasterAccountsSettings();
 }
 function adminMessage(msg,type="info"){const el=document.getElementById("adminsStatus");el.textContent=msg;el.className="status show "+type}
 function updateAdminForm(){
@@ -992,6 +994,15 @@ document.getElementById("masterAccountsList").addEventListener("click",async e=>
  }catch(err){settingsMessage("masterAccountsStatus",err.message||"የReset ጥያቄው አልተሳካም።","error")}
  finally{b.disabled=false}
 });
+
+function eqMessage(id,message,type="info"){const el=document.getElementById(id);el.textContent=message;el.className="status show "+type}
+async function loadAdminGroups(){if(!canOpenView("plansView"))return;const select=document.getElementById("groupPlan");const prev=select.value;select.replaceChildren();for(const p of plansCache.filter(x=>x.is_active)){const o=document.createElement("option");o.value=p.id;o.textContent=p.name_am||p.name;select.append(o)}if([...select.options].some(x=>x.value===prev))select.value=prev;try{const d=await api("/admin/groups");document.getElementById("groupListAdmin").innerHTML=(d.groups||[]).map(g=>'<article class="plan-card"><div class="plan-name">'+safe(g.group_name)+'</div><div class="plan-meta">'+safe(g.group_code)+' · '+safe(g.plan_name)+' · '+safe(g.status)+'<br>'+safe(g.active_count)+' / '+safe(g.member_limit??"—")+' አባላት · '+safe(g.pending_count)+' ጥያቄዎች</div></article>').join("")||'<div class="empty-state">ግሩፕ የለም።</div>'}catch(e){eqMessage("groupMessage",e.message,"error")}}
+document.getElementById("refreshGroups").addEventListener("click",()=>loadPlans().then(loadAdminGroups));
+document.getElementById("groupForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button[type="submit"]');b.disabled=true;try{const v=id=>document.getElementById(id).value;await api("/admin/groups",{method:"POST",body:JSON.stringify({plan_id:v("groupPlan"),group_code:v("newGroupCode"),group_name:v("newGroupName"),start_date:v("groupStart"),end_date:v("groupEnd"),member_limit:Number(v("groupLimit")),status:v("groupStatus")})});e.target.reset();eqMessage("groupMessage","ግሩፕ ተፈጥሯል።","success");await loadAdminGroups()}catch(err){eqMessage("groupMessage",err.message,"error")}finally{b.disabled=false}});
+async function loadAdminMemberships(){if(!canOpenView("membersView"))return;try{const d=await api("/admin/memberships");document.getElementById("membershipListAdmin").innerHTML=(d.memberships||[]).map(m=>'<article class="member-card"><div class="member-name">'+safe(m.full_name)+' · '+safe(m.member_no)+'</div><div class="member-meta">'+safe(m.group_name)+' · '+safe(m.status)+'</div>'+(m.status==="pending"?'<div class="member-actions"><button class="secondary" type="button" data-approve="'+safe(m.id)+'" data-status="active">አጽድቅ</button><button class="secondary" type="button" data-approve="'+safe(m.id)+'" data-status="withdrawn">አትቀበል</button></div>':'')+'</article>').join("")||'<div class="empty-state">ጥያቄ የለም።</div>'}catch(e){eqMessage("membershipMessage",e.message,"error")}}
+document.getElementById("refreshMemberships").addEventListener("click",loadAdminMemberships);
+document.getElementById("membershipListAdmin").addEventListener("click",async e=>{const b=e.target.closest("[data-approve]");if(!b)return;if(!confirm("የአባልነት ሁኔታን መቀየር ይፈልጋሉ?"))return;b.disabled=true;try{await api("/admin/memberships/"+encodeURIComponent(b.dataset.approve),{method:"PATCH",body:JSON.stringify({status:b.dataset.status})});eqMessage("membershipMessage","ተስተካክሏል።","success");await loadAdminMemberships()}catch(err){eqMessage("membershipMessage",err.message,"error")}finally{b.disabled=false}});
+
 </script>
 </body>
 </html>
