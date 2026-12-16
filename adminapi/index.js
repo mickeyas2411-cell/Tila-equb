@@ -1,3 +1,4 @@
+import {handleSpecialMember,handleSpecialAdmin,enqueueSpecialNotifications} from "./special.js";
 import {handleNotifications,enqueueNotifications,deliverPush} from "./notifications.js";
 import {handleFayda,faydaConfigured} from "./fayda.js";
 import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
@@ -138,7 +139,7 @@ async function runScheduledDraws(request){
   const r=await pool.query("SELECT d.id FROM draws d JOIN equb_groups g ON g.id=d.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE d.status='scheduled' AND d.draw_date<=now() AND g.status='active' AND p.category='regular' AND d.required_contribution>0 ORDER BY d.draw_date,d.round_no LIMIT 100");
   let completed=0,blocked=0,failed=0;
   for(const d of r.rows){const result=await finalizeRegularDraw(d.id);if(result.code===200)completed++;else if(result.code===409)blocked++;else failed++}
-  let notifications="ok",pushSent=0;try{await enqueueNotifications(pool);pushSent=await deliverPush(pool)}catch{notifications="unavailable"}
+  let notifications="ok",pushSent=0;try{await enqueueNotifications(pool);try{await enqueueSpecialNotifications(pool)}catch{console.error('special notification enqueue failed')};pushSent=await deliverPush(pool)}catch{notifications="unavailable"}
   return json({completed,blocked,failed,notifications,pushSent},failed?503:200);
  }catch{return json({error:"Scheduled draws unavailable"},503)}
 }
@@ -180,6 +181,7 @@ export default {
 
     const path = new URL(request.url).pathname.replace(/\/$/, "") || "/";
     if(path.startsWith("/member/notifications")||path.startsWith("/member/push-"))return handleNotifications(request,path,{pool,json,authenticatedMember});
+    if(path==="/member/special"||path.startsWith("/member/special/"))return handleSpecialMember(request,path,{pool,json,authenticatedMember,faydaConfigured});
     if(path.startsWith("/member/fayda/"))return handleFayda(request,path,{pool,json,authenticatedMember});
     if (path === "/public/catalog" && request.method === "GET") {
       try {
@@ -214,7 +216,7 @@ export default {
         const body=await request.json(), target=body?.target_shares??1;
         if(!uuidPattern.test(body?.group_id||"")||!Number.isInteger(target)||target<1||target>10000)return json({error:"Invalid share request"},400);
         await client.query("BEGIN");
-        const g=await client.query("SELECT g.id,g.member_limit,g.max_shares_per_member,g.status FROM equb_groups g JOIN equb_plans p ON p.id=g.plan_id WHERE g.id=$1 AND p.is_active=true FOR UPDATE OF g",[body.group_id]);
+        const g=await client.query("SELECT g.id,g.member_limit,g.max_shares_per_member,g.status FROM equb_groups g JOIN equb_plans p ON p.id=g.plan_id WHERE g.id=$1 AND p.is_active=true AND p.category<>'special' FOR UPDATE OF g",[body.group_id]);
         if(!g.rowCount){await client.query("ROLLBACK");return json({error:"Group not available"},409);}
         const group=g.rows[0];
         const locked=await client.query("SELECT status FROM members WHERE id=$1 FOR UPDATE",[member.id]);
@@ -269,6 +271,7 @@ export default {
 
     try {
       const admin = await authenticate(request);
+      if(path==="/admin/special"||path.startsWith("/admin/special/"))return handleSpecialAdmin(request,path,{pool,json,admin,hasPermission,allowedOrigin});
 
       const finalizeMatch=path.match(/^\/admin\/draws\/([0-9a-f-]{36})\/complete$/i);
       if(finalizeMatch&&uuidPattern.test(finalizeMatch[1])&&request.method==="POST"){
@@ -368,7 +371,7 @@ export default {
         const limit=body.member_limit, maxShares=body.max_shares_per_member??1;
         const date=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
         if(!uuidPattern.test(body.plan_id||"")||!code||code.length>80||!name||name.length>160||!Number.isInteger(limit)||limit<2||limit>10000||!Number.isInteger(maxShares)||maxShares<1||maxShares>limit||!date(body.start_date)||!date(body.end_date)||body.end_date<body.start_date||!["draft","open"].includes(body.status))return json({error:"Invalid group details"},400);
-        const r=await pool.query("WITH created AS (INSERT INTO equb_groups(plan_id,group_code,group_name,start_date,end_date,member_limit,status,max_shares_per_member) SELECT id,$2,$3,$4::date,$5::date,$6,$7,$9 FROM equb_plans WHERE id=$1 AND is_active=true RETURNING *), logged AS (INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) SELECT $8,'group_created','equb_group',id::text,jsonb_build_object('status',status) FROM created RETURNING id) SELECT * FROM created",[body.plan_id,code,name,body.start_date,body.end_date,limit,body.status,admin.id,maxShares]);
+        const r=await pool.query("WITH created AS (INSERT INTO equb_groups(plan_id,group_code,group_name,start_date,end_date,member_limit,status,max_shares_per_member) SELECT id,$2,$3,$4::date,$5::date,$6,$7,$9 FROM equb_plans WHERE id=$1 AND is_active=true AND category<>'special' RETURNING *), logged AS (INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) SELECT $8,'group_created','equb_group',id::text,jsonb_build_object('status',status) FROM created RETURNING id) SELECT * FROM created",[body.plan_id,code,name,body.start_date,body.end_date,limit,body.status,admin.id,maxShares]);
         if(!r.rowCount)return json({error:"Active plan required"},400);return json({group:r.rows[0]},201);
       }
       const groupSettings=path.match(/^\/admin\/groups\/([0-9a-f-]{36})\/shares$/i);
