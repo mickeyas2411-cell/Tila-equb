@@ -1,0 +1,18 @@
+{
+  "name": "ጥላ እቁብ – Tilla Equb",
+  "short_name": "ጥላ እቁብ",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d5c75",
+  "icons": [
+    {
+      "src": "assets/tilla-equb-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

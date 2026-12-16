@@ -1,3 +1,5 @@
+import {handleNotifications,enqueueNotifications,deliverPush} from "./notifications.js";
+import {handleFayda,faydaConfigured} from "./fayda.js";
 import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { randomUUID, randomInt } from "node:crypto";
@@ -134,7 +136,8 @@ async function runScheduledDraws(request){
   const r=await pool.query("SELECT d.id FROM draws d JOIN equb_groups g ON g.id=d.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE d.status='scheduled' AND d.draw_date<=now() AND g.status IN ('open','active') AND p.category='regular' AND d.required_contribution>0 ORDER BY d.draw_date,d.round_no LIMIT 100");
   let completed=0,blocked=0,failed=0;
   for(const d of r.rows){const result=await finalizeRegularDraw(d.id);if(result.code===200)completed++;else if(result.code===409)blocked++;else failed++}
-  return json({completed,blocked,failed},failed?503:200);
+  let notifications="ok",pushSent=0;try{await enqueueNotifications(pool);pushSent=await deliverPush(pool)}catch{notifications="unavailable"}
+  return json({completed,blocked,failed,notifications,pushSent},failed?503:200);
  }catch{return json({error:"Scheduled draws unavailable"},503)}
 }
 
@@ -174,6 +177,8 @@ export default {
     }});
 
     const path = new URL(request.url).pathname.replace(/\/$/, "") || "/";
+    if(path.startsWith("/member/notifications")||path.startsWith("/member/push-"))return handleNotifications(request,path,{pool,json,authenticatedMember});
+    if(path.startsWith("/member/fayda/"))return handleFayda(request,path,{pool,json,authenticatedMember});
     if (path === "/public/catalog" && request.method === "GET") {
       try {
         const plans = await pool.query("SELECT id,code,name,name_am,category,contribution_amount,interval_days,duration_days,payout_amount,description FROM equb_plans WHERE is_active=true ORDER BY category,contribution_amount NULLS LAST,code");
@@ -203,6 +208,7 @@ export default {
       try{
         const member=await authenticatedMember(request,true);
         if(!member)return json({error:"Active member required"},403);
+        if(faydaConfigured()){const verified=await pool.query("SELECT 1 FROM member_fayda_verifications WHERE member_id=$1",[member.id]);if(!verified.rowCount)return json({error:"Fayda verification required"},428);}
         const body=await request.json();
         if(!uuidPattern.test(body?.group_id||""))return json({error:"Invalid group"},400);
         await client.query("BEGIN");
