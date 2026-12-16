@@ -27,20 +27,20 @@ export async function enqueueNotifications(pool){
  await pool.query(`INSERT INTO member_notifications(member_id,event_key,title,message,destination,created_at)
  SELECT DISTINCT em.member_id,'start:'||g.id,'እቁብዎ ተጀምሯል',g.group_name||' · የክፍያ መረጃዎን ይመልከቱ።','payments',now()
  FROM equb_groups g JOIN equb_memberships em ON em.group_id=g.id JOIN members m ON m.id=em.member_id
- WHERE (g.status='active' OR (g.status='open' AND EXISTS(SELECT 1 FROM draws d WHERE d.group_id=g.id AND d.round_no=1 AND d.status IN ('scheduled','completed') AND d.payment_window_start<=now()))) AND g.start_date<=(now() AT TIME ZONE 'Africa/Addis_Ababa')::date AND em.status='active' AND m.status='active' ON CONFLICT DO NOTHING`);
+ WHERE g.status='active' AND g.started_at IS NOT NULL AND g.start_date<=(now() AT TIME ZONE 'Africa/Addis_Ababa')::date AND em.status='active' AND m.status='active' ON CONFLICT DO NOTHING`);
  await pool.query(`INSERT INTO member_notifications(member_id,event_key,title,message,destination)
  SELECT DISTINCT em.member_id,'pay:'||d.id,'የክፍያ ጊዜዎ ተከፍቷል',g.group_name||' · ዙር '||d.round_no,'payments'
  FROM draws d JOIN equb_groups g ON g.id=d.group_id JOIN equb_memberships em ON em.group_id=g.id JOIN members m ON m.id=em.member_id
- WHERE g.status IN ('open','active') AND g.start_date<=(now() AT TIME ZONE 'Africa/Addis_Ababa')::date AND d.status='scheduled' AND d.payment_window_start<=now() AND d.payment_deadline>=now() AND em.status='active' AND m.status='active' ON CONFLICT DO NOTHING`);
+ WHERE g.status='active' AND g.started_at IS NOT NULL AND g.start_date<=(now() AT TIME ZONE 'Africa/Addis_Ababa')::date AND d.status='scheduled' AND d.payment_window_start<=now() AND d.payment_deadline>=now() AND em.status='active' AND m.status='active' ON CONFLICT DO NOTHING`);
  await pool.query(`INSERT INTO member_notifications(member_id,event_key,title,message,destination)
  SELECT DISTINCT em.member_id,'deadline:'||d.id,'የክፍያ መጨረሻው ቀርቧል',g.group_name||' · ዙር '||d.round_no,'payments'
  FROM draws d JOIN equb_groups g ON g.id=d.group_id JOIN equb_memberships em ON em.group_id=g.id JOIN members m ON m.id=em.member_id
- WHERE g.status IN ('open','active') AND g.start_date<=(now() AT TIME ZONE 'Africa/Addis_Ababa')::date AND d.status='scheduled' AND d.payment_window_start<=now() AND d.payment_deadline BETWEEN now() AND now()+interval '24 hours' AND em.status='active' AND m.status='active'
+ WHERE g.status='active' AND g.started_at IS NOT NULL AND g.start_date<=(now() AT TIME ZONE 'Africa/Addis_Ababa')::date AND d.status='scheduled' AND d.payment_window_start<=now() AND d.payment_deadline BETWEEN now() AND now()+interval '24 hours' AND em.status='active' AND m.status='active'
  AND COALESCE((SELECT sum(p.amount) FROM payment_records p WHERE p.membership_id=em.id AND p.status='approved' AND trim(p.currency)='ETB' AND p.payment_date BETWEEN d.payment_window_start AND d.payment_deadline),0)<d.required_contribution ON CONFLICT DO NOTHING`);
  await pool.query(`INSERT INTO member_notifications(member_id,event_key,title,message,destination,created_at)
  SELECT p.member_id,'payment:'||p.id,'ክፍያዎ ተረጋግጧል','የተመዘገበውን ክፍያዎን ይመልከቱ።','payments',p.verified_at FROM payment_records p WHERE p.status='approved' AND p.verified_at>=now()-interval '7 days' ON CONFLICT DO NOTHING`);
  await pool.query(`INSERT INTO member_notifications(member_id,event_key,title,message,destination)
- SELECT DISTINCT em.member_id,'draw-soon:'||d.id,'የዕጣ ሰዓት ቀርቧል',g.group_name||' · ዙር '||d.round_no,'draw' FROM draws d JOIN equb_groups g ON g.id=d.group_id JOIN equb_memberships em ON em.group_id=g.id JOIN members m ON m.id=em.member_id WHERE g.status IN ('open','active') AND d.status='scheduled' AND d.draw_date BETWEEN now() AND now()+interval '15 minutes' AND em.status='active' AND m.status='active' ON CONFLICT DO NOTHING`);
+ SELECT DISTINCT em.member_id,'draw-soon:'||d.id,'የዕጣ ሰዓት ቀርቧል',g.group_name||' · ዙር '||d.round_no,'draw' FROM draws d JOIN equb_groups g ON g.id=d.group_id JOIN equb_memberships em ON em.group_id=g.id JOIN members m ON m.id=em.member_id WHERE g.status='active' AND g.started_at IS NOT NULL AND d.status='scheduled' AND d.draw_date BETWEEN now() AND now()+interval '15 minutes' AND em.status='active' AND m.status='active' ON CONFLICT DO NOTHING`);
  await pool.query(`INSERT INTO member_notifications(member_id,event_key,title,message,destination,created_at)
  SELECT em.member_id,'win:'||d.id,'ዕጣው ለእርስዎ ወጥቷል',g.group_name||' · ዙር '||d.round_no,'draw',d.completed_at FROM draws d JOIN equb_memberships em ON em.id=d.winner_membership_id JOIN equb_groups g ON g.id=d.group_id WHERE d.status='completed' AND d.completed_at>=now()-interval '7 days' ON CONFLICT DO NOTHING`);
  await pool.query(`INSERT INTO member_notifications(member_id,event_key,title,message,destination)
