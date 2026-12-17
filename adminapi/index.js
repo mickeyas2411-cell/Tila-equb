@@ -160,7 +160,7 @@ async function handleMemberDraw(request,path){
  const member=await authenticateDrawMember(request);
  if(!member)return json({error:"Member authentication required"},401);
  if(path==="/member/draw-groups"){
- const r=await pool.query("SELECT DISTINCT g.id,g.group_name,p.name_am AS plan_name,p.category,g.member_limit,(SELECT count(*)::int FROM equb_memberships x WHERE x.group_id=g.id AND x.status='active') AS member_count FROM equb_memberships em JOIN equb_groups g ON g.id=em.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE em.member_id=$1 AND em.status='active' AND g.status IN ('open','active','completed') AND p.category='regular' ORDER BY g.group_name",[member.id]);return json({groups:r.rows});
+ const r=await pool.query("SELECT DISTINCT g.id,g.group_name,COALESCE(NULLIF(p.name_am,''),p.name) AS plan_name,p.interval_days,p.category,g.member_limit,(SELECT count(*)::int FROM equb_memberships x WHERE x.group_id=g.id AND x.status='active') AS member_count FROM equb_memberships em JOIN equb_groups g ON g.id=em.group_id JOIN equb_plans p ON p.id=g.plan_id WHERE em.member_id=$1 AND em.status='active' AND g.status IN ('open','active','completed') AND p.category='regular' ORDER BY g.group_name",[member.id]);return json({groups:r.rows});
  }
  const gm=path.match(/^\/member\/draw-groups\/([0-9a-f-]{36})\/rounds$/i);
  if(gm&&uuidPattern.test(gm[1])){
