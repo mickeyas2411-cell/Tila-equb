@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0D5C75">
-<meta name="tilla-theme-version" content="ocean-20261217-dynamic-wheel">
+<meta name="tilla-theme-version" content="ocean-20261217-premium-wheel">
 <title>ጥላ እቁብ | Tilla Equb</title>
 <link rel="icon" type="image/svg+xml" href="assets/tilla-equb-mark.svg?v=official-logo-20261212">
 <style>
@@ -894,6 +894,27 @@ body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1
 #draw .dd-selects select:disabled{color:#6b8791;opacity:1;cursor:default}
 #draw .dd-selects select:focus{border-color:#199fb1}
 @media(min-width:760px){#draw .dd-controls{padding:12px 14px 15px;gap:10px}#draw .dd-line strong{font-size:16px}#draw .dd-selects label{font-size:12px}#draw .dd-selects select{height:42px;font-size:14px}}
+/* Premium Ocean Blue draw: one sculpted face, restrained depth, one pointer. */
+#draw{background:linear-gradient(145deg,#edf7f9 0%,#ddecf0 100%)}
+#draw .draw-top{background:linear-gradient(105deg,#124b62 0%,#0d5c75 49%,#15899e 100%);box-shadow:0 2px 8px #07384718}
+#draw .draw-hero{background:radial-gradient(ellipse at 46% 30%,#2c8ca2 0%,#155b73 36%,#0a3f54 72%,#072e40 100%);box-shadow:0 6px 19px #0d5c7526}
+#draw .wheel-wrap{filter:drop-shadow(0 10px 19px #001c2b7a);box-shadow:none}
+#draw .wheel{border:1.5px solid #d0f0f3;box-shadow:0 6px 0 #063447,0 7px 12px #001e2b75;overflow:hidden;isolation:isolate}
+#draw .pointer{width:clamp(28px,6.8cqw,45px);height:clamp(33px,8cqw,53px);top:-14px;clip-path:polygon(0 0,100% 0,92% 24%,50% 100%,8% 24%);background:linear-gradient(111deg,#79a9b8 0%,#d8eff2 22%,#fff 37%,#b4dae2 52%,#5c9fb3 73%,#d2eef1 100%);filter:drop-shadow(0 3px 2px #022333)}
+#draw.is-spinning .wheel-wrap{filter:drop-shadow(0 10px 20px #001c2b8a);box-shadow:none}
+#draw.draw-landed .wheel-wrap{filter:drop-shadow(0 10px 20px #001c2b8a);box-shadow:none}
+#draw.draw-landed .pointer{background:linear-gradient(111deg,#6ab8a9,#e4faf2 36%,#71bdad 69%,#c5eddf)}
+#draw.draw-landed .wheel-result{fill:#cef6e6;stroke:#edffff;stroke-width:1}
+#draw .dd-timing{border:1px solid #cfe3e8;background:linear-gradient(175deg,#fff,#f4fafb);box-shadow:0 4px 12px #103f5710}
+#draw .dd-timing small{color:#507483;font-weight:750}
+#draw .dd-timing strong{color:#0c526b;letter-spacing:-.025em}
+#draw .dd-controls,#draw .dd-details,#draw .dd-status{border-color:#c8e0e6;box-shadow:0 4px 12px #12384b0d}
+#draw .dd-controls{background:linear-gradient(150deg,#fff,#f8fcfd)}
+#draw .dd-line button{background:#e4f2f5;color:#0a5b73}
+#draw .dd-selects select{background:#f3f9fa;color:#0c526b;border-color:#c5dfe6}
+#draw .dd-status button:not(:disabled){background:linear-gradient(145deg,#147d91,#0d5c75);box-shadow:0 2px 5px #0d5c7524}
+#draw .dd-sound{border-color:#d0f0f454;background:#ffffff12}
+@media(max-width:759px){#draw .draw-stage{padding:24px 10px 24px}#draw .wheel-wrap{width:min(95cqw,calc(100cqh - 15px),660px)}}
 @media(prefers-reduced-motion:reduce){#draw.is-spinning .pointer{animation:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><style>.notification-settings{padding:18px;margin-bottom:18px}.notification-settings p{margin:8px 0 14px;line-height:1.65}.notification-settings .primary{margin:8px 0 4px}.notification-badge{background:#0d5c75;color:white;border-radius:18px;padding:3px 8px;font-size:11px}.notification-entry{padding:14px;margin:8px 0;text-align:left;width:100%;display:block;border:1px solid #d6e8ee;background:white}.notification-entry.is-unread{border-left:4px solid #0d5c75}.notification-entry strong{display:block;margin-bottom:5px;color:#0d5c75}.notification-entry p{margin:4px 0;line-height:1.55}.fayda-emblem{display:grid;place-items:center;margin:0 0 14px;width:64px;height:64px;border-radius:16px;background:#e4f2f6;color:#0d5c75;font-size:32px}.fayda-scanner-link{display:block;text-align:center;margin:15px 0;color:#0d5c75;font-weight:700}.notification-settings [hidden],#faydaContinue[hidden],.notification-badge[hidden]{display:none!important}</style></head>
@@ -1103,17 +1124,28 @@ function drawWheel(slots,category,preview){
  const point=(a,r)=>[160+Math.cos(a)*r,160+Math.sin(a)*r];
  // A single disk: each actual share occupies one equal full-radius sector.
  // Empty sections carry no names, numbers, logos, or fictional participants.
- const defs=node('defs',{}),palette=[['deep','#0d5c75','#0c4860','#ffffff'],['aqua','#2bb0c0','#199fb1','#052f3c'],['pale','#c1e5ee','#a5d1e1','#073847'],['teal','#17899d','#12647d','#ffffff'],['empty','#94b1ba','#6f909d','#073847']];
- for(const [id,light,dark] of palette){const gradient=node('linearGradient',{id:'draw-'+id,gradientUnits:'userSpaceOnUse',x1:25,y1:0,x2:295,y2:320});gradient.append(node('stop',{offset:'0%','stop-color':light}),node('stop',{offset:'100%','stop-color':dark}));defs.append(gradient)}
+ const defs=node('defs',{}),palette=[
+   ['#217990','#0d5c75','#093b51','#f6fcff'],
+   ['#59c6d0','#199fb1','#157b90','#062f40'],
+   ['#e3f5f8','#a5d1e1','#7caebf','#0a3b4d'],
+   ['#379aaf','#167b91','#0c536c','#f6fcff'],
+   ['#a1b9c1','#7797a4','#526f7e','#123b49']
+ ];
  svg.append(defs);
  const count=n||12,step=2*Math.PI/count,r=160;
  const sectors=node('g',{'aria-hidden':n?'false':'true'});
  const labels=node('g',{'aria-hidden':'true'});
  for(let k=0;k<count;k++){
    const slot=n?slots[k]:null,a=-Math.PI/2+k*step,b=a+step,mid=(a+b)/2;
-   const [fill,,,ink]=slot&&!slot.eligible?palette[4]:palette[k%4];
-   const attrs={fill:'url(#draw-'+fill+')',stroke:'#e1f4f8','stroke-opacity':.74,'stroke-width':count>80?.3:count>40?.5:.85,...(slot?.winner===true?{class:'wheel-result'}:{})};
-   const p=point(a,r),q=point(b,r);
+   const [light,base,dark,ink]=slot&&!slot.eligible?palette[4]:palette[k%4];
+   const gradientId='draw-face-'+k;
+   // Each full-radius sector has its own soft directional finish. There is no
+   // inner ring, center medallion, or overlaid ticket channel.
+   const p=point(a,r),q=point(b,r),from=point(mid-step*.29,25),to=point(mid+step*.24,160);
+   const gradient=node('linearGradient',{id:gradientId,gradientUnits:'userSpaceOnUse',x1:from[0],y1:from[1],x2:to[0],y2:to[1]});
+   gradient.append(node('stop',{offset:'0%','stop-color':light}),node('stop',{offset:'30%','stop-color':base}),node('stop',{offset:'73%','stop-color':base}),node('stop',{offset:'100%','stop-color':dark}));
+   defs.append(gradient);
+   const attrs={fill:'url(#'+gradientId+')',stroke:'#c4e8ee','stroke-opacity':.81,'stroke-width':count>80?.27:count>40?.4:.72,...(slot?.winner===true?{class:'wheel-result'}:{})};
    const sector=count===1?node('circle',{cx:160,cy:160,r,...attrs}):node('path',{d:'M160 160 L'+p.join(' ')+' A160 160 0 '+(step>Math.PI?1:0)+' 1 '+q.join(' ')+' Z',...attrs});
    const name=slot?.eligible===true&&typeof slot.name==='string'?slot.name.trim():'';
    if(name){const title=node('title',{});title.textContent=name;sector.append(title)}
@@ -1123,12 +1155,14 @@ function drawWheel(slots,category,preview){
    const angle=count===1?0:mid*180/Math.PI+(Math.cos(mid)<-0.00001?180:0);
    const size=count===1?28:Math.min(18,Math.max(2.6,Math.sin(Math.min(step/2,Math.PI/2))*radius*1.4));
    const available=count===1?265:count>48?76:count>24?96:114;
-   const label=node('text',{x:xy[0],y:xy[1],'font-size':size,'font-weight':750,fill:ink,'text-anchor':'middle','dominant-baseline':'central',transform:'rotate('+angle+' '+xy.join(' ')+')',...(slot.winner===true?{class:'wheel-winner-label'}:{})});
+   const label=node('text',{x:xy[0],y:xy[1],'font-size':size,'font-weight':800,fill:ink,'text-anchor':'middle','dominant-baseline':'central',transform:'rotate('+angle+' '+xy.join(' ')+')',...(slot.winner===true?{class:'wheel-winner-label'}:{})});
    label.textContent=name;
-   if(Array.from(name).length*size*.66>available){label.setAttribute('textLength',available);label.setAttribute('lengthAdjust','spacingAndGlyphs')}
+   label.setAttribute('data-fit-width',available);
    labels.append(label);
  }
  svg.append(sectors,labels);
+ // Accurate fitting keeps long Amharic and Latin names within their section.
+ for(const label of labels.children){let length=0;try{length=label.getComputedTextLength()}catch{}const width=Number(label.getAttribute('data-fit-width'));if(!length)length=Array.from(label.textContent).length*Number(label.getAttribute('font-size'))*.66;if(length>width){label.setAttribute('textLength',width);label.setAttribute('lengthAdjust','spacingAndGlyphs')}}
  svg.setAttribute('aria-label',n?n+' የዕጣ ክፍሎች':'የዕጣ ጎማ፣ ገና ዙር የለም');
 }
 function drawResultAngle(index,count){return (360-(index+.5)*360/count)%360}
