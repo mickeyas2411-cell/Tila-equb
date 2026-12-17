@@ -1,4 +1,5 @@
 import {handleSpecialMember,handleSpecialAdmin,enqueueSpecialNotifications} from "./special.js";
+import {authenticateLocal,localTokenPattern,createLocalMain,localLogin,localLogout,changeLocalPassword,resetLocalPassword} from "./admin-local-auth.js";
 import {handleNotifications,enqueueNotifications,deliverPush} from "./notifications.js";
 import {handleFayda,faydaConfigured} from "./fayda.js";
 import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
@@ -48,7 +49,14 @@ function json(data, status = 200) {
 async function authenticate(request) {
   const header = request.headers.get("authorization") || "";
   if (!header.startsWith("Bearer ")) throw new Error("unauthorized");
-  const { payload } = await jwtVerify(header.slice(7), jwks);
+  const token=header.slice(7);
+  if(localTokenPattern.test(token)){
+    const local=await authenticateLocal(pool,token);
+    if(!local)throw new Error("unauthorized");
+    if(!local.is_active)throw new Error("forbidden");
+    return local;
+  }
+  const { payload } = await jwtVerify(token, jwks);
   if (!payload.sub || typeof payload.sub !== "string") throw new Error("unauthorized");
   const expected = process.env.NEON_AUTH_BASE_URL;
   if (payload.iss && expected) {
@@ -258,6 +266,7 @@ export default {
     }
     if (!["GET", "POST", "PATCH", "DELETE"].includes(request.method)) return json({ error: "Method not allowed" }, 405);
 
+    if (path === "/auth/admin-login" && request.method === "POST") return localLogin(pool,json,request);
     if (path === "/auth/lookup" && request.method === "POST") {
       try {
         const body = await request.json();
@@ -265,12 +274,16 @@ export default {
         if (!username) return json({ error: "Invalid login" }, 400);
         const result = await pool.query("SELECT email FROM admin_users WHERE lower(username)=lower($1) AND is_active=true LIMIT 1", [username]);
         if (!result.rowCount) return json({ error: "Invalid login" }, 404);
-        return json({ email: result.rows[0].email });
+        return json(result.rows[0].email===null?{login:"username"}:{email:result.rows[0].email});
       } catch { return json({ error: "Invalid login" }, 400); }
     }
 
     try {
       const admin = await authenticate(request);
+      if(path==="/admin/local/logout" && request.method==="POST")return await localLogout(pool,json,request,admin);
+      if(path==="/admin/local/password" && request.method==="POST")return await changeLocalPassword(pool,json,request,admin);
+      const resetLocalMatch=path.match(/^\/admin\/admins\/([0-9a-f-]{36})\/local-password$/i);
+      if(resetLocalMatch&&uuidPattern.test(resetLocalMatch[1])&&request.method==="POST")return await resetLocalPassword(pool,json,request,admin,resetLocalMatch[1]);
       if(path==="/admin/special"||path.startsWith("/admin/special/"))return handleSpecialAdmin(request,path,{pool,json,admin,hasPermission,allowedOrigin});
 
       const finalizeMatch=path.match(/^\/admin\/draws\/([0-9a-f-]{36})\/complete$/i);
@@ -431,6 +444,8 @@ export default {
         const body = await request.json();
         const canManage = admin.role === "master_admin" || (admin.role === "main_admin" && admin.can_create_admins && hasPermission(admin, "admins"));
         if (!canManage) return json({ error: "Permission denied" }, 403);
+        if(body.role==="main_admin" && typeof body.password==="string" && !body.email && !body.auth_user_id)return await createLocalMain(pool,json,admin,body);
+        if(body.role==="main_admin")return json({error:"Reload Admin page to create a Main Admin without email"},400);
         const { auth_user_id, username, full_name, email, role, permissions, can_create_admins } = body;
         if (![auth_user_id,username,full_name,email].every(v => typeof v === "string" && v.trim()) ||
             !["main_admin","sub_admin"].includes(role)) return json({ error: "Invalid admin fields" }, 400);
