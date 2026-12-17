@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0D5C75">
-<meta name="tilla-theme-version" content="ocean-20261217-single-wheel">
+<meta name="tilla-theme-version" content="ocean-20261217-dynamic-wheel">
 <title>ጥላ እቁብ | Tilla Equb</title>
 <link rel="icon" type="image/svg+xml" href="assets/tilla-equb-mark.svg?v=official-logo-20261212">
 <style>
@@ -876,6 +876,24 @@ body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1
 #draw.draw-landed .wheel-result{fill:#d1f5e6;stroke:#fff;stroke-width:1}
 #draw.draw-landed .wheel-winner-label{fill:#0a4840}
 @media(max-width:759px){#draw .draw-stage{padding:20px 9px 18px}#draw .wheel-wrap{width:min(95cqw,calc(100cqh - 10px),660px)}}
+/* Draw-only refinements. One disk and readable, compact member selectors. */
+#draw .draw-hero{background:radial-gradient(ellipse at 50% 37%,#207c91 0%,#0b5067 56%,#083848 100%)}
+#draw .wheel-wrap{box-shadow:0 14px 28px #021e2d65}
+#draw .wheel{border:1.5px solid #dcf2f5}
+#draw .pointer{top:-11px;background:linear-gradient(155deg,#fff,#d4eef4);filter:drop-shadow(0 3px 3px #022736)}
+#draw .dd-controls{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:9px 10px 10px;background:#fff;border:1px solid #c9e4ea;border-radius:14px;box-shadow:0 2px 8px #0d5c750d}
+#draw .dd-controls .dd-line{display:flex;align-items:center;justify-content:space-between;order:0;min-height:27px}
+#draw .dd-line strong{font-size:14px;font-weight:850;color:#0d5c75}
+#draw .dd-line button{width:29px;height:29px;min-height:29px;border-radius:8px;background:#eaf6f8;border:0}
+#draw .dd-line button:after{font-size:19px}
+#draw .dd-selects,#draw .dd-selects:has(#ddRoundLabel[hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:7px}
+#draw .dd-selects label{display:grid;align-content:start;gap:3px;min-width:0;font-size:10px;color:#416d7b;font-weight:700}
+#draw .dd-selects #ddRoundLabel{grid-column:1/-1}
+#draw .dd-selects label[hidden]{display:none!important}
+#draw .dd-selects select{height:35px;width:100%;min-width:0;box-sizing:border-box;font-size:13px;padding:0 7px;background:#f7fbfc;border-color:#cde5eb;border-radius:9px;cursor:pointer}
+#draw .dd-selects select:disabled{color:#6b8791;opacity:1;cursor:default}
+#draw .dd-selects select:focus{border-color:#199fb1}
+@media(min-width:760px){#draw .dd-controls{padding:12px 14px 15px;gap:10px}#draw .dd-line strong{font-size:16px}#draw .dd-selects label{font-size:12px}#draw .dd-selects select{height:42px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){#draw.is-spinning .pointer{animation:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><style>.notification-settings{padding:18px;margin-bottom:18px}.notification-settings p{margin:8px 0 14px;line-height:1.65}.notification-settings .primary{margin:8px 0 4px}.notification-badge{background:#0d5c75;color:white;border-radius:18px;padding:3px 8px;font-size:11px}.notification-entry{padding:14px;margin:8px 0;text-align:left;width:100%;display:block;border:1px solid #d6e8ee;background:white}.notification-entry.is-unread{border-left:4px solid #0d5c75}.notification-entry strong{display:block;margin-bottom:5px;color:#0d5c75}.notification-entry p{margin:4px 0;line-height:1.55}.fayda-emblem{display:grid;place-items:center;margin:0 0 14px;width:64px;height:64px;border-radius:16px;background:#e4f2f6;color:#0d5c75;font-size:32px}.fayda-scanner-link{display:block;text-align:center;margin:15px 0;color:#0d5c75;font-weight:700}.notification-settings [hidden],#faydaContinue[hidden],.notification-badge[hidden]{display:none!important}</style></head>
@@ -963,8 +981,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1
 
 <section id="draw" class="screen"><div class="topbar draw-top"><h2>የዕጣ ማውጫ</h2><button class="dd-sound" id="ddSound" type="button" onclick="toggleDrawSound()" aria-pressed="true" aria-label="የዕጣ ድምፅ"><span id="ddSoundIcon" aria-hidden="true">♪</span><span id="ddSoundText">ድምፅ ክፍት</span></button></div>
 <div class="draw-content"><div class="draw-hero"><div class="draw-stage"><div class="draw-halo" aria-hidden="true"></div><div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div><div id="wheel" class="wheel"><svg id="ddWheelSvg" viewBox="0 0 320 320" role="img" aria-label="የዕጣ ጎማ"></svg></div></div></div>
-</div><div class="dd-timing"><div><small id="ddTimerLabel">የዕጣ ጊዜ ቀሪ</small><strong id="ddCountdown">—</strong></div><div><small>የዕጣ መጠን (ብር)</small><strong id="ddPrize">—</strong></div></div><div class="dd-controls"><div class="dd-line"><span class="draw-tag" id="ddMode"><i></i> የእኔ እቁብ</span><button onclick="loadMemberDraws()" aria-label="የዕጣ መረጃ አድስ">አድስ ↻</button></div>
-<div class="dd-selects"><label>የእኔ እቁብ<select id="ddGroup" onchange="changeDrawGroup()"><option value="">ለማየት ይግቡ</option></select></label><label id="ddCapacityLabel">የጎማ መጠን<select id="ddCapacity" onchange="renderDrawPreview()"><option value="10">10 አባላት</option><option value="50">50 አባላት</option><option value="100">100 አባላት</option><option value="200">200 አባላት</option></select></label><label id="ddRoundLabel" hidden>የዕጣ ዙር<select id="ddRound" onchange="renderMemberRound()"></select></label></div>
+</div><div class="dd-timing"><div><small id="ddTimerLabel">የዕጣ ጊዜ ቀሪ</small><strong id="ddCountdown">—</strong></div><div><small>የዕጣ መጠን (ብር)</small><strong id="ddPrize">—</strong></div></div><div class="dd-controls"><div class="dd-line"><strong id="ddMode">የእኔ እቁብ</strong><button onclick="loadMemberDraws()" aria-label="የዕጣ መረጃ አድስ" title="አድስ">አድስ ↻</button></div>
+<div class="dd-selects"><label>የእቁብ ዓይነት<select id="ddType" onchange="changeDrawType()"><option value="">ሁሉም</option></select></label><label>እቁብ ግሩፕ<select id="ddGroup" onchange="changeDrawGroup()" disabled><option value="">ለማየት ይግቡ</option></select></label><label id="ddRoundLabel" hidden>የዕጣ ዙር<select id="ddRound" onchange="renderMemberRound()"></select></label></div>
 </div><div class="dd-status" role="status" aria-live="polite"><div class="dd-indicator" id="ddIndicator">i</div><div><small>የእኔ የዕጣ ሁኔታ</small><strong id="drawStatusText">ገና አልገቡም</strong><p id="ddPersonal">የግል መረጃዎን ለማየት ይግቡ።</p></div><button class="dd-replay" disabled id="drawSpin" onclick="spinWheel(true)" aria-label="የተመዘገበውን የዕጣ ውጤት ድጋሚ አሳይ"><span id="spinText">ማሳያ</span></button><button id="ddLogin" onclick="go('login')">ግባ →</button></div>
 <details class="dd-details"><summary>የዕጣ ዝርዝር</summary><div class="dd-detail-body"><div class="dd-date"><div><small>የዕጣ ቀን / ሰዓት</small><strong id="ddDate">—</strong></div><div><small>የክፍያ መጨረሻ</small><strong id="ddDeadline">—</strong></div></div><div class="dd-counts"><div><strong id="ddTotal">—</strong><small>የጎማ ክፍሎች</small></div><div><strong id="ddEligible">—</strong><small>ብቁ</small></div><div><strong id="ddBlank">—</strong><small>ባዶ</small></div></div>
 <div class="dd-key"><span><i></i> ብቁ</span><span><i></i> ባዶ / ብቁ ያልሆነ</span><span id="ddNotice">የዕጣ መረጃ ይጠበቃል</span></div></div></details><audio id="ddAudio" preload="metadata" src="assets/tilla-draw-sound.m4a?v=20261217" hidden></audio></div></section>
@@ -1040,11 +1058,18 @@ function openPackage(title,amount,daily,payout,total){document.getElementById('p
 function openItem(title,description){document.getElementById('itemTitle').textContent=title;document.getElementById('itemDescription').textContent=description;go('itemDetails')}
 
 const drawApiBase='https://br-gentle-shape-bg8nznul-adminapi.compute.c-9.eu-central-1.aws.neon.tech';
-let drawGroups=[],drawRounds=[],drawRequest=0,drawPreview=true,drawRotation=0,drawBusy=false,spinRevision=0;
+let drawGroups=[],drawRounds=[],drawRequest=0,drawPreview=true,drawRotation=0,drawBusy=false,spinRevision=0,drawRoundSignature='';
 const dd=id=>document.getElementById(id);
 function drawDate(v){if(!v)return '—';const d=new Date(v);if(!Number.isFinite(d.getTime()))return '—';return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Addis_Ababa',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)+' EAT'}
 function drawOptions(el,options,placeholder){el.replaceChildren();if(placeholder){const o=document.createElement('option');o.value='';o.textContent=placeholder;el.append(o)}for(const entry of options){const o=document.createElement('option');o.value=entry.id;o.textContent=entry.label;el.append(o)}}
 
+const drawTypeLabels={1:'የቀን እቁብ',7:'ሳምንታዊ እቁብ',10:'የ10 ቀን እቁብ',30:'ወርሃዊ እቁብ'};
+function drawTypeKey(group){const n=Number(group.interval_days);return Number.isInteger(n)&&n>0?'days:'+n:'plan:'+String(group.plan_name||'መደበኛ እቁብ')}
+function drawTypeText(group){const n=Number(group.interval_days);return Number.isInteger(n)&&n>0?(drawTypeLabels[n]||('የ'+n+' ቀን እቁብ')):String(group.plan_name||'መደበኛ እቁብ')}
+function populateDrawTypes(previous=''){const types=new Map(Object.entries(drawTypeLabels).map(([n,label])=>['days:'+n,label]));for(const g of drawGroups)types.set(drawTypeKey(g),drawTypeText(g));drawOptions(dd('ddType'),[...types].map(([id,label])=>({id,label})),'ሁሉም እቁቦች');dd('ddType').value=types.has(previous)?previous:''}
+function matchingDrawGroups(){const type=dd('ddType').value;return drawGroups.filter(g=>!type||drawTypeKey(g)===type)}
+function populateDrawGroups(previous=''){const list=matchingDrawGroups(),guest=!window.tillaMemberAccessToken;drawOptions(dd('ddGroup'),list.map(g=>({id:g.id,label:g.group_name+(g.plan_name&&dd('ddType').value===''?' · '+g.plan_name:'')})),list.length?null:guest?'ለማየት ይግቡ':'የተመዘገቡበት እቁብ የለም');dd('ddGroup').disabled=!list.length;if(list.some(g=>g.id===previous))dd('ddGroup').value=previous;return list}
+async function changeDrawType(){const previous=dd('ddGroup').value;drawRequest++;const groups=populateDrawGroups(previous);if(groups.length)await changeDrawGroup();else renderDrawPreview(window.tillaMemberAccessToken?'በዚህ ዓይነት የተመዘገቡበት እቁብ የለም':undefined)}
 let wheelReplay=null,wheelMotion=null,drawOutcome=null,drawTiming=null,lastDrawPoll=0,drawAudioPlaying=false;
 const revealedDraws=new Set();
 let drawSoundEnabled=true;try{drawSoundEnabled=localStorage.getItem('tilla.draw.sound')!=='off'}catch{}
@@ -1062,7 +1087,8 @@ function updateDrawCountdown(){
  if(!drawTiming||!Number.isFinite(drawTiming.at)){label.textContent='የዕጣ ጊዜ ቀሪ';count.textContent='—';return}
  if(drawTiming.status==='completed'){label.textContent='የዕጣ ሁኔታ';count.textContent='ተጠናቋል';return}
  const ms=drawTiming.at-Date.now();
- if(ms<=0){label.textContent='የዕጣ ሁኔታ';count.textContent='ውጤት ይጠበቃል';if(dd('draw').classList.contains('active')&&!document.hidden&&window.tillaMemberAccessToken&&dd('ddRound').value===drawTiming.id&&!drawBusy&&Date.now()-lastDrawPoll>20000){lastDrawPoll=Date.now();renderMemberRound()}return}
+ if(dd('draw').classList.contains('active')&&!document.hidden&&window.tillaMemberAccessToken&&dd('ddRound').value===drawTiming.id&&!drawBusy&&Date.now()-lastDrawPoll>(ms<=0?20000:30000)){lastDrawPoll=Date.now();renderMemberRound(true)}
+ if(ms<=0){label.textContent='የዕጣ ሁኔታ';count.textContent='ውጤት ይጠበቃል';return}
  const n=Math.ceil(ms/1000),days=Math.floor(n/86400),hours=Math.floor(n/3600)%24,mins=Math.floor(n/60)%60,secs=n%60;
  label.textContent='የዕጣ ጊዜ ቀሪ';count.textContent=(days?days+'d ':'')+[hours,mins,secs].map(x=>String(x).padStart(2,'0')).join(':')
 }
@@ -1077,24 +1103,26 @@ function drawWheel(slots,category,preview){
  const point=(a,r)=>[160+Math.cos(a)*r,160+Math.sin(a)*r];
  // A single disk: each actual share occupies one equal full-radius sector.
  // Empty sections carry no names, numbers, logos, or fictional participants.
- const palette=[['#0d5c75','#ffffff'],['#199fb1','#052f3c'],['#a5d1e1','#073847'],['#13798e','#ffffff']];
+ const defs=node('defs',{}),palette=[['deep','#0d5c75','#0c4860','#ffffff'],['aqua','#2bb0c0','#199fb1','#052f3c'],['pale','#c1e5ee','#a5d1e1','#073847'],['teal','#17899d','#12647d','#ffffff'],['empty','#94b1ba','#6f909d','#073847']];
+ for(const [id,light,dark] of palette){const gradient=node('linearGradient',{id:'draw-'+id,gradientUnits:'userSpaceOnUse',x1:25,y1:0,x2:295,y2:320});gradient.append(node('stop',{offset:'0%','stop-color':light}),node('stop',{offset:'100%','stop-color':dark}));defs.append(gradient)}
+ svg.append(defs);
  const count=n||12,step=2*Math.PI/count,r=160;
  const sectors=node('g',{'aria-hidden':n?'false':'true'});
  const labels=node('g',{'aria-hidden':'true'});
  for(let k=0;k<count;k++){
    const slot=n?slots[k]:null,a=-Math.PI/2+k*step,b=a+step,mid=(a+b)/2;
-   const [fill,ink]=slot&&!slot.eligible?['#7396a1','#073847']:palette[k%palette.length];
-   const attrs={fill,stroke:'#e7f5f7','stroke-opacity':.8,'stroke-width':count>80?.35:count>40?.6:1.05,...(slot?.winner===true?{class:'wheel-result'}:{})};
+   const [fill,,,ink]=slot&&!slot.eligible?palette[4]:palette[k%4];
+   const attrs={fill:'url(#draw-'+fill+')',stroke:'#e1f4f8','stroke-opacity':.74,'stroke-width':count>80?.3:count>40?.5:.85,...(slot?.winner===true?{class:'wheel-result'}:{})};
    const p=point(a,r),q=point(b,r);
    const sector=count===1?node('circle',{cx:160,cy:160,r,...attrs}):node('path',{d:'M160 160 L'+p.join(' ')+' A160 160 0 '+(step>Math.PI?1:0)+' 1 '+q.join(' ')+' Z',...attrs});
    const name=slot?.eligible===true&&typeof slot.name==='string'?slot.name.trim():'';
    if(name){const title=node('title',{});title.textContent=name;sector.append(title)}
    sectors.append(sector);
    if(!name)continue;
-   const radius=count===1?0:count>48?116:99,xy=point(mid,radius);
+   const radius=count===1?0:count>48?117:count>24?108:99,xy=point(mid,radius);
    const angle=count===1?0:mid*180/Math.PI+(Math.cos(mid)<-0.00001?180:0);
-   const size=count===1?24:Math.min(16,Math.max(2.8,Math.sin(Math.min(step/2,Math.PI/2))*radius*1.32));
-   const available=count===1?265:count>48?72:112;
+   const size=count===1?28:Math.min(18,Math.max(2.6,Math.sin(Math.min(step/2,Math.PI/2))*radius*1.4));
+   const available=count===1?265:count>48?76:count>24?96:114;
    const label=node('text',{x:xy[0],y:xy[1],'font-size':size,'font-weight':750,fill:ink,'text-anchor':'middle','dominant-baseline':'central',transform:'rotate('+angle+' '+xy.join(' ')+')',...(slot.winner===true?{class:'wheel-winner-label'}:{})});
    label.textContent=name;
    if(Array.from(name).length*size*.66>available){label.setAttribute('textLength',available);label.setAttribute('lengthAdjust','spacingAndGlyphs')}
@@ -1140,13 +1168,32 @@ async function spinWheel(manual=false){
  wheelMotion.onfinish=()=>{if(revision!==spinRevision)return;const done=wheelMotion;wheelMotion=null;landDrawWheel();done.cancel()};
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&drawBusy)stopDrawPlayback(true)});
-function renderDrawPreview(message){setDrawTiming(null);drawPreview=false;dd('ddMode').textContent='የእኔ እቁብ';dd('ddCapacityLabel').hidden=true;dd('ddRoundLabel').hidden=true;dd('ddDate').textContent='—';dd('ddDeadline').textContent='—';dd('ddTotal').textContent='—';dd('ddEligible').textContent='—';dd('ddBlank').textContent='—';drawWheel([],'regular',false);dd('drawSpin').disabled=true;dd('spinText').textContent='ዕጣ የለም';dd('ddNotice').textContent='የተመዘገበ ዕጣ ሲኖር ይታያል።';dd('ddIndicator').textContent='i';dd('drawStatusText').textContent=message||'ገና አልገቡም';dd('ddPersonal').textContent='የዕጣ መረጃን ለማየት ይግቡ።';dd('ddLogin').hidden=false;}
+function renderDrawPreview(message){setDrawTiming(null);drawRoundSignature='';drawRounds=[];drawPreview=false;dd('ddRoundLabel').hidden=true;drawOptions(dd('ddRound'),[],'የተያዘ ዕጣ የለም');dd('ddDate').textContent='—';dd('ddDeadline').textContent='—';dd('ddTotal').textContent='—';dd('ddEligible').textContent='—';dd('ddBlank').textContent='—';drawWheel([],'regular',false);dd('drawSpin').disabled=true;dd('spinText').textContent='ዕጣ የለም';dd('ddNotice').textContent='የተመዘገበ ዕጣ ሲኖር ይታያል።';dd('ddIndicator').textContent='i';dd('drawStatusText').textContent=message||'ገና አልገቡም';const guest=!window.tillaMemberAccessToken;dd('ddPersonal').textContent=guest?'የእቁብ አባላትንና ዕጣዎን ለማየት ይግቡ።':'የተያዘ ዕጣ ሲኖር መረጃው ይታያል።';dd('ddLogin').hidden=!guest;}
 async function memberDrawFetch(path,token){const res=await fetch(drawApiBase+path,{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}
-async function loadMemberDraws(){if(drawBusy)stopDrawPlayback(true);const req=++drawRequest;const token=window.tillaMemberAccessToken;if(typeof token!=='string'||!token){drawGroups=[];drawOptions(dd('ddGroup'),[],'ለማየት ይግቡ');renderDrawPreview();return}dd('drawStatusText').textContent='በመጫን ላይ…';try{const data=await memberDrawFetch('/member/draw-groups',token);if(req!==drawRequest)return;drawGroups=data.groups||[];drawOptions(dd('ddGroup'),drawGroups.map(g=>({id:g.id,label:g.group_name+' · '+g.plan_name})),drawGroups.length?null:'ንቁ እቁብ የለም');if(drawGroups.length)await changeDrawGroup();else renderDrawPreview('ንቁ የእቁብ አባልነት የለም')}catch(e){if(req===drawRequest){drawGroups=[];drawOptions(dd('ddGroup'),[],'መረጃ አልተገኘም');renderDrawPreview('እውነተኛ መረጃ አልተገኘም')}}}
-async function changeDrawGroup(){if(drawBusy)stopDrawPlayback(true);setDrawTiming(null);const group=drawGroups.find(g=>g.id===dd('ddGroup').value);if(!group)return;const req=++drawRequest;try{const data=await memberDrawFetch('/member/draw-groups/'+encodeURIComponent(group.id)+'/rounds',window.tillaMemberAccessToken);if(req!==drawRequest)return;drawRounds=data.rounds||[];drawOptions(dd('ddRound'),drawRounds.map(r=>({id:r.id,label:'ዙር '+r.round_no+' · '+drawDate(r.draw_date)+(r.status==='completed'?' · ተጠናቋል':'')})),drawRounds.length?null:'የተያዘ ዕጣ የለም');dd('ddMode').textContent='MY EQUB';dd('ddCapacityLabel').hidden=true;dd('ddRoundLabel').hidden=false;drawPreview=false;dd('drawSpin').disabled=true;dd('spinText').textContent='የእኔ እቁብ';dd('ddLogin').hidden=true;if(drawRounds.length)await renderMemberRound();else{dd('ddDate').textContent='—';dd('ddDeadline').textContent='—';dd('ddTotal').textContent=String(group.member_count);dd('ddEligible').textContent='—';dd('ddBlank').textContent='—';drawWheel([],'regular',false);dd('drawStatusText').textContent='የተያዘ ዕጣ የለም';dd('ddPersonal').textContent='የዕጣ መርሐ ግብር ሲዘጋጅ ይታያል።';dd('ddNotice').textContent=''}}catch(e){if(req===drawRequest)renderDrawPreview('የዕጣ መረጃ አልተገኘም')}}
-async function renderMemberRound(){const round=drawRounds.find(r=>r.id===dd('ddRound').value);if(!round)return;lastDrawPoll=Date.now();setDrawTiming(round,round.status);const req=++drawRequest;dd('ddDate').textContent=drawDate(round.draw_date);dd('ddDeadline').textContent=drawDate(round.payment_deadline);dd('drawStatusText').textContent='በመፈተሽ ላይ…';dd('ddPersonal').textContent='';for(const id of ['ddTotal','ddEligible','ddBlank'])dd(id).textContent='—';drawWheel([],'regular',false);try{const d=await memberDrawFetch('/member/draw-rounds/'+encodeURIComponent(round.id),window.tillaMemberAccessToken);if(req!==drawRequest)return;const slots=d.slots||[];setDrawTiming(round,d.status,d.prize_amount);dd('ddTotal').textContent=String(slots.length);dd('ddEligible').textContent=d.configured?String(slots.filter(s=>s.eligible).length):'—';dd('ddBlank').textContent=d.configured?String(slots.filter(s=>!s.eligible).length):'—';drawWheel(slots,d.category,false);if(d.status==='completed'){dd('ddIndicator').textContent='✓';dd('drawStatusText').textContent=d.won?'ዕጣው ለእርስዎ ወጥቷል':'ዕጣው ተጠናቋል';dd('ddPersonal').textContent=(d.winner_name?'አሸናፊ፦ '+d.winner_name:'የዚህ ዙር ውጤት ተመዝግቧል።')+(d.prize_amount!=null?' · '+Number(d.prize_amount).toLocaleString('en-ET')+' Br':'');dd('ddNotice').textContent='ውጤቱ ከሰርቨር ተገኝቷል።';dd('spinText').textContent='ተጠናቋል';showSavedDraw(slots,round.id);return}dd('spinText').textContent='የእኔ እቁብ';const own=slots.filter(s=>s.mine), eligible=own.filter(s=>s.eligible);dd('ddIndicator').textContent=!d.configured?'i':eligible.length>0?'✓':'—';dd('drawStatusText').textContent=!d.configured?'የክፍያ ጊዜ ገና አልተወሰነም':eligible.length>0?'ዕጣ ውስጥ ተካትተዋል':'አሁን ዕጣ ውስጥ አልተካተቱም';dd('ddPersonal').textContent=own.length?own.map(s=>'ድርሻ #'+(s.share_no??'—')+' · '+(!d.configured?'ገና አልተወሰነም':s.eligible?'ብቁ':'ባዶ')).join(' / '):'ብቁነት ገና አልተረጋገጠም።';dd('ddNotice').textContent='ብቁነት በአገልጋይ ይመረመራል'}catch(e){if(req===drawRequest){dd('drawStatusText').textContent='የዕጣ ሁኔታ አልተገኘም';dd('ddNotice').textContent='እንደገና ያድሱ'}}}
+async function loadMemberDraws(){
+ if(drawBusy)stopDrawPlayback(true);
+ const req=++drawRequest,previousType=dd('ddType').value,previousGroup=dd('ddGroup').value,previousRound=dd('ddRound').value,token=window.tillaMemberAccessToken;
+ if(typeof token!=='string'||!token){drawGroups=[];populateDrawTypes(previousType);populateDrawGroups();renderDrawPreview();return}
+ drawGroups=[];populateDrawTypes(previousType);populateDrawGroups();renderDrawPreview('በመጫን ላይ…');
+ try{const data=await memberDrawFetch('/member/draw-groups',token);if(req!==drawRequest)return;drawGroups=Array.isArray(data.groups)?data.groups:[];populateDrawTypes(previousType);const list=populateDrawGroups(previousGroup);if(list.length)await changeDrawGroup(previousRound);else renderDrawPreview('በዚህ ዓይነት የተመዘገቡበት እቁብ የለም')}
+ catch(e){if(req===drawRequest){drawGroups=[];populateDrawTypes(previousType);populateDrawGroups();renderDrawPreview('የእቁብ መረጃ አልተገኘም')}}
+}
+async function changeDrawGroup(previousRound=''){
+ if(drawBusy)stopDrawPlayback(true);
+ const group=matchingDrawGroups().find(g=>g.id===dd('ddGroup').value),req=++drawRequest;
+ renderDrawPreview(group?'በመጫን ላይ…':undefined);
+ if(!group)return;
+ try{const data=await memberDrawFetch('/member/draw-groups/'+encodeURIComponent(group.id)+'/rounds',window.tillaMemberAccessToken);if(req!==drawRequest)return;drawRounds=Array.isArray(data.rounds)?data.rounds:[];
+ drawOptions(dd('ddRound'),drawRounds.map(r=>({id:r.id,label:'ዙር '+r.round_no+' · '+drawDate(r.draw_date)+(r.status==='completed'?' · ተጠናቋል':'')})),drawRounds.length?null:'የተያዘ ዕጣ የለም');
+ if(drawRounds.some(r=>r.id===previousRound))dd('ddRound').value=previousRound;
+ else{const next=drawRounds.filter(r=>r.status==='scheduled').sort((a,b)=>Date.parse(a.draw_date)-Date.parse(b.draw_date))[0];if(next)dd('ddRound').value=next.id}
+ dd('ddRoundLabel').hidden=false;dd('drawSpin').disabled=true;dd('ddLogin').hidden=true;
+ if(drawRounds.length)await renderMemberRound();else{dd('ddTotal').textContent=String(group.member_count);dd('drawStatusText').textContent='የተያዘ ዕጣ የለም';dd('ddPersonal').textContent='የዕጣ መርሐ ግብር ሲዘጋጅ ይታያል።';dd('ddNotice').textContent=''}}
+ catch(e){if(req===drawRequest)renderDrawPreview('የዕጣ መረጃ አልተገኘም')}
+}
+async function renderMemberRound(silent=false){const round=drawRounds.find(r=>r.id===dd('ddRound').value);if(!round)return;lastDrawPoll=Date.now();const req=++drawRequest;if(!silent){drawRoundSignature='';setDrawTiming(round,round.status);dd('ddDate').textContent=drawDate(round.draw_date);dd('ddDeadline').textContent=drawDate(round.payment_deadline);dd('drawStatusText').textContent='በመፈተሽ ላይ…';dd('ddPersonal').textContent='';for(const id of ['ddTotal','ddEligible','ddBlank'])dd(id).textContent='—';drawWheel([],'regular',false)}try{const d=await memberDrawFetch('/member/draw-rounds/'+encodeURIComponent(round.id),window.tillaMemberAccessToken);if(req!==drawRequest)return;const slots=Array.isArray(d.slots)?d.slots:[],signature=round.id+'|'+JSON.stringify(d);setDrawTiming(round,d.status,d.prize_amount);if(silent&&signature===drawRoundSignature)return;drawRoundSignature=signature;dd('ddTotal').textContent=String(slots.length);dd('ddEligible').textContent=d.configured?String(slots.filter(s=>s.eligible).length):'—';dd('ddBlank').textContent=d.configured?String(slots.filter(s=>!s.eligible).length):'—';drawWheel(slots,d.category,false);if(d.status==='completed'){dd('ddIndicator').textContent='✓';dd('drawStatusText').textContent=d.won?'ዕጣው ለእርስዎ ወጥቷል':'ዕጣው ተጠናቋል';dd('ddPersonal').textContent=(d.winner_name?'አሸናፊ፦ '+d.winner_name:'የዚህ ዙር ውጤት ተመዝግቧል።')+(d.prize_amount!=null?' · '+Number(d.prize_amount).toLocaleString('en-ET')+' Br':'');dd('ddNotice').textContent='ውጤቱ ከሰርቨር ተገኝቷል።';dd('spinText').textContent='ተጠናቋል';showSavedDraw(slots,round.id);return}dd('spinText').textContent='የእኔ እቁብ';const own=slots.filter(s=>s.mine), eligible=own.filter(s=>s.eligible);dd('ddIndicator').textContent=!d.configured?'i':eligible.length>0?'✓':'—';dd('drawStatusText').textContent=!d.configured?'የክፍያ ጊዜ ገና አልተወሰነም':eligible.length>0?'ዕጣ ውስጥ ተካትተዋል':'አሁን ዕጣ ውስጥ አልተካተቱም';dd('ddPersonal').textContent=own.length?own.map(s=>'ድርሻ #'+(s.share_no??'—')+' · '+(!d.configured?'ገና አልተወሰነም':s.eligible?'ብቁ':'ባዶ')).join(' / '):'ብቁነት ገና አልተረጋገጠም።';dd('ddNotice').textContent='ብቁነት በአገልጋይ ይመረመራል'}catch(e){if(req===drawRequest){if(!silent)dd('drawStatusText').textContent='የዕጣ ሁኔታ አልተገኘም';dd('ddNotice').textContent='መረጃው አልታደሰም፤ እንደገና ያድሱ'}}}
 
-renderDrawPreview();
+populateDrawTypes();populateDrawGroups();renderDrawPreview();
 
 let scanReturn='application';function setScanReturn(id){scanReturn=id}
 function captureDocument(){toast('የሰነድ ስካን እውነተኛ ካሜራ አልተገናኘም');setTimeout(()=>go(scanReturn),700)}
