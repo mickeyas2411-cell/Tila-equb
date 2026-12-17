@@ -782,82 +782,87 @@ body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1
 .special-custom-amounts span{font-size:13px}
 .special-custom-panel button:disabled{opacity:.5}
 
-/* Tilla draw: isolated Ocean Blue instrument panel */
-#draw{background:radial-gradient(ellipse at 56% 47%,#176276 0%,#0b394c 40%,#062332 82%);color:#f4fbfc}
-#draw .draw-top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;min-height:52px;background:linear-gradient(120deg,#0b3d51,#0c2d3c);border-bottom:1px solid #a5d1e135;box-shadow:0 4px 18px #061b2699;flex:0 0 auto}
-#draw .draw-top h2{font-size:19px;font-weight:850;letter-spacing:.1px;color:#f5fcff}
-#draw .dd-sound{display:inline-flex;align-items:center;gap:6px;border:1px solid #a5d1e147;border-radius:999px;background:#a5d1e111;color:#ddf6fb;padding:8px 12px;font-size:12px;font-weight:750;white-space:nowrap}
-#draw .dd-sound span:first-child{font-size:16px;line-height:1}
-#draw .dd-sound[aria-pressed=true]{color:#e7fbff;background:#199fb127;border-color:#5dc2d766}
-#draw .dd-sound:focus-visible,#draw .dd-line button:focus-visible,#draw select:focus-visible{outline:2px solid #a5d1e1;outline-offset:2px}
-#draw .draw-content{max-width:840px;align-self:center;width:100%;flex:1 1 0;min-height:0;padding:12px 15px 10px;gap:9px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+/* Tilla draw: wheel-first Ocean Blue layout */
+#draw{background:#e5f3f6;color:#0d5c75}
+#draw .draw-top{display:flex;align-items:center;justify-content:space-between;padding:calc(7px + env(safe-area-inset-top)) 14px 7px;min-height:46px;background:linear-gradient(105deg,#0d5c75,#137d92);border-bottom:0;box-shadow:none;flex:0 0 auto}
+#draw .draw-top h2{font-size:18px;font-weight:800;text-align:left;color:white}
+#draw .dd-sound{display:inline-flex;align-items:center;gap:5px;border:1px solid #ffffff65;border-radius:100px;background:#ffffff15;color:white;padding:8px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+#draw .dd-sound span:first-child{font-size:17px;line-height:1}
+#draw .dd-sound[aria-pressed=true]{background:#ffffff26}
+#draw button:focus-visible,#draw select:focus-visible,#draw summary:focus-visible{outline:2px solid #199fb1;outline-offset:3px}
+#draw .draw-content{max-width:1400px;align-self:center;width:100%;flex:1 1 0;min-height:0;padding:0 12px 10px;gap:8px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
 #draw .draw-content::-webkit-scrollbar{display:none}
-#draw .dd-controls,#draw .dd-timing,#draw .dd-counts,#draw .dd-status,#draw .dd-key{width:100%;max-width:540px;flex:none}
-#draw .dd-controls{background:linear-gradient(145deg,#164b5cba,#092d3cdb);border:1px solid #a5d1e12d;border-radius:16px;padding:12px;box-shadow:0 8px 18px #03172026}
-#draw .dd-line{margin-bottom:9px}
-#draw .draw-tag{font-size:10px;font-weight:750;letter-spacing:0;color:#e4f7fa;border:none;background:#199fb125;padding:5px 9px}
-#draw .draw-tag i{background:#64d3d9;box-shadow:0 0 9px #64d3d980}
-#draw .dd-line button{font-size:11px;padding:5px 10px;min-height:28px;border-radius:8px;background:#a5d1e115;border:1px solid #a5d1e12c}
-#draw .dd-selects{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#draw .dd-selects:has(#ddRoundLabel[hidden]){grid-template-columns:minmax(0,1fr)}
-#draw .dd-selects label{font-size:11px;color:#c7e4ed;gap:5px}
-#draw .dd-selects select{height:41px;border-radius:10px;font-size:13px;background:#092b3b;border:1px solid #a5d1e14a;color:#f4fbfc;padding:0 9px}
-#draw .dd-selects select option{background:#113f50;color:white}
-#draw .dd-date{margin-top:8px;gap:10px}
-#draw .dd-date>div{padding-top:7px;border-color:#a5d1e12c}
-#draw .dd-date small{font-size:10px;color:#b0d3de}
-#draw .dd-date strong{font-size:11px;color:white;line-height:1.35;margin-top:4px}
-#draw .dd-timing{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #a5d1e138;background:linear-gradient(120deg,#145267,#103847);border-radius:14px;box-shadow:0 6px 15px #061f2e6b;padding:10px 12px}
-#draw .dd-timing>div{min-width:0;display:grid;gap:5px;align-content:center}
-#draw .dd-timing>div+div{border-left:1px solid #a5d1e140;padding-left:11px;text-align:right}
-#draw .dd-timing small{font-size:11px;color:#bce1eb}
-#draw .dd-timing strong{font-size:clamp(15px,4vw,22px);font-variant-numeric:tabular-nums;letter-spacing:.2px;color:#e6faff;line-height:1.14;overflow-wrap:anywhere}
-#draw #ddCountdown{color:#adf2f1}
-#draw .dd-counts{gap:7px}
-#draw .dd-counts>div{background:#092f40a8;border:1px solid #a5d1e12b;border-radius:12px;padding:8px 2px;min-width:0;box-shadow:0 3px 8px #051d282d}
-#draw .dd-counts strong{font-size:23px;color:#eefbff;line-height:1;font-variant-numeric:tabular-nums}
-#draw .dd-counts small{display:block;margin-top:5px;color:#b7d6e0;font-size:10px;white-space:normal}
-#draw .dd-counts>div:nth-child(2) strong{color:#6ae1c5}
-#draw .dd-counts>div:nth-child(3) strong{color:#a5d1e1}
-#draw .draw-stage{position:relative;display:grid;place-items:center;width:100%;min-height:242px;flex:1 0 242px;container-type:size;isolation:isolate;padding:14px 0 9px;margin:0}
-#draw .draw-halo{position:absolute;z-index:-1;width:82%;height:95%;border-radius:50%;background:radial-gradient(ellipse,#3f9cae4a 0,#199fb120 46%,transparent 73%);filter:blur(12px);pointer-events:none}
-#draw .wheel-wrap{position:relative;width:min(78vw,100cqh,370px);min-width:0;max-width:100%;aspect-ratio:1;max-height:none;padding:15px;flex:none;margin:0;border-radius:50%;isolation:isolate;background:conic-gradient(from 0deg,#e6f8fb 0deg,#7399a8 27deg,#143e50 51deg,#bde2ea 78deg,#729cae 101deg,#133c50 127deg,#c6e8ee 151deg,#295c71 180deg,#d0e9ee 214deg,#123e52 245deg,#6da3b5 280deg,#e0f3f6 318deg,#366e81 342deg,#e6f8fb 360deg);box-shadow:0 0 0 1px #e7f7fa88,0 0 0 5px #092c3c,0 9px 0 4px #061f2c,0 23px 40px #031019a8,0 0 38px #56b9c74a}
-#draw .wheel-wrap:before{content:"";position:absolute;inset:5px;border-radius:50%;pointer-events:none;box-shadow:inset 0 2px 4px #fff8,inset 0 -4px 7px #031c32b0,0 0 0 1px #c3e1e67d;background:repeating-conic-gradient(from -1deg,transparent 0 8deg,#061f3050 8deg 9deg,transparent 9deg 15deg)}
-#draw .draw-rim{z-index:3;inset:4px;pointer-events:none}
-#draw .draw-rim i{inset:1px}
-#draw .draw-rim i:before{width:4px;height:4px;left:calc(50% - 2px);top:1px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff,#c3e9f3 38%,#2f6378 75%);opacity:.92;box-shadow:0 1px 2px #062f48}
-#draw .wheel{position:relative;width:100%;height:100%;background:#103d51;border:1px solid #e2f2f7b3;box-shadow:0 0 0 3px #103445,0 0 0 4px #cfebf4a0;overflow:hidden;border-radius:50%;transition:none;will-change:transform}
+#draw .draw-hero{flex:0 0 70%;min-height:0;display:flex;flex-direction:column;align-items:stretch;width:100%;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 37%,#fff 0%,#e0f4f7 43%,#a5d1e1 100%);border-radius:0 0 28px 28px;overflow:hidden;box-shadow:0 4px 14px #0d5c7510}
+#draw .draw-stage{position:relative;display:grid;place-items:center;width:100%;min-height:0;flex:1 1 0;container-type:size;isolation:isolate;padding:20px 6px 14px;margin:0}
+#draw .draw-halo{position:absolute;z-index:-1;inset:8% 0 0;background:radial-gradient(ellipse,#199fb130 0%,#a5d1e130 48%,transparent 70%);pointer-events:none}
+#draw .wheel-wrap{position:relative;width:min(96cqw,100cqh,660px);min-width:0;max-width:100%;height:auto;aspect-ratio:1;max-height:none;padding:clamp(9px,3cqw,18px);flex:none;margin:0;border-radius:50%;isolation:isolate;background:conic-gradient(from -30deg,#0d5c75,#199fb1 40deg,#b9e9ee 85deg,#1596a9 130deg,#0d5c75 180deg,#199fb1 240deg,#d5f2f5 290deg,#0d5c75 360deg);box-shadow:0 0 0 1px #0d5c75a8,0 0 0 4px #c4e7ed,0 0 0 6px #fff9,0 5px 0 5px #73acbc,0 14px 17px #0d5c753f}
+#draw .wheel-wrap:before{content:"";position:absolute;inset:3px;border:1px solid #d9f8faa6;border-radius:50%;pointer-events:none;box-shadow:inset 0 1px 2px #fff7}
+#draw .draw-rim{z-index:3;inset:2px;pointer-events:none}
+#draw .draw-rim i{inset:2px}
+#draw .draw-rim i:before{width:4px;height:4px;left:calc(50% - 2px);top:1px;border-radius:50%;background:#eafcfe;box-shadow:0 1px 2px #0d5c75a0;opacity:.95}
+#draw .wheel{position:relative;width:100%;height:100%;background:#d5eff2;border:1px solid #f7ffff;box-shadow:0 0 0 2px #0d5c75c0,inset 0 0 9px #0d5c7522;overflow:hidden;border-radius:50%;transition:none;will-change:transform;transform-origin:center}
 #draw .wheel svg{display:block;width:100%;height:100%;overflow:hidden}
-#draw .wheel:after{content:"";display:block;position:absolute;inset:0;pointer-events:none;border:0;border-radius:50%;background:radial-gradient(circle at 42% 28%,#dbf6ff13 0%,transparent 52%),radial-gradient(circle,transparent 57%,#031a2a47 95%);box-shadow:inset 0 0 22px #051c2b80}
-#draw .pointer{width:29px;height:39px;top:-17px;left:50%;z-index:6;background:linear-gradient(150deg,#e8fbff 0%,#9ad3e1 30%,#3c8da6 50%,#ebf7fa 66%,#a5d1e1 100%);clip-path:polygon(0 0,100% 0,91% 42%,50% 100%,9% 42%);filter:drop-shadow(0 3px 3px #03131c);border:none}
-#draw .spin{width:35%;height:35%;z-index:5;gap:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;border:2px solid #c9ecf1;background:radial-gradient(circle at 34% 22%,#28778c 0,#103f54 40%,#072b3b 75%,#072636 100%);box-shadow:0 0 0 4px #082739,0 0 0 5px #88b9cc,0 7px 14px #010c15c9,inset 0 2px 3px #b5f0ff40;color:white}
-#draw .spin img{width:52%;height:52%;padding:3px;background:#f0fbfe;border-radius:50%;object-fit:contain;box-shadow:0 2px 8px #03162599}
-#draw .spin span{font-size:clamp(10px,2.5vw,14px);font-weight:800;text-align:center;line-height:1.18;max-width:100%;overflow-wrap:anywhere}
-#draw .spin:disabled{opacity:1;cursor:default;color:#d2e8ef}
-#draw .spin:not(:disabled){cursor:pointer}
-#draw.is-spinning .wheel-wrap{box-shadow:0 0 0 1px #e7f7fa88,0 0 0 5px #092c3c,0 9px 0 4px #061f2c,0 23px 40px #031019a8,0 0 54px #54dbe66b}
+#draw .wheel:after{content:"";display:block;position:absolute;inset:0;pointer-events:none;border:0;border-radius:50%;background:linear-gradient(155deg,#ffffff32 0%,transparent 36%,transparent 76%,#0d5c7515 100%);box-shadow:inset 0 0 11px #0d5c7528}
+#draw .pointer{width:clamp(25px,8cqw,44px);height:clamp(30px,10cqw,48px);top:-12px;left:50%;z-index:6;background:linear-gradient(150deg,#ffffff 0%,#e0f6f9 20%,#0d5c75 23%,#199fb1 80%,#073847 100%);clip-path:polygon(0 0,100% 0,92% 30%,50% 100%,8% 30%);filter:drop-shadow(0 2px 2px #07384780);border:none;transform:translateX(-50%)}
+#draw .spin{width:29%;height:29%;z-index:5;gap:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px;border:2px solid #fff;background:radial-gradient(circle at 35% 24%,#fff 0,#e8f6f8 75%,#b3dce5 100%);box-shadow:0 0 0 3px #0d5c75,0 0 0 5px #d7f3f5,0 5px 11px #0d5c7540;color:#0d5c75}
+#draw .spin img{width:53%;height:53%;padding:0;background:transparent;border-radius:50%;object-fit:contain;box-shadow:none}
+#draw .spin span{font-size:clamp(9px,2.7cqw,14px);font-weight:800;text-align:center;line-height:1.15;max-width:100%;overflow-wrap:anywhere}
+#draw .spin:disabled{opacity:1;cursor:default;color:#0d5c75}
+#draw .spin:not(:disabled){cursor:pointer;background:radial-gradient(circle at 35% 20%,#fff,#cceef1)}
 #draw.is-spinning .pointer{animation:tilla-pointer-tap .12s ease-in-out infinite alternate;transform-origin:50% 8%}
 @keyframes tilla-pointer-tap{from{transform:translateX(-50%) rotate(-5deg)}to{transform:translateX(-50%) rotate(3deg)}}
-#draw.draw-landed .pointer{background:linear-gradient(160deg,#eaffff,#6ae1c5 62%,#c9f8ed)}
-#draw.draw-landed .wheel-wrap{box-shadow:0 0 0 1px #ccffed,0 0 0 4px #2e947c,0 9px 0 5px #061f2c,0 23px 40px #031019a8,0 0 48px #79e7ba65}
+#draw.draw-landed .pointer{background:linear-gradient(160deg,#eaffff,#199f83 55%,#0d5c75)}
+#draw.draw-landed .wheel-wrap{box-shadow:0 0 0 2px #fff,0 0 0 5px #199f83,0 0 0 7px #cff5e7,0 12px 19px #0d5c7540}
 #draw .wheel-result{fill:url(#ddEligibleResult)}
-#draw.draw-landed .wheel-result{fill:url(#ddWinnerGradient);stroke:#eafff7;stroke-width:2.3}
-#draw .dd-status{min-height:67px;border:1px solid #a5d1e133;border-radius:15px;padding:11px;gap:11px;background:linear-gradient(145deg,#164b5dc9,#0b2e3f);box-shadow:0 6px 17px #03172040}
-#draw .dd-indicator{width:35px;height:35px;flex:0 0 35px;border-radius:11px;background:#199fb12d;color:#bceaf1;border:1px solid #a5d1e130;font-size:18px}
-#draw .dd-status small{font-size:10px;color:#b7d6df}
-#draw .dd-status strong{font-size:14px;line-height:1.25;color:white;margin:4px 0}
-#draw .dd-status p{font-size:11px;line-height:1.45;color:#c8e4ed}
-#draw .dd-status button{min-height:35px;border-radius:9px;background:#a5d1e1;color:#0b3a4a;font-size:12px;padding:8px 12px}
-#draw.draw-landed .dd-status{border-color:#6ae1c57f;background:linear-gradient(145deg,#17645c,#0e3d44)}
-#draw.draw-landed .dd-indicator{background:#a7f5dd;color:#0d5148}
-#draw .dd-key{font-size:10px;color:#bcdde5;gap:5px 12px;line-height:1.4}
+#draw.draw-landed .wheel-result{fill:url(#ddWinnerGradient);stroke:#fff;stroke-width:2.3}
+#draw .dd-timing{display:grid;grid-template-columns:1fr 1fr;flex:0 0 auto;gap:0;width:auto;max-width:none;margin:0;padding:7px 0;background:#ffffffd9;border:1px solid #fff;border-radius:15px;box-shadow:0 2px 6px #0d5c7510}
+#draw .dd-timing>div{min-width:0;display:grid;gap:2px;text-align:center;align-content:center;padding:0 9px}
+#draw .dd-timing>div+div{border-left:1px solid #a5d1e1}
+#draw .dd-timing small{font-size:10px;font-weight:650;color:#476f7d}
+#draw .dd-timing strong{font-size:clamp(16px,4.5vw,27px);font-weight:800;font-variant-numeric:tabular-nums;color:#0d5c75;line-height:1.14;overflow-wrap:anywhere}
+#draw .dd-controls,#draw .dd-status,#draw .dd-details{width:100%;max-width:none;flex:none;min-width:0}
+#draw .dd-controls{display:flex;align-items:center;gap:8px;border:0;background:transparent;box-shadow:none;padding:0;border-radius:0}
+#draw .dd-line{margin:0;flex:0 0 auto;order:2}
+#draw .draw-tag{display:none}
+#draw .dd-line button{font-size:0;color:#0d5c75;width:36px;height:36px;padding:0;min-height:36px;border-radius:11px;background:#fff;border:1px solid #c1dfe6}
+#draw .dd-line button:after{content:"↻";font-size:21px;font-weight:750}
+#draw .dd-selects{flex:1;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#draw .dd-selects:has(#ddRoundLabel[hidden]){grid-template-columns:minmax(0,1fr)}
+#draw .dd-selects label{font-size:0;gap:0}
+#draw .dd-selects select{height:36px;border-radius:10px;font-size:13px;font-weight:700;background:#fff;border:1px solid #c1dfe6;color:#0d5c75;padding:0 8px;text-overflow:ellipsis}
+#draw .dd-selects select option{background:white;color:#0d5c75}
+#draw .dd-status{min-height:52px;border:1px solid #c1dfe6;border-radius:12px;padding:7px 9px;gap:8px;background:#fff;box-shadow:none}
+#draw .dd-indicator{width:29px;height:29px;flex:0 0 29px;border-radius:9px;background:#e2f4f7;color:#0d5c75;border:0;font-size:15px}
+#draw .dd-status small{display:none}
+#draw .dd-status strong{font-size:13px;line-height:1.2;color:#0d5c75;margin:0 0 2px}
+#draw .dd-status p{font-size:10px;line-height:1.3;color:#426d7b}
+#draw .dd-status button{min-height:35px;border-radius:9px;background:#0d5c75;color:white;font-size:12px;padding:7px 12px}
+#draw.draw-landed .dd-status{border-color:#81d8c5;background:#e6faf4}
+#draw.draw-landed .dd-indicator{background:#c1eddf;color:#087c67}
+#draw .dd-details{background:#fff;border:1px solid #c1dfe6;border-radius:12px;padding:0 10px;color:#0d5c75}
+#draw .dd-details summary{min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:750;cursor:pointer;list-style:none}
+#draw .dd-details summary::-webkit-details-marker{display:none}
+#draw .dd-details summary:after{content:"⌄";font-size:17px}
+#draw .dd-details[open] summary:after{content:"⌃"}
+#draw .dd-detail-body{display:grid;gap:9px;padding:0 0 10px}
+#draw .dd-date{margin:0;gap:8px}
+#draw .dd-date>div{padding-top:6px;border-color:#d4e9ed}
+#draw .dd-date small{font-size:11px;color:#476f7d}
+#draw .dd-date strong{font-size:12px;color:#0d5c75;line-height:1.35;margin-top:3px}
+#draw .dd-counts{gap:5px;width:100%;max-width:none}
+#draw .dd-counts>div{background:#f0f8fa;border:0;border-radius:9px;padding:6px 2px;min-width:0}
+#draw .dd-counts strong{font-size:20px;color:#0d5c75;line-height:1;font-variant-numeric:tabular-nums}
+#draw .dd-counts small{display:block;margin-top:4px;color:#426d7b;font-size:10px;white-space:normal}
+#draw .dd-counts>div:nth-child(2) strong{color:#137e8d}
+#draw .dd-counts>div:nth-child(3) strong{color:#6b8791}
+#draw .dd-key{width:100%;max-width:none;font-size:10px;color:#476f7d;gap:5px 10px;line-height:1.4}
 #draw .dd-key i{width:9px;height:9px;background:#199fb1;border-radius:50%}
-#draw .dd-key span:nth-child(2) i{background:#456574}
-#draw #ddNotice{width:100%;justify-content:center;color:#93c2cf;font-size:10px}
-@media(max-height:720px) and (max-width:759px){#draw .draw-content{gap:7px;padding:8px 12px 7px}#draw .draw-top{min-height:44px;padding:calc(7px + env(safe-area-inset-top)) 12px 7px}#draw .draw-top h2{font-size:17px}#draw .dd-controls{padding:9px}#draw .dd-selects select{height:35px;font-size:12px}#draw .dd-timing{padding:8px 10px}#draw .dd-counts>div{padding:6px 2px}#draw .dd-counts strong{font-size:19px}#draw .draw-stage{flex:1 0 205px;min-height:205px}#draw .wheel-wrap{padding:11px}#draw .dd-status{padding:8px;min-height:58px}}
-@media(min-width:760px){#draw .draw-top{padding:14px 28px}#draw .draw-content{max-width:1100px;display:grid;grid-template-columns:minmax(280px,382px) minmax(340px,1fr);grid-template-areas:"controls stage" "timing stage" "counts stage" "status stage" "key stage";grid-template-rows:auto auto auto auto auto;align-content:center;align-items:start;gap:13px 27px;padding:28px;overflow:auto}#draw .dd-controls{grid-area:controls;max-width:none;padding:15px}#draw .dd-timing{grid-area:timing;max-width:none;padding:13px}#draw .dd-counts{grid-area:counts;max-width:none}#draw .dd-status{grid-area:status;max-width:none}#draw .dd-key{grid-area:key;max-width:none}#draw .draw-stage{grid-area:stage;align-self:stretch;height:100%;min-height:355px;max-height:600px;container-type:size;flex:none;padding:20px}#draw .wheel-wrap{width:min(100cqw,100cqh,475px);padding:18px}#draw .dd-timing strong{font-size:23px}#draw .dd-counts strong{font-size:25px}#draw .spin span{font-size:14px}}
+#draw .dd-key span:nth-child(2) i{background:#9cbbc5}
+#draw #ddNotice{width:100%;justify-content:center;color:#476f7d;font-size:10px}
+@media(max-width:759px){#draw .draw-hero{width:calc(100% + 24px);margin:0 -12px}#draw .draw-content{gap:6px}#draw .draw-stage{padding:16px 9px 10px}#draw .dd-timing{margin:0;padding:5px 0}#draw .dd-status{min-height:48px}#draw .dd-details summary{min-height:32px}}
+@media(max-height:630px) and (max-width:759px){#draw .draw-top{min-height:40px;padding:calc(4px + env(safe-area-inset-top)) 12px 4px}#draw .draw-content{gap:4px;padding-bottom:4px}#draw .draw-stage{padding:14px 7px 9px}#draw .dd-timing{margin-bottom:0}#draw .dd-status{padding:5px 8px}}
+@media(min-width:760px){#draw .draw-top{padding:10px 24px}#draw .draw-content{display:grid;grid-template-columns:minmax(0,7fr) minmax(220px,3fr);grid-template-areas:"hero timing" "hero controls" "hero status" "hero details" "hero .";grid-template-rows:auto auto auto auto 1fr;align-content:stretch;align-items:start;gap:10px 18px;padding:12px 20px;overflow:auto}#draw .draw-hero{grid-area:hero;align-self:stretch;height:100%;min-height:0;border-radius:24px}#draw .draw-stage{padding:28px 28px 18px}#draw .dd-controls{grid-area:controls}#draw .dd-status{grid-area:status}#draw .dd-details{grid-area:details}#draw .dd-timing{grid-area:timing;width:100%;margin-top:12px;padding:10px 0}#draw .dd-timing small{font-size:13px}#draw .dd-timing strong{font-size:25px}#draw .dd-status strong{font-size:15px}#draw .dd-status p{font-size:12px}#draw .dd-details summary{min-height:40px}#draw .spin span{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#draw.is-spinning .pointer{animation:none!important}}
-
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><style>.notification-settings{padding:18px;margin-bottom:18px}.notification-settings p{margin:8px 0 14px;line-height:1.65}.notification-settings .primary{margin:8px 0 4px}.notification-badge{background:#0d5c75;color:white;border-radius:18px;padding:3px 8px;font-size:11px}.notification-entry{padding:14px;margin:8px 0;text-align:left;width:100%;display:block;border:1px solid #d6e8ee;background:white}.notification-entry.is-unread{border-left:4px solid #0d5c75}.notification-entry strong{display:block;margin-bottom:5px;color:#0d5c75}.notification-entry p{margin:4px 0;line-height:1.55}.fayda-emblem{display:grid;place-items:center;margin:0 0 14px;width:64px;height:64px;border-radius:16px;background:#e4f2f6;color:#0d5c75;font-size:32px}.fayda-scanner-link{display:block;text-align:center;margin:15px 0;color:#0d5c75;font-weight:700}.notification-settings [hidden],#faydaContinue[hidden],.notification-badge[hidden]{display:none!important}</style></head>
 <body>
@@ -943,13 +948,12 @@ body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1
 </div></section>
 
 <section id="draw" class="screen"><div class="topbar draw-top"><h2>የዕጣ ማውጫ</h2><button class="dd-sound" id="ddSound" type="button" onclick="toggleDrawSound()" aria-pressed="true" aria-label="የዕጣ ድምፅ"><span id="ddSoundIcon" aria-hidden="true">♪</span><span id="ddSoundText">ድምፅ ክፍት</span></button></div>
-<div class="draw-content"><div class="dd-controls"><div class="dd-line"><span class="draw-tag" id="ddMode"><i></i> የእኔ እቁብ</span><button onclick="loadMemberDraws()">አድስ ↻</button></div>
+<div class="draw-content"><div class="draw-hero"><div class="draw-stage"><div class="draw-halo" aria-hidden="true"></div><div class="wheel-wrap"><div class="draw-rim"><i style="--a:0deg"></i><i style="--a:15deg"></i><i style="--a:30deg"></i><i style="--a:45deg"></i><i style="--a:60deg"></i><i style="--a:75deg"></i><i style="--a:90deg"></i><i style="--a:105deg"></i><i style="--a:120deg"></i><i style="--a:135deg"></i><i style="--a:150deg"></i><i style="--a:165deg"></i><i style="--a:180deg"></i><i style="--a:195deg"></i><i style="--a:210deg"></i><i style="--a:225deg"></i><i style="--a:240deg"></i><i style="--a:255deg"></i><i style="--a:270deg"></i><i style="--a:285deg"></i><i style="--a:300deg"></i><i style="--a:315deg"></i><i style="--a:330deg"></i><i style="--a:345deg"></i></div><div class="pointer" aria-hidden="true"></div><div id="wheel" class="wheel"><svg id="ddWheelSvg" viewBox="0 0 320 320" role="img" aria-label="የዕጣ ጎማ"></svg></div><button class="spin" id="drawSpin" onclick="spinWheel(true)" aria-label="የተመዘገበውን የዕጣ ውጤት ድጋሚ አሳይ"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt=""><span id="spinText">ማሳያ</span></button></div></div>
+</div><div class="dd-timing"><div><small id="ddTimerLabel">የዕጣ ጊዜ ቀሪ</small><strong id="ddCountdown">—</strong></div><div><small>የዕጣ መጠን (ብር)</small><strong id="ddPrize">—</strong></div></div><div class="dd-controls"><div class="dd-line"><span class="draw-tag" id="ddMode"><i></i> የእኔ እቁብ</span><button onclick="loadMemberDraws()" aria-label="የዕጣ መረጃ አድስ">አድስ ↻</button></div>
 <div class="dd-selects"><label>የእኔ እቁብ<select id="ddGroup" onchange="changeDrawGroup()"><option value="">ለማየት ይግቡ</option></select></label><label id="ddCapacityLabel">የጎማ መጠን<select id="ddCapacity" onchange="renderDrawPreview()"><option value="10">10 አባላት</option><option value="50">50 አባላት</option><option value="100">100 አባላት</option><option value="200">200 አባላት</option></select></label><label id="ddRoundLabel" hidden>የዕጣ ዙር<select id="ddRound" onchange="renderMemberRound()"></select></label></div>
-<div class="dd-date"><div><small>የዕጣ ቀን / ሰዓት</small><strong id="ddDate">—</strong></div><div><small>የክፍያ መጨረሻ</small><strong id="ddDeadline">—</strong></div></div></div>
-<div class="dd-timing"><div><small id="ddTimerLabel">የዕጣ ጊዜ ቀሪ</small><strong id="ddCountdown">—</strong></div><div><small>የዕጣ መጠን (ብር)</small><strong id="ddPrize">—</strong></div></div><div class="dd-counts"><div><strong id="ddTotal">—</strong><small>የጎማ ክፍሎች</small></div><div><strong id="ddEligible">—</strong><small>ብቁ</small></div><div><strong id="ddBlank">—</strong><small>ባዶ</small></div></div>
-<div class="draw-stage"><div class="draw-halo" aria-hidden="true"></div><div class="wheel-wrap"><div class="draw-rim"><i style="--a:0deg"></i><i style="--a:15deg"></i><i style="--a:30deg"></i><i style="--a:45deg"></i><i style="--a:60deg"></i><i style="--a:75deg"></i><i style="--a:90deg"></i><i style="--a:105deg"></i><i style="--a:120deg"></i><i style="--a:135deg"></i><i style="--a:150deg"></i><i style="--a:165deg"></i><i style="--a:180deg"></i><i style="--a:195deg"></i><i style="--a:210deg"></i><i style="--a:225deg"></i><i style="--a:240deg"></i><i style="--a:255deg"></i><i style="--a:270deg"></i><i style="--a:285deg"></i><i style="--a:300deg"></i><i style="--a:315deg"></i><i style="--a:330deg"></i><i style="--a:345deg"></i></div><div class="pointer" aria-hidden="true"></div><div id="wheel" class="wheel"><svg id="ddWheelSvg" viewBox="0 0 320 320" role="img" aria-label="የዕጣ ጎማ"></svg></div><button class="spin" id="drawSpin" onclick="spinWheel(true)" aria-label="የተመዘገበውን የዕጣ ውጤት ድጋሚ አሳይ"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt=""><span id="spinText">ማሳያ</span></button></div></div>
-<div class="dd-status" role="status" aria-live="polite"><div class="dd-indicator" id="ddIndicator">i</div><div><small>የእኔ የዕጣ ሁኔታ</small><strong id="drawStatusText">ገና አልገቡም</strong><p id="ddPersonal">የግል መረጃዎን ለማየት ይግቡ።</p></div><button id="ddLogin" onclick="go('login')">ግባ →</button></div>
-<div class="dd-key"><span><i></i> ብቁ</span><span><i></i> ባዶ / ብቁ ያልሆነ</span><span id="ddNotice">የዕጣ መረጃ ይጠበቃል</span></div><audio id="ddAudio" preload="metadata" src="assets/tilla-draw-sound.m4a?v=20261217" hidden></audio></div></section>
+</div><div class="dd-status" role="status" aria-live="polite"><div class="dd-indicator" id="ddIndicator">i</div><div><small>የእኔ የዕጣ ሁኔታ</small><strong id="drawStatusText">ገና አልገቡም</strong><p id="ddPersonal">የግል መረጃዎን ለማየት ይግቡ።</p></div><button id="ddLogin" onclick="go('login')">ግባ →</button></div>
+<details class="dd-details"><summary>የዕጣ ዝርዝር</summary><div class="dd-detail-body"><div class="dd-date"><div><small>የዕጣ ቀን / ሰዓት</small><strong id="ddDate">—</strong></div><div><small>የክፍያ መጨረሻ</small><strong id="ddDeadline">—</strong></div></div><div class="dd-counts"><div><strong id="ddTotal">—</strong><small>የጎማ ክፍሎች</small></div><div><strong id="ddEligible">—</strong><small>ብቁ</small></div><div><strong id="ddBlank">—</strong><small>ባዶ</small></div></div>
+<div class="dd-key"><span><i></i> ብቁ</span><span><i></i> ባዶ / ብቁ ያልሆነ</span><span id="ddNotice">የዕጣ መረጃ ይጠበቃል</span></div></div></details><audio id="ddAudio" preload="metadata" src="assets/tilla-draw-sound.m4a?v=20261217" hidden></audio></div></section>
 
 <section id="scanner" class="screen"><div class="scan-head"><button class="back" onclick="go(scanReturn)">‹</button><h3>Document Scanner</h3></div>
  <div class="scan-frame"><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><div class="document"><div class="doc-title"></div><div class="doc-body"><div class="doc-photo"></div><div class="doc-lines"><i style="width:90%"></i><i style="width:65%"></i><i style="width:82%"></i><i style="width:55%"></i><i style="width:75%"></i></div></div></div></div>
@@ -1058,31 +1062,30 @@ function drawWheel(slots,category,preview){
  const node=(type,attrs)=>{const e=document.createElementNS(ns,type);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e};
  const point=(a,r)=>[160+Math.cos(a)*r,160+Math.sin(a)*r],defs=node('defs',{});
  function grad(id,colors){const g=node('radialGradient',{id,cx:'48%',cy:'33%',r:'68%'});colors.forEach(([offset,color])=>g.append(node('stop',{offset,'stop-color':color})));defs.append(g)}
- grad('ddEligibleA',[['0%','#1c6983'],['65%','#117b91'],['100%','#0b4259']]);
- grad('ddEligibleB',[['0%','#a5d1e1'],['70%','#199fb1'],['100%','#12657a']]);
- grad('ddEligibleC',[['0%','#287a94'],['70%','#0d5c75'],['100%','#103c52']]);
- grad('ddEligibleD',[['0%','#3995a8'],['72%','#167b8c'],['100%','#0b495f']]);
- grad('ddIneligible',[['0%','#547480'],['70%','#2c4f5f'],['100%','#183644']]);
- grad('ddBlankDial',[['0%','#286c83'],['58%','#134c61'],['100%','#072f43']]);
- grad('ddEligibleResult',[['0%','#2f8299'],['70%','#199fb1'],['100%','#12657a']]);
+ grad('ddEligibleA',[['0%','#199fb1'],['68%','#137c91'],['100%','#0d5c75']]);
+ grad('ddEligibleB',[['0%','#f2fdff'],['70%','#c8e7ee'],['100%','#a5d1e1']]);
+ grad('ddEligibleC',[['0%','#199fb1'],['70%','#0d5c75'],['100%','#07475c']]);
+ grad('ddEligibleD',[['0%','#e4fcff'],['72%','#9fdae3'],['100%','#6eb7c9']]);
+ grad('ddIneligible',[['0%','#edf3f5'],['70%','#cedce1'],['100%','#9cbbc5']]);
+ grad('ddBlankDial',[['0%','#f3fdff'],['55%','#d6eff4'],['100%','#79bed0']]);
+ grad('ddEligibleResult',[['0%','#bcecf0'],['70%','#199fb1'],['100%','#0d5c75']]);
  grad('ddWinnerGradient',[['0%','#d4fff2'],['70%','#73e5c7'],['100%','#248e83']]);
  svg.append(defs);
  if(!n){
    svg.append(node('circle',{cx:160,cy:160,r:159,fill:'url(#ddBlankDial)'}));
-   for(const radius of [148,136,121,105,87])svg.append(node('circle',{cx:160,cy:160,r:radius,fill:'none',stroke:'#a5d1e1',opacity:radius===148?.54:.19,'stroke-width':radius===148?1.4:.8}));
-   // Decorative rim ticks only; no fabricated membership slots.
-   for(let i=0;i<60;i++){const a=-Math.PI/2+i*Math.PI/30,p=point(a,147),q=point(a,i%5===0?137:142);svg.append(node('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'#c9eef5','stroke-width':i%5===0?1.4:.6,opacity:i%5===0?.75:.38}))}
-   const lock=node('text',{x:160,y:237,'font-size':10,'font-weight':700,'text-anchor':'middle',fill:'#a5d1e1','aria-hidden':'true'});lock.textContent='የዕጣ ዙር ይጠበቃል';svg.append(lock)
+   // A clean, unsegmented neutral face until genuine draw slots are available.
+   svg.append(node('circle',{cx:160,cy:160,r:143,fill:'none',stroke:'#ffffff','stroke-width':1.5,opacity:.78}));
+   svg.append(node('circle',{cx:160,cy:160,r:135,fill:'none',stroke:'#0d5c75','stroke-width':.8,opacity:.17}));
  }
  const palette=['ddEligibleA','ddEligibleB','ddEligibleC','ddEligibleD'];
  for(let i=0;i<n;i++){
    const slot=slots[i],a=-Math.PI/2+i*2*Math.PI/n,b=a+2*Math.PI/n,p=point(a,159),q=point(b,159);
    const fill='url(#'+(slot.eligible?palette[i%palette.length]:'ddIneligible')+')',marks=slot.winner===true?{class:'wheel-result'}:{};
-   svg.append(n===1?node('circle',{cx:160,cy:160,r:159,fill,...marks}):node('path',{d:'M160 160 L'+p.join(' ')+' A159 159 0 0 1 '+q.join(' ')+' Z',fill,stroke:'#092d40','stroke-width':n>100?.35:n>50?.6:1.4,...marks}));
-   if(n<=48){const xy=point((a+b)/2,n<=20?119:138),label=node('text',{x:xy[0],y:xy[1],'font-size':n<=16?15:n<=30?10:7,'font-weight':800,fill:slot.eligible?'#f2fbff':'#9ebbc7','text-anchor':'middle','dominant-baseline':'central','aria-hidden':'true',stroke:'#0b3a4c','stroke-width':.65,'paint-order':'stroke'});label.textContent=slot.mine?'★':String(i+1);svg.append(label)}
+   svg.append(n===1?node('circle',{cx:160,cy:160,r:159,fill,...marks}):node('path',{d:'M160 160 L'+p.join(' ')+' A159 159 0 0 1 '+q.join(' ')+' Z',fill,stroke:'#f2fbfc','stroke-width':n>100?.3:n>50?.45:1.1,...marks}));
+   if(n<=48){const xy=point((a+b)/2,n<=20?119:138),label=node('text',{x:xy[0],y:xy[1],'font-size':n<=16?15:n<=30?10:7,'font-weight':800,fill:slot.eligible&&i%2===0?'#f6ffff':'#0b4b61','text-anchor':'middle','dominant-baseline':'central','aria-hidden':'true',stroke:slot.eligible&&i%2===0?'#0d5c75':'#e1f4f6','stroke-width':.55,'paint-order':'stroke'});label.textContent=slot.mine?'★':String(i+1);svg.append(label)}
  }
  svg.append(node('circle',{cx:160,cy:160,r:151,fill:'none',stroke:'#c2e9f2','stroke-width':.85,opacity:.65,'pointer-events':'none'}));
- svg.append(node('circle',{cx:160,cy:160,r:82,fill:'none',stroke:'#a5d1e1','stroke-width':1,opacity:.22,'pointer-events':'none'}));
+ svg.append(node('circle',{cx:160,cy:160,r:61,fill:'none',stroke:'#ffffff','stroke-width':1,opacity:.35,'pointer-events':'none'}));
  svg.setAttribute('aria-label',n?n+' የዕጣ ክፍሎች':'የዕጣ ጎማ፣ ገና ዙር የለም');
 }
 function drawResultAngle(index,count){return (360-(index+.5)*360/count)%360}
