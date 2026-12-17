@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0D5C75">
-<meta name="tilla-theme-version" content="ocean-20261216-v3">
+<meta name="tilla-theme-version" content="ocean-20261217-single-wheel">
 <title>ጥላ እቁብ | Tilla Equb</title>
 <link rel="icon" type="image/svg+xml" href="assets/tilla-equb-mark.svg?v=official-logo-20261212">
 <style>
@@ -861,29 +861,21 @@ body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1
 @media(max-width:759px){#draw .draw-hero{width:calc(100% + 24px);margin:0 -12px}#draw .draw-content{gap:6px}#draw .draw-stage{padding:16px 9px 10px}#draw .dd-timing{margin:0;padding:5px 0}#draw .dd-status{min-height:48px}#draw .dd-details summary{min-height:32px}}
 @media(max-height:630px) and (max-width:759px){#draw .draw-top{min-height:40px;padding:calc(4px + env(safe-area-inset-top)) 12px 4px}#draw .draw-content{gap:4px;padding-bottom:4px}#draw .draw-stage{padding:14px 7px 9px}#draw .dd-timing{margin-bottom:0}#draw .dd-status{padding:5px 8px}}
 @media(min-width:760px){#draw .draw-top{padding:10px 24px}#draw .draw-content{display:grid;grid-template-columns:minmax(0,7fr) minmax(220px,3fr);grid-template-areas:"hero timing" "hero controls" "hero status" "hero details" "hero .";grid-template-rows:auto auto auto auto 1fr;align-content:stretch;align-items:start;gap:10px 18px;padding:12px 20px;overflow:auto}#draw .draw-hero{grid-area:hero;align-self:stretch;height:100%;min-height:0;border-radius:24px}#draw .draw-stage{padding:28px 28px 18px}#draw .dd-controls{grid-area:controls}#draw .dd-status{grid-area:status}#draw .dd-details{grid-area:details}#draw .dd-timing{grid-area:timing;width:100%;margin-top:12px;padding:10px 0}#draw .dd-timing small{font-size:13px}#draw .dd-timing strong{font-size:25px}#draw .dd-status strong{font-size:15px}#draw .dd-status p{font-size:12px}#draw .dd-details summary{min-height:40px}#draw .spin span{font-size:14px}}
-/* Ocean Series — layered enamel and machined alloy draw instrument */
-#draw .draw-hero{background:radial-gradient(ellipse at 49% 40%,#82cfdb 0%,#249aae 32%,#0d5c75 65%,#073847 100%);box-shadow:inset 0 0 48px #07384740,0 5px 15px #0d5c751e}
-#draw .draw-halo{inset:0;background:radial-gradient(ellipse at 49% 47%,#d5f8fa4a 0%,#72d7e32d 42%,transparent 72%);filter:none}
-#draw .wheel-wrap{padding:clamp(12px,3.9cqw,26px);background:conic-gradient(from -33deg,#eafcff 0deg,#97d0d8 10deg,#185d73 24deg,#0d3949 42deg,#72c4d2 65deg,#d7f4f6 89deg,#6caebb 110deg,#153746 127deg,#13485c 151deg,#bfeaf0 173deg,#477c8b 192deg,#082d3f 218deg,#1c7186 245deg,#cceef2 276deg,#7fc5d3 294deg,#11445c 320deg,#6dabbc 340deg,#eafcff 360deg);border:1px solid #a4dce4;box-shadow:0 0 0 1px #042b3b,0 0 0 3px #b0d7dc,0 0 0 5px #123c4a,0 5px 0 5px #082835,0 9px 3px 4px #061e29,0 19px 20px #0318218f,0 0 34px #87e2ed42}
-#draw .wheel-wrap:before{inset:2px;border:1px solid #c6eff3b8;background:repeating-conic-gradient(from 2deg,transparent 0deg 14.4deg,#102d4050 14.4deg 15deg);box-shadow:inset 0 1px 4px #e8fbff86,inset 0 -3px 4px #092b3b98;z-index:1;pointer-events:none}
-#draw .wheel-wrap:after{content:"";position:absolute;inset:5px;border:1px solid #072a3b9e;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px #c8eef0aa,inset 0 0 0 1px #d1edf456;z-index:1}
-#draw .draw-rim{inset:7px;z-index:3}
-#draw .draw-rim i{inset:0}
-#draw .draw-rim i:before{width:clamp(4px,1.2cqw,6px);height:clamp(4px,1.2cqw,6px);left:50%;transform:translateX(-50%);top:0;background:radial-gradient(circle at 32% 25%,#fff 0%,#a5d1e1 30%,#578b9d 58%,#133a4b 83%);box-shadow:0 1px 2px #001925,0 0 0 .5px #dbf7f380;opacity:1}
-#draw .wheel{z-index:2;background:#0a3445;border:1px solid #c8e7ec;box-shadow:0 0 0 1px #092b3b,0 0 0 3px #72bac5,0 0 0 4px #062b3b;overflow:hidden}
-#draw .wheel:after{background:radial-gradient(ellipse at 35% 17%,#e6fdff20 0%,transparent 47%),radial-gradient(circle,transparent 71%,#00182755 100%);box-shadow:inset 0 0 10px #021b2c99}
-#draw .pointer{width:clamp(25px,7.6cqw,47px);height:clamp(37px,10.7cqw,62px);top:-14px;clip-path:polygon(2% 2%,98% 2%,93% 31%,50% 100%,7% 31%);background:linear-gradient(135deg,#faffff 1%,#b5e1e7 16%,#5d99aa 25%,#f6fdff 36%,#d5edf0 45%,#2c7085 52%,#0d5c75 68%,#b4e4ea 92%,#f0fcfc 100%);filter:drop-shadow(0 3px 3px #021e29);z-index:6}
-#draw .spin{width:28%;height:28%;gap:4px;border:2px solid #9ccdd5;color:#fff;background:radial-gradient(circle at 36% 22%,#2a7c91 0%,#0d5c75 30%,#09394d 68%,#051f2a 100%);box-shadow:0 0 0 2px #d2edef,0 0 0 4px #1e6276,0 0 0 6px #0f3041,0 0 0 8px #8cc8d3,0 5px 0 8px #072b3d,0 8px 12px 7px #001c2b99,inset 0 2px 2px #ffffff48,inset 0 0 9px #001d2d88}
-#draw .spin img{width:48%;height:48%;padding:3px;background:#f1fcfd;border-radius:50%;box-shadow:0 1px 8px #001c2990}
-#draw .spin span{font-size:clamp(10px,2.9cqw,15px);text-shadow:0 1px 2px #032735;letter-spacing:0}
-#draw .spin:disabled{color:#e3f4f6;opacity:1}
-#draw .spin:not(:disabled){background:radial-gradient(circle at 32% 22%,#309eaf,#0d5c75 48%,#082d3f 100%);color:white}
-#draw.is-spinning .wheel-wrap{box-shadow:0 0 0 1px #042b3b,0 0 0 3px #b0d7dc,0 0 0 5px #123c4a,0 7px 0 4px #082835,0 17px 28px #0318218f,0 0 45px #87e2ed99}
-#draw.draw-landed .wheel-wrap{box-shadow:0 0 0 2px #d0f8ee,0 0 0 5px #199f83,0 5px 0 5px #0b615b,0 15px 24px #032b3788,0 0 40px #99e5d8a0}
-#draw.draw-landed .pointer{background:linear-gradient(135deg,#fff,#b8e9de 25%,#0d9f89 52%,#075a57 70%,#c1f7ea)}
-#draw.draw-landed .wheel-result{fill:url(#ddWinnerGradient);stroke:#eafff7;stroke-width:1.5}
-#draw.draw-landed .wheel-winner-label{fill:#073b36;stroke:#d1f8ed;stroke-width:.35}
-@media(max-width:759px){#draw .draw-stage{padding:19px 10px 14px}#draw .wheel-wrap{width:min(95cqw,100cqh,660px)}#draw .spin{box-shadow:0 0 0 1px #d2edef,0 0 0 3px #1e6276,0 0 0 4px #0f3041,0 0 0 6px #8cc8d3,0 3px 0 6px #072b3d,0 6px 9px 5px #001c2b99,inset 0 1px 2px #ffffff48}#draw .pointer{top:-10px}#draw .draw-rim{inset:5px}}
+/* Single, full-face draw wheel — no hub, rim, second circle or ticket numbers. */
+#draw .draw-hero{background:radial-gradient(ellipse at 50% 42%,#1d899c 0%,#0d5c75 60%,#073847 100%);box-shadow:0 5px 15px #0d5c751e}
+#draw .draw-halo{inset:0;background:none}
+#draw .wheel-wrap{width:min(96cqw,calc(100cqh - 12px),660px);height:auto;aspect-ratio:1;padding:0;background:none;border:0;box-shadow:0 9px 26px #032c3d65}
+#draw .wheel-wrap:before,#draw .wheel-wrap:after,#draw .draw-rim,#draw .wheel:after{display:none!important}
+#draw .wheel{background:#0d5c75;border:2px solid #e3f5f8;box-shadow:none;border-radius:50%;overflow:hidden}
+#draw .pointer{width:clamp(22px,5.8cqw,38px);height:clamp(26px,7cqw,44px);top:-12px;clip-path:polygon(0 0,100% 0,50% 100%);background:#f5fcff;filter:drop-shadow(0 2px 3px #002a39)}
+#draw .dd-replay:disabled{display:none!important}
+#draw .dd-replay{flex-shrink:0;white-space:nowrap}
+#draw.is-spinning .wheel-wrap{box-shadow:0 9px 28px #032c3d70}
+#draw.draw-landed .wheel-wrap{box-shadow:0 9px 28px #032c3d70}
+#draw.draw-landed .pointer{background:#dbfbef}
+#draw.draw-landed .wheel-result{fill:#d1f5e6;stroke:#fff;stroke-width:1}
+#draw.draw-landed .wheel-winner-label{fill:#0a4840}
+@media(max-width:759px){#draw .draw-stage{padding:20px 9px 18px}#draw .wheel-wrap{width:min(95cqw,calc(100cqh - 10px),660px)}}
 @media(prefers-reduced-motion:reduce){#draw.is-spinning .pointer{animation:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><style>.notification-settings{padding:18px;margin-bottom:18px}.notification-settings p{margin:8px 0 14px;line-height:1.65}.notification-settings .primary{margin:8px 0 4px}.notification-badge{background:#0d5c75;color:white;border-radius:18px;padding:3px 8px;font-size:11px}.notification-entry{padding:14px;margin:8px 0;text-align:left;width:100%;display:block;border:1px solid #d6e8ee;background:white}.notification-entry.is-unread{border-left:4px solid #0d5c75}.notification-entry strong{display:block;margin-bottom:5px;color:#0d5c75}.notification-entry p{margin:4px 0;line-height:1.55}.fayda-emblem{display:grid;place-items:center;margin:0 0 14px;width:64px;height:64px;border-radius:16px;background:#e4f2f6;color:#0d5c75;font-size:32px}.fayda-scanner-link{display:block;text-align:center;margin:15px 0;color:#0d5c75;font-weight:700}.notification-settings [hidden],#faydaContinue[hidden],.notification-badge[hidden]{display:none!important}</style></head>
@@ -970,10 +962,10 @@ body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1
 </div></section>
 
 <section id="draw" class="screen"><div class="topbar draw-top"><h2>የዕጣ ማውጫ</h2><button class="dd-sound" id="ddSound" type="button" onclick="toggleDrawSound()" aria-pressed="true" aria-label="የዕጣ ድምፅ"><span id="ddSoundIcon" aria-hidden="true">♪</span><span id="ddSoundText">ድምፅ ክፍት</span></button></div>
-<div class="draw-content"><div class="draw-hero"><div class="draw-stage"><div class="draw-halo" aria-hidden="true"></div><div class="wheel-wrap"><div class="draw-rim"><i style="--a:0deg"></i><i style="--a:15deg"></i><i style="--a:30deg"></i><i style="--a:45deg"></i><i style="--a:60deg"></i><i style="--a:75deg"></i><i style="--a:90deg"></i><i style="--a:105deg"></i><i style="--a:120deg"></i><i style="--a:135deg"></i><i style="--a:150deg"></i><i style="--a:165deg"></i><i style="--a:180deg"></i><i style="--a:195deg"></i><i style="--a:210deg"></i><i style="--a:225deg"></i><i style="--a:240deg"></i><i style="--a:255deg"></i><i style="--a:270deg"></i><i style="--a:285deg"></i><i style="--a:300deg"></i><i style="--a:315deg"></i><i style="--a:330deg"></i><i style="--a:345deg"></i></div><div class="pointer" aria-hidden="true"></div><div id="wheel" class="wheel"><svg id="ddWheelSvg" viewBox="0 0 320 320" role="img" aria-label="የዕጣ ጎማ"></svg></div><button class="spin" id="drawSpin" onclick="spinWheel(true)" aria-label="የተመዘገበውን የዕጣ ውጤት ድጋሚ አሳይ"><img src="assets/tilla-equb-mark.svg?v=official-logo-20261212" alt=""><span id="spinText">ማሳያ</span></button></div></div>
+<div class="draw-content"><div class="draw-hero"><div class="draw-stage"><div class="draw-halo" aria-hidden="true"></div><div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div><div id="wheel" class="wheel"><svg id="ddWheelSvg" viewBox="0 0 320 320" role="img" aria-label="የዕጣ ጎማ"></svg></div></div></div>
 </div><div class="dd-timing"><div><small id="ddTimerLabel">የዕጣ ጊዜ ቀሪ</small><strong id="ddCountdown">—</strong></div><div><small>የዕጣ መጠን (ብር)</small><strong id="ddPrize">—</strong></div></div><div class="dd-controls"><div class="dd-line"><span class="draw-tag" id="ddMode"><i></i> የእኔ እቁብ</span><button onclick="loadMemberDraws()" aria-label="የዕጣ መረጃ አድስ">አድስ ↻</button></div>
 <div class="dd-selects"><label>የእኔ እቁብ<select id="ddGroup" onchange="changeDrawGroup()"><option value="">ለማየት ይግቡ</option></select></label><label id="ddCapacityLabel">የጎማ መጠን<select id="ddCapacity" onchange="renderDrawPreview()"><option value="10">10 አባላት</option><option value="50">50 አባላት</option><option value="100">100 አባላት</option><option value="200">200 አባላት</option></select></label><label id="ddRoundLabel" hidden>የዕጣ ዙር<select id="ddRound" onchange="renderMemberRound()"></select></label></div>
-</div><div class="dd-status" role="status" aria-live="polite"><div class="dd-indicator" id="ddIndicator">i</div><div><small>የእኔ የዕጣ ሁኔታ</small><strong id="drawStatusText">ገና አልገቡም</strong><p id="ddPersonal">የግል መረጃዎን ለማየት ይግቡ።</p></div><button id="ddLogin" onclick="go('login')">ግባ →</button></div>
+</div><div class="dd-status" role="status" aria-live="polite"><div class="dd-indicator" id="ddIndicator">i</div><div><small>የእኔ የዕጣ ሁኔታ</small><strong id="drawStatusText">ገና አልገቡም</strong><p id="ddPersonal">የግል መረጃዎን ለማየት ይግቡ።</p></div><button class="dd-replay" disabled id="drawSpin" onclick="spinWheel(true)" aria-label="የተመዘገበውን የዕጣ ውጤት ድጋሚ አሳይ"><span id="spinText">ማሳያ</span></button><button id="ddLogin" onclick="go('login')">ግባ →</button></div>
 <details class="dd-details"><summary>የዕጣ ዝርዝር</summary><div class="dd-detail-body"><div class="dd-date"><div><small>የዕጣ ቀን / ሰዓት</small><strong id="ddDate">—</strong></div><div><small>የክፍያ መጨረሻ</small><strong id="ddDeadline">—</strong></div></div><div class="dd-counts"><div><strong id="ddTotal">—</strong><small>የጎማ ክፍሎች</small></div><div><strong id="ddEligible">—</strong><small>ብቁ</small></div><div><strong id="ddBlank">—</strong><small>ባዶ</small></div></div>
 <div class="dd-key"><span><i></i> ብቁ</span><span><i></i> ባዶ / ብቁ ያልሆነ</span><span id="ddNotice">የዕጣ መረጃ ይጠበቃል</span></div></div></details><audio id="ddAudio" preload="metadata" src="assets/tilla-draw-sound.m4a?v=20261217" hidden></audio></div></section>
 
@@ -1082,77 +1074,33 @@ function drawWheel(slots,category,preview){
  svg.replaceChildren();wheel.style.transform='rotate(0deg)';
  const ns='http://www.w3.org/2000/svg';
  const node=(type,attrs)=>{const e=document.createElementNS(ns,type);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e};
- const point=(a,r)=>[160+Math.cos(a)*r,160+Math.sin(a)*r],defs=node('defs',{});
- // Original machined ocean-alloy wheel. The innermost metal bowl and idle
- // pockets are decorative. Only server slots supply ticket labels and results.
- function radial(id,colors,cx=160,cy=160,r=160){const g=node('radialGradient',{id,gradientUnits:'userSpaceOnUse',cx,cy,r});colors.forEach(([offset,color])=>g.append(node('stop',{offset,'stop-color':color})));defs.append(g)}
- function linear(id,colors,x1=0,y1=0,x2=1,y2=1){const g=node('linearGradient',{id,x1,y1,x2,y2});colors.forEach(([offset,color])=>g.append(node('stop',{offset,'stop-color':color})));defs.append(g)}
- radial('ddOuterAlloy',[[0,'#092b3c'],[.88,'#092c3c'],[.92,'#0d3647'],[.94,'#82c4d0'],[.956,'#e5f7fa'],[.966,'#418fa1'],[.978,'#092f41'],[.989,'#71bbc9'],[1,'#b6e4ea']]);
- const pockets=(id,colors)=>radial(id,[[0,colors[0]],[.57,colors[0]],[.65,colors[1]],[.72,colors[2]],[.86,colors[2]],[.918,colors[1]],[.936,colors[0]],[1,colors[0]]]);
- pockets('ddEligibleA',['#043448','#0d5c75','#199fb1']);
- pockets('ddEligibleB',['#35697c','#87bfcf','#d1edf3']);
- pockets('ddEligibleC',['#031e33','#0b4059','#1d7390']);
- pockets('ddEligibleD',['#326b80','#69a9bb','#a5d1e1']);
- pockets('ddIneligible',['#304653','#68828e','#aec4cc']);
- pockets('ddIdleA',['#052738','#165166','#28768a']);
- pockets('ddIdleB',['#062b3c','#205b70','#3a899d']);
- pockets('ddEligibleResult',['#064251','#13798e','#199fb1']);
- pockets('ddWinnerGradient',['#0a6757','#1bb99b','#b8f6e5']);
- radial('ddBowl',[[0,'#103446'],[.35,'#12384b'],[.47,'#0a4c62'],[.60,'#1b8297'],[.72,'#377f92'],[.81,'#124b60'],[.91,'#082c40'],[1,'#031c2c']],104,94,145);
- radial('ddBowlRim',[[0,'#092f42'],[.24,'#073343'],[.29,'#c7e9eb'],[.304,'#3e879a'],[.325,'#0d4258'],[.35,'#499cad'],[.38,'#b0e0e4'],[.46,'#199fb1'],[.58,'#0d5c75'],[.625,'#92cdd5'],[.645,'#0a3d4e'],[.66,'#021b2c'],[.675,'#bbe4e8'],[1,'#0b3448']]);
- linear('ddRidge',[[0,'#e0f9fa'],[.31,'#629bab'],[.62,'#1d596e'],[1,'#062d3d']]);
- const clip=node('clipPath',{id:'ddWheelClip'});clip.append(node('circle',{cx:160,cy:160,r:158}));defs.append(clip);
- const pat=node('pattern',{id:'ddMetalGrain',width:3.4,height:3.4,patternUnits:'userSpaceOnUse'});pat.append(node('path',{d:'M0 1.2H3.4 M0 2.9H3.4',stroke:'#fff','stroke-width':.18,opacity:.32}));defs.append(pat);
- svg.append(defs);
- const circle=(r,attrs)=>node('circle',{cx:160,cy:160,r,...attrs});
- const shape=(a,b,inner,outer)=>{
-   if(b-a>=Math.PI*2-.0000001)return 'M160 '+(160-outer)+' A'+outer+' '+outer+' 0 1 1 160 '+(160+outer)+' A'+outer+' '+outer+' 0 1 1 160 '+(160-outer)+' Z M160 '+(160-inner)+' A'+inner+' '+inner+' 0 1 0 160 '+(160+inner)+' A'+inner+' '+inner+' 0 1 0 160 '+(160-inner)+' Z';
-   const p=point(a,outer),q=point(b,outer),v=point(b,inner),u=point(a,inner),large=b-a>Math.PI?1:0;
-   return 'M'+p.join(' ')+' A'+outer+' '+outer+' 0 '+large+' 1 '+q.join(' ')+' L'+v.join(' ')+' A'+inner+' '+inner+' 0 '+large+' 0 '+u.join(' ')+' Z';
- };
- const line=(p,q,attrs)=>node('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],...attrs});
- svg.append(circle(159,{fill:'url(#ddOuterAlloy)'}));
- svg.append(circle(148,{fill:'#031f32',stroke:'#001724','stroke-width':1.2}));
- const palette=['ddEligibleA','ddEligibleB','ddEligibleC','ddEligibleD'];
- // Empty mechanical recesses do not represent a membership or numbered ticket.
- const count=n||24;
- const pocketGroup=node('g',{'aria-hidden':n?'false':'true'});
- for(let i=0;i<count;i++){
-   const slot=n?slots[i]:null,a=-Math.PI/2+i*2*Math.PI/count,b=a+2*Math.PI/count,mid=(a+b)/2;
-   const color=slot?(slot.eligible?palette[i%palette.length]:'ddIneligible'):(i%2?'ddIdleA':'ddIdleB');
-   const win=slot?.winner===true?{class:'wheel-result'}:{};
-   const d=shape(a,b,105,148.5);
-   pocketGroup.append(node('path',{d,fill:'url(#'+color+')','fill-rule':'evenodd',stroke:'#032333','stroke-width':count>100?.3:count>50?.5:.9,...win}));
-   // Each boundary is a machined divider, with a thin lit bevel, not a flat pie line.
-   if(count>1){
-     const t=(2*Math.PI/count)*.017,inner=point(a,105),outer=point(a,148.5);
-     pocketGroup.append(line(inner,outer,{stroke:'#041c2c','stroke-width':count>80?.42:1.1,opacity:.92}));
-     pocketGroup.append(line(point(a+t,106),point(a+t,148),{stroke:'#d3f0f3','stroke-width':count>80?.24:count>48?.38:.75,opacity:.65}));
-   }
-   if(slot&&n<=48){
-     const xy=point(mid,n<=24?126.5:131),isLight=!slot.eligible||i%2===1,deg=mid*180/Math.PI+90;
-     const label=node('text',{x:xy[0],y:xy[1],'font-size':n<=12?20:n<=20?15:n<=30?11:8.1,'font-weight':850,fill:isLight?'#082d40':'#f9ffff','text-anchor':'middle','dominant-baseline':'central',transform:'rotate('+deg+' '+xy.join(' ')+')','aria-hidden':'true',stroke:isLight?'#bce4eb':'#082b40','stroke-width':.45,'paint-order':'stroke'});
-     label.textContent=slot.mine?'★':String(i+1);if(slot.winner===true)label.setAttribute('class','wheel-winner-label');pocketGroup.append(label);
-   }
+ const point=(a,r)=>[160+Math.cos(a)*r,160+Math.sin(a)*r];
+ // A single disk: each actual share occupies one equal full-radius sector.
+ // Empty sections carry no names, numbers, logos, or fictional participants.
+ const palette=[['#0d5c75','#ffffff'],['#199fb1','#052f3c'],['#a5d1e1','#073847'],['#13798e','#ffffff']];
+ const count=n||12,step=2*Math.PI/count,r=160;
+ const sectors=node('g',{'aria-hidden':n?'false':'true'});
+ const labels=node('g',{'aria-hidden':'true'});
+ for(let k=0;k<count;k++){
+   const slot=n?slots[k]:null,a=-Math.PI/2+k*step,b=a+step,mid=(a+b)/2;
+   const [fill,ink]=slot&&!slot.eligible?['#7396a1','#073847']:palette[k%palette.length];
+   const attrs={fill,stroke:'#e7f5f7','stroke-opacity':.8,'stroke-width':count>80?.35:count>40?.6:1.05,...(slot?.winner===true?{class:'wheel-result'}:{})};
+   const p=point(a,r),q=point(b,r);
+   const sector=count===1?node('circle',{cx:160,cy:160,r,...attrs}):node('path',{d:'M160 160 L'+p.join(' ')+' A160 160 0 '+(step>Math.PI?1:0)+' 1 '+q.join(' ')+' Z',...attrs});
+   const name=slot?.eligible===true&&typeof slot.name==='string'?slot.name.trim():'';
+   if(name){const title=node('title',{});title.textContent=name;sector.append(title)}
+   sectors.append(sector);
+   if(!name)continue;
+   const radius=count===1?0:count>48?116:99,xy=point(mid,radius);
+   const angle=count===1?0:mid*180/Math.PI+(Math.cos(mid)<-0.00001?180:0);
+   const size=count===1?24:Math.min(16,Math.max(2.8,Math.sin(Math.min(step/2,Math.PI/2))*radius*1.32));
+   const available=count===1?265:count>48?72:112;
+   const label=node('text',{x:xy[0],y:xy[1],'font-size':size,'font-weight':750,fill:ink,'text-anchor':'middle','dominant-baseline':'central',transform:'rotate('+angle+' '+xy.join(' ')+')',...(slot.winner===true?{class:'wheel-winner-label'}:{})});
+   label.textContent=name;
+   if(Array.from(name).length*size*.66>available){label.setAttribute('textLength',available);label.setAttribute('lengthAdjust','spacingAndGlyphs')}
+   labels.append(label);
  }
- svg.append(pocketGroup);
- // Two narrow rounded metal rails frame the ticket channel.
- for(const [r,stroke,w,op] of [[150.7,'#031e30',2.7,.95],[149.5,'#d5f4f4',.85,.9],[148.3,'#4695a8',.95,.95],[104.8,'#012338',2.7,1],[103.5,'#bfe6eb',1.4,.94],[102,'#326f82',1,.95]])svg.append(circle(r,{fill:'none',stroke,'stroke-width':w,opacity:op,'pointer-events':'none'}));
- // Inner turbine bowl: curved sculpted panels catch the light independently.
- svg.append(circle(102.5,{fill:'url(#ddBowlRim)'}));
- for(let k=0;k<8;k++){
-   const a=-Math.PI/2+k*Math.PI/4,b=a+Math.PI/4,p=point(a,102),q=point(b,102),u=point(a+.16,48),v=point(b+.16,48),m=point(a+.05,74),m2=point(b+.05,74);
-   const d='M'+p.join(' ')+' A102 102 0 0 1 '+q.join(' ')+' Q'+m2.join(' ')+' '+v.join(' ')+' A48 48 0 0 0 '+u.join(' ')+' Q'+m.join(' ')+' '+p.join(' ')+' Z';
-   svg.append(node('path',{d,fill:k%2?'#042d4270':'#ace6ef23',stroke:'#072b3a','stroke-width':.6}));
-   svg.append(node('path',{d:'M'+p.join(' ')+' Q'+m.join(' ')+' '+u.join(' '),fill:'none',stroke:'#bce3e8','stroke-width':.65,opacity:.5}));
- }
- svg.append(circle(101.6,{fill:'none',stroke:'#e6f8f9','stroke-width':.55,opacity:.75}));
- svg.append(circle(98.8,{fill:'none',stroke:'#0b4053','stroke-width':1.2,opacity:.78}));
- svg.append(circle(48.5,{fill:'#103d51',stroke:'#082b3b','stroke-width':2.5}));
- svg.append(circle(49.8,{fill:'none',stroke:'#a8d5dd','stroke-width':.8}));
- // Subtle machined grain and glints. No static fabricated draw data.
- svg.append(node('rect',{x:0,y:0,width:320,height:320,fill:'url(#ddMetalGrain)','clip-path':'url(#ddWheelClip)',opacity:.34,'pointer-events':'none'}));
- for(let k=0;k<48;k++){const a=-Math.PI/2+k*Math.PI/24;svg.append(line(point(a,153.3),point(a,k%2===0?156.2:155.3),{stroke:k%2===0?'#d0f0f3':'#65a8b8','stroke-width':k%2===0?.65:.4,opacity:.76,'pointer-events':'none'}))}
+ svg.append(sectors,labels);
  svg.setAttribute('aria-label',n?n+' የዕጣ ክፍሎች':'የዕጣ ጎማ፣ ገና ዙር የለም');
 }
 function drawResultAngle(index,count){return (360-(index+.5)*360/count)%360}
@@ -1180,7 +1128,7 @@ async function spinWheel(manual=false){
  const revision=++spinRevision;
  drawBusy=true;dd('drawSpin').disabled=false;dd('drawSpin').setAttribute('aria-label','ማሳያውን ዝለል፤ ውጤቱን አሳይ');dd('spinText').textContent='ውጤት አሳይ';
  screen.classList.remove('draw-landed');screen.classList.add('is-spinning');
- dd('ddIndicator').textContent='↻';dd('drawStatusText').textContent='ውጤቱ በመታየት ላይ';dd('ddPersonal').textContent='ከሰርቨር የተመዘገበውን ውጤት ብቻ ያሳያል።';dd('ddNotice').textContent='ማሳያውን ለመዝለል መሃሉን ይጫኑ።';
+ dd('ddIndicator').textContent='↻';dd('drawStatusText').textContent='ውጤቱ በመታየት ላይ';dd('ddPersonal').textContent='ከሰርቨር የተመዘገበውን ውጤት ብቻ ያሳያል።';dd('ddNotice').textContent='ማሳያውን ለመዝለል ውጤት አሳይ ይጫኑ።';
  let duration=5700;const audio=drawAudio();
  // The supplied audio is played only after an explicit replay gesture.
  if(manual&&drawSoundEnabled&&audio){try{audio.currentTime=0;audio.volume=.7;await audio.play();if(revision!==spinRevision){if(!drawBusy)audio.pause();return}drawAudioPlaying=true;duration=Number.isFinite(audio.duration)&&audio.duration>0?Math.round(audio.duration*1000):29901}catch{stopDrawSound()}}
