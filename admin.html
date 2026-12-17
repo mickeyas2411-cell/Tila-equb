@@ -665,7 +665,11 @@ body:not(.admin-authenticated) #login #forgot{color:#0D5C75!important}
 </section>
       <section id="plansView" class="admin-view">
         <div class="section-head"><h3>የእቁብ ዕቅዶች</h3><button id="refreshPlans" class="secondary" type="button">አድስ ↻</button></div>
-        <form id="planForm" class="plan-form">
+        <section id="specialCustomAdmin" style="margin:12px 0 26px">
+<div class="section-head"><h3>45 ቀን ልዩ እቁብ · Custom Amount</h3><button id="customSettingsRefresh" class="secondary" type="button">አድስ ↻</button></div>
+<p class="dash-note">ደንበኛው የራሱን የቀን ክፍያ ከዚህ ወሰን ውስጥ ይመርጣል። የተመዘገቡ ውሎች በወሰን ለውጥ አይቀየሩም።</p>
+<form class="plan-form" id="customSettingsForm" style="display:none"><div class="field"><label for="customMin">ዝቅተኛ የቀን ክፍያ (ብር)</label><input id="customMin" type="number" min="0.01" step="0.01" required placeholder="ዝቅተኛውን ያስገቡ"></div><div class="field"><label for="customMax">ከፍተኛ የቀን ክፍያ (ብር)</label><input id="customMax" type="number" min="0.01" step="0.01" required placeholder="ከፍተኛውን ያስገቡ"></div><button class="primary" id="customSettingsSave" type="submit">ወሰኖቹን አስቀምጥ</button></form>
+<div id="customSettingsSummary" class="plan-list"></div><div id="customSettingsMsg" class="status" role="status" aria-live="polite"></div></section><div class="section-head"><h3>ነባር የእቁብ ዕቅዶች</h3></div><form id="planForm" class="plan-form">
           <input type="hidden" id="planId">
           <div class="field"><label for="planCode">የዕቅድ ኮድ</label><input id="planCode" required placeholder="REG-DAILY-01"></div>
           <div class="field"><label for="planCategory">ምድብ</label><select id="planCategory"><option value="regular">መደበኛ እቁብ</option><option value="item">የእቃ እቁብ</option><option value="special">ልዩ እቁብ</option></select></div>
@@ -830,7 +834,7 @@ form.addEventListener("submit",async e=>{
   document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{
    document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x===btn));
    document.querySelectorAll(".admin-view").forEach(x=>x.classList.toggle("active",x.id===btn.dataset.view));
-   if(btn.dataset.view==="plansView") loadPlans();
+   if(btn.dataset.view==="plansView"){loadCustomSettings();loadPlans();}
   }));
   document.getElementById("refreshPlans").addEventListener("click",loadPlans);
   if(access.admin.role==="master_admin" || access.admin.permissions?.reports) document.getElementById("reportStats").innerHTML=labels.slice(0,9).map(([key,label])=>'<div class="stat"><span>'+label+'</span><b>'+Number(stats[key]||0).toLocaleString("en-US",{maximumFractionDigits:2})+'</b></div>').join("");
@@ -869,7 +873,7 @@ function switchView(id){
  document.querySelectorAll(".admin-view").forEach(x=>x.classList.toggle("active",x.id===id));
  document.querySelectorAll("#taskbar button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
- if(id==="plansView"){loadPlans().then(()=>{syncProductPlans();loadAdminGroups()});loadProducts();} if(id==="adminsView")loadAdmins(); if(id==="membersView"){memberPageNumber=1;loadMembers();loadAdminMemberships();} if(id==="settingsView")loadMasterAccountsSettings();if(id==="paymentsView"){paymentPage=1;loadPayments();findPayMembers();loadSpecialAdmin();loadPaymentAccounts();requestPage=1;loadPaymentRequests();}if(id==="drawsView")loadDrawSchedule();
+ if(id==="plansView"){loadCustomSettings();loadPlans().then(()=>{syncProductPlans();loadAdminGroups()});loadProducts();} if(id==="adminsView")loadAdmins(); if(id==="membersView"){memberPageNumber=1;loadMembers();loadAdminMemberships();} if(id==="settingsView")loadMasterAccountsSettings();if(id==="paymentsView"){paymentPage=1;loadPayments();findPayMembers();loadSpecialAdmin();loadPaymentAccounts();requestPage=1;loadPaymentRequests();}if(id==="drawsView")loadDrawSchedule();
 }
 function adminMessage(msg,type="info"){const el=document.getElementById("adminsStatus");el.textContent=msg;el.className="status show "+type}
 function updateAdminForm(){
@@ -1209,6 +1213,24 @@ document.getElementById("membershipListAdmin").addEventListener("click",async e=
 
 let paymentPage=1;
 const pe=id=>document.getElementById(id);
+
+
+let customSettingsVersion=null;
+const cs=id=>document.getElementById(id);
+async function loadCustomSettings(){
+ if(!canOpenView("plansView"))return;
+ cs("customSettingsForm").style.display="none";
+ try{const d=await api("/admin/special-custom");const s=d.settings;customSettingsVersion=s?.version||null;
+ cs("customMin").value=s?.min_daily||"";cs("customMax").value=s?.max_daily||"";
+ cs("customSettingsForm").style.display=d.can_manage?"":"none";
+ const text=s?"የተፈቀደው የቀን ክፍያ: "+money(s.min_daily)+" – "+money(s.max_daily):"ወሰን አልተወሰነም። Custom Amount ገና አልነቃም።";
+ const node=document.createElement("div");node.className="plan-card";node.textContent=text;cs("customSettingsSummary").replaceChildren(node)
+ }catch(e){cs("customSettingsSummary").replaceChildren();eqMessage("customSettingsMsg",e.message,"error")}
+}
+cs("customSettingsRefresh").onclick=loadCustomSettings;
+cs("customSettingsForm").onsubmit=async e=>{e.preventDefault();const min=cs("customMin").value,max=cs("customMax").value;if(!/^\d{1,12}(\.\d{1,2})?$/.test(min)||!/^\d{1,12}(\.\d{1,2})?$/.test(max)||Number(min)<=0||Number(max)<Number(min)||Number(max)>Math.floor(99999999999999/105)/100){eqMessage("customSettingsMsg","ትክክለኛ ዝቅተኛና ከፍተኛ መጠን ያስገቡ።","error");return}if(!confirm("የልዩ እቁብ የቀን ክፍያ ወሰንን "+money(min)+" – "+money(max)+" እንዲሆን ያረጋግጡ።"))return;const b=cs("customSettingsSave");b.disabled=true;
+ try{await api("/admin/special-custom",{method:"PATCH",body:JSON.stringify({min_daily:min,max_daily:max,version:customSettingsVersion})});eqMessage("customSettingsMsg","የክፍያ ወሰኖች ተቀምጠዋል።","success");await loadCustomSettings()}catch(err){eqMessage("customSettingsMsg",err.message,"error")}finally{b.disabled=false}
+};
 
 let accountRows=[],accountEditing=null,requestPage=1;
 function clearAccountForm(){accountEditing=null;pe("accountForm").reset();pe("accountSave").textContent="አካውንት አስገባ";pe("accountCancel").hidden=true;pe("accountCancel").style.display="none"}
