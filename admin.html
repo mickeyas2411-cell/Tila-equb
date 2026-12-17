@@ -429,6 +429,99 @@ body:not(.admin-authenticated) .foot b{color:#eed396}
  body:not(.admin-authenticated) .panel>.sub{margin-bottom:10px}
 }
 
+
+/* Responsive admin workspace: one account and all permitted tools on every screen. */
+.admin-authenticated .shell,.admin-authenticated .panel,
+.admin-authenticated #dashboard,.admin-authenticated .admin-view{min-width:0}
+.admin-authenticated .section-head{flex-wrap:wrap}
+.admin-authenticated .section-head h3{min-width:0;overflow-wrap:anywhere}
+.admin-authenticated .section-head > button{flex-shrink:0}
+.admin-authenticated .section-head > select{max-width:100%;min-height:44px}
+.admin-authenticated .plan-card,.admin-authenticated .member-card,.admin-authenticated .stat{
+ min-width:0;overflow-wrap:anywhere
+}
+.admin-authenticated .plan-top,.admin-authenticated .member-top,.admin-authenticated .plan-actions{flex-wrap:wrap}
+.admin-authenticated .plan-top > div,.admin-authenticated .member-top > div{min-width:0}
+.admin-authenticated .stat b{overflow-wrap:anywhere}
+.admin-authenticated .plan-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.admin-authenticated .plan-form input,.admin-authenticated .plan-form select,
+.admin-authenticated .plan-form textarea{min-width:0;max-width:100%}
+.admin-authenticated .plan-form input[type=checkbox]{width:18px;height:18px;flex:0 0 18px;padding:0;accent-color:#173b63}
+.admin-authenticated #permissionChoices label,.admin-authenticated #createSubToggle label{
+ display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere;
+}
+.admin-authenticated .secondary,.admin-authenticated .plan-actions button{min-height:40px}
+.admin-authenticated #taskbar button{cursor:pointer;min-height:44px}
+.admin-authenticated #taskbar button:focus-visible,.admin-authenticated button:focus-visible{
+ outline:2px solid #d49a20;outline-offset:2px
+}
+.admin-authenticated #taskbar button .ico{font-size:18px;line-height:1}
+.admin-authenticated .admin-brandline strong{overflow-wrap:anywhere}
+@media(min-width:1000px){
+ body.admin-authenticated{padding:clamp(12px,2vw,28px)}
+ .admin-authenticated .shell{width:min(100%,1540px)}
+ .admin-authenticated .panel{
+  display:grid;grid-template-columns:clamp(176px,17vw,230px) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);column-gap:clamp(14px,2vw,28px);
+  padding:clamp(14px,2vw,24px);
+ }
+ .admin-authenticated .panel>#status{grid-column:1/-1;grid-row:1}
+ .admin-authenticated #dashboard{grid-column:2;grid-row:2;height:100%}
+ .admin-authenticated #dashboard>.dash-head{margin-bottom:8px}
+ .admin-authenticated #dashboard>.admin-view{padding-inline:2px 5px}
+ .admin-authenticated #taskbar{
+  grid-column:1;grid-row:2;align-self:stretch;width:100%!important;
+  grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row;
+  grid-auto-columns:auto;grid-auto-rows:minmax(48px,auto);align-content:start;
+  margin:0;padding:12px!important;gap:7px;overflow-y:auto;
+  border-radius:18px;box-shadow:none!important;
+ }
+ .admin-authenticated #taskbar button{
+  grid-template-columns:28px minmax(0,1fr);align-items:center;
+  justify-items:start;gap:10px;text-align:left;font-size:13px;
+  padding:12px 10px;line-height:1.25;min-width:0;
+ }
+ .admin-authenticated #taskbar button .ico{font-size:20px;justify-self:center}
+ .admin-authenticated .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .admin-authenticated .plan-list,.admin-authenticated .member-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1280px){
+ .admin-authenticated .plan-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:700px) and (max-width:999px){
+ .admin-authenticated #taskbar{width:100%!important}
+ .admin-authenticated #taskbar button{font-size:11px;white-space:normal}
+}
+@media(max-width:699px){
+ .admin-authenticated #taskbar{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-flow:row;grid-auto-columns:auto;gap:3px;
+  padding:5px!important;min-height:0;
+ }
+ .admin-authenticated #taskbar button{font-size:11px;padding:6px 2px;gap:3px;white-space:normal}
+ .admin-authenticated .secondary,.admin-authenticated .plan-actions button{min-height:44px}
+ .admin-authenticated .plan-form input:not([type=checkbox]),
+ .admin-authenticated .plan-form select,.admin-authenticated .plan-form textarea,
+ .admin-authenticated .member-tools input,.admin-authenticated .member-tools select{
+  font-size:16px;min-height:44px;max-width:100%
+ }
+ .admin-authenticated .plan-form input[type=date],
+ .admin-authenticated .plan-form input[type=datetime-local]{width:100%;min-inline-size:0}
+ .admin-authenticated .plan-form{gap:10px}
+ .admin-authenticated .plan-actions button{min-width:90px}
+}
+@media(max-width:420px){
+ .admin-authenticated .plan-form,.admin-authenticated .member-tools{grid-template-columns:minmax(0,1fr)}
+ .admin-authenticated .master-account-details{grid-template-columns:minmax(0,1fr)}
+ .admin-authenticated .section-head h3{font-size:15px}
+}
+@media(max-height:480px) and (max-width:999px){
+ .admin-authenticated #taskbar{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row;min-height:0}
+ .admin-authenticated #taskbar button{grid-auto-flow:column;align-items:center;justify-content:center;font-size:10px;min-height:36px;padding:3px}
+ .admin-authenticated .dash-head{padding:6px 10px}
+ .admin-authenticated .admin-brandline img{width:32px;height:32px;flex-basis:32px}
+}
+
 </style>
 </head>
 <body>
@@ -573,7 +666,7 @@ body:not(.admin-authenticated) .foot b{color:#eed396}
 <form class="plan-form" id="groupForm"><div class="field full"><label>ዕቅድ</label><select id="groupPlan" required></select></div><div class="field"><label>ኮድ</label><input id="newGroupCode" required maxlength="80"></div><div class="field"><label>የግሩፕ ስም</label><input id="newGroupName" required maxlength="160"></div><div class="field"><label>የመነሻ ቀን</label><input id="groupStart" type="date" required></div><div class="field"><label>የመጨረሻ ቀን</label><input id="groupEnd" type="date" required></div><div class="field"><label>ጠቅላላ ድርሻ</label><input id="groupLimit" type="number" min="2" max="10000" required></div><div class="field"><label>ከፍተኛ ድርሻ በአንድ አባል</label><input id="groupMaxShares" type="number" min="1" max="10000" value="2" required></div><div class="field"><label>ሁኔታ</label><select id="groupStatus"><option value="draft">ዝግጅት</option><option value="open">ክፍት</option></select></div><button class="primary" type="submit">ግሩፕ ፍጠር</button></form><div id="groupMessage" class="status" role="status"></div><div id="groupListAdmin" class="plan-list"></div>
 </section>
     </div>
-    <nav class="taskbar" id="taskbar" style="display:none"><button class="active" data-view="overviewView"><span class="ico">⌂</span>Home</button><button data-view="membersView"><span class="ico" aria-hidden="true">♙</span>Members</button><button data-view="plansView"><span class="ico" aria-hidden="true">▦</span>Equb</button><button data-view="paymentsView"><span class="ico">⇄</span>Payments</button><button data-view="drawsView"><span class="ico">◎</span>Draws</button><button data-view="reportsView"><span class="ico">▤</span>Reports</button><button data-view="adminsView"><span class="ico">♙</span>Admin</button><button data-view="settingsView"><span class="ico">⚙</span>Settings</button></nav>
+    <nav class="taskbar" id="taskbar" aria-label="Admin navigation" style="display:none"><button class="active" data-view="overviewView"><span class="ico">⌂</span>Home</button><button data-view="membersView"><span class="ico" aria-hidden="true">♙</span>Members</button><button data-view="plansView"><span class="ico" aria-hidden="true">▦</span>Equb</button><button data-view="paymentsView"><span class="ico">⇄</span>Payments</button><button data-view="drawsView"><span class="ico">◎</span>Draws</button><button data-view="reportsView"><span class="ico">▤</span>Reports</button><button data-view="adminsView"><span class="ico">♙</span>Admin</button><button data-view="settingsView"><span class="ico">⚙</span>Settings</button></nav>
     <div class="secure">♢ የተጠበቀ መግቢያ · Secure authentication</div>
   </section>
   <footer class="foot">Powered by <b>Kodov Softwares</b></footer>
