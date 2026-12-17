@@ -1,3 +1,4 @@
+import {verifyUnusedReference} from "./payment-requests.js";
 import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import { randomUUID } from "node:crypto";
 const bucket="tilla-equb-special-documents";
@@ -69,17 +70,7 @@ export async function handleSpecialAdmin(request,path,{pool,json,admin,hasPermis
   if(op==="payment"){
    const ref=reference(b.reference_no),when=Date.parse(b.payment_date);
    if(!ref||!money(b.amount)||!methods.includes(b.payment_method)||!Number.isFinite(when)||when>Date.now()||b.confirmed!==true)return json({error:"Invalid confirmed payment"},400);
-   const result=await transact(pool,async db=>{
-    const e=(await db.query("SELECT e.*,m.status AS member_status FROM special_equb_enrollments e JOIN members m ON m.id=e.member_id WHERE e.id=$1 FOR UPDATE OF e,m",[id])).rows[0];if(!e||e.member_status!=="active"||e.status==="completed")failure("Member or plan is not active");
-    const s=await summary(db,id);const amount=Number(b.amount);
-    if(amount>Number(s.remaining)||(!e.started_at&&amount<Number(e.daily_amount))||when<Date.parse(e.accepted_at)||(e.started_at&&when<Date.parse(e.started_at)))failure("Payment exceeds balance, precedes enrollment or is below first daily amount");
-    if((await db.query("SELECT 1 FROM payment_records WHERE upper(reference_no)=$1",[ref])).rowCount)failure("Reference already used");
-    const pay=await db.query("INSERT INTO special_equb_payments(enrollment_id,amount,reference_no,payment_method,payment_date,recorded_by) VALUES($1,$2,$3,$4,$5,$6) RETURNING id",[id,b.amount,ref,b.payment_method,new Date(when).toISOString(),admin.id]);
-    if(e.status==="awaiting_payment")await db.query("UPDATE special_equb_enrollments SET status='active',started_at=$2,start_date=($2::timestamptz AT TIME ZONE 'Africa/Addis_Ababa')::date WHERE id=$1",[id,new Date(when).toISOString()]);
-    if(e.status==="received"&&Math.round((Number(s.remaining)-amount)*100)===0)await db.query("UPDATE special_equb_enrollments SET status='completed' WHERE id=$1",[id]);
-    await db.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,'special_payment_recorded','special_equb',$2,jsonb_build_object('payment_id',$3::text))",[admin.id,id,pay.rows[0].id]);
-    await db.query("INSERT INTO member_notifications(member_id,event_key,title,message,destination) VALUES($1,$2,'የልዩ እቁብ ክፍያ ተመዝግቧል',$3,'myEqub') ON CONFLICT DO NOTHING",[e.member_id,"special-payment:"+pay.rows[0].id,e.plan_name]);return summary(db,id)
-   });return json({enrollment:result},201)
+   const result=await transact(pool,db=>recordSpecialPayment(db,id,b,admin));return json({enrollment:result.enrollment},201)
   }
   if(!canReview)return json({error:"Permission denied"},403);
   if(op==="review"){
@@ -98,4 +89,17 @@ export async function enqueueSpecialNotifications(pool){
  await pool.query("INSERT INTO member_notifications(member_id,event_key,title,message,destination) SELECT s.member_id,'special-doc40:'||s.id,'የዋስትና ማስረጃ ያስገቡ','ቼክ፣ ሊብሬ ወይም ካርታ መርጠው ያስገቡ።','myEqub' FROM special_equb_summary s WHERE s.status='active' AND s.day_no>=40 AND s.document_status IS DISTINCT FROM 'approved' ON CONFLICT DO NOTHING");
  await pool.query("INSERT INTO member_notifications(member_id,event_key,title,message,destination) SELECT s.member_id,'special-due:'||s.id||':'||(now() AT TIME ZONE 'Africa/Addis_Ababa')::date,'የልዩ እቁብ ክፍያ ማስታወሻ',s.plan_name||' · የቀረ ክፍያ ይመልከቱ።','myEqub' FROM special_equb_summary s WHERE s.status IN ('active','received') AND s.paid<s.daily_amount*s.day_no AND s.remaining>0 ON CONFLICT DO NOTHING");
  await pool.query("INSERT INTO member_notifications(member_id,event_key,title,message,destination) SELECT s.member_id,'special-office:'||s.id,'ቢሮ ለርክክብ ይምጡ','ዋናውን የዋስትና ማስረጃ ይዘው ይምጡ።','myEqub' FROM special_equb_summary s WHERE s.ready_for_office ON CONFLICT DO NOTHING");
+}
+
+export async function recordSpecialPayment(db,id,b,admin,requestId=null){
+ const ref=reference(b.reference_no),when=Date.parse(b.payment_date);
+ await verifyUnusedReference(db,ref,requestId);
+     const e=(await db.query("SELECT e.*,m.status AS member_status FROM special_equb_enrollments e JOIN members m ON m.id=e.member_id WHERE e.id=$1 FOR UPDATE OF e,m",[id])).rows[0];if(!e||e.member_status!=="active"||e.status==="completed")failure("Member or plan is not active");
+    const s=await summary(db,id);const amount=Number(b.amount);
+    if(amount>Number(s.remaining)||(!e.started_at&&amount<Number(e.daily_amount))||when<Date.parse(e.accepted_at)||(e.started_at&&when<Date.parse(e.started_at)))failure("Payment exceeds balance, precedes enrollment or is below first daily amount");
+    const pay=await db.query("INSERT INTO special_equb_payments(enrollment_id,amount,reference_no,payment_method,payment_date,recorded_by) VALUES($1,$2,$3,$4,$5,$6) RETURNING id",[id,b.amount,ref,b.payment_method,new Date(when).toISOString(),admin.id]);
+    if(e.status==="awaiting_payment")await db.query("UPDATE special_equb_enrollments SET status='active',started_at=$2,start_date=($2::timestamptz AT TIME ZONE 'Africa/Addis_Ababa')::date WHERE id=$1",[id,new Date(when).toISOString()]);
+    if(e.status==="received"&&Math.round((Number(s.remaining)-amount)*100)===0)await db.query("UPDATE special_equb_enrollments SET status='completed' WHERE id=$1",[id]);
+    await db.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,'special_payment_recorded','special_equb',$2,jsonb_build_object('payment_id',$3::text))",[admin.id,id,pay.rows[0].id]);
+    await db.query("INSERT INTO member_notifications(member_id,event_key,title,message,destination) VALUES($1,$2,'የልዩ እቁብ ክፍያ ተመዝግቧል',$3,'myEqub') ON CONFLICT DO NOTHING",[e.member_id,"special-payment:"+pay.rows[0].id,e.plan_name]);return {enrollment:await summary(db,id),paymentId:pay.rows[0].id}
 }

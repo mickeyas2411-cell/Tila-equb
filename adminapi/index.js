@@ -1,3 +1,4 @@
+import {handlePaymentMember,handlePaymentAdmin,verifyUnusedReference} from "./payment-requests.js";
 import {handleSpecialMember,handleSpecialAdmin,enqueueSpecialNotifications} from "./special.js";
 import {authenticateLocal,localTokenPattern,createLocalMain,localLogin,localLogout,changeLocalPassword,resetLocalPassword} from "./admin-local-auth.js";
 import {handleNotifications,enqueueNotifications,deliverPush} from "./notifications.js";
@@ -188,7 +189,8 @@ export default {
     }});
 
     const path = new URL(request.url).pathname.replace(/\/$/, "") || "/";
-    if(path.startsWith("/member/notifications")||path.startsWith("/member/push-"))return handleNotifications(request,path,{pool,json,authenticatedMember});
+    if(path==="/member/payment-accounts"||path==="/member/payment-requests")return handlePaymentMember(request,path,{pool,json,authenticatedMember});
+     if(path.startsWith("/member/notifications")||path.startsWith("/member/push-"))return handleNotifications(request,path,{pool,json,authenticatedMember});
     if(path==="/member/special"||path.startsWith("/member/special/"))return handleSpecialMember(request,path,{pool,json,authenticatedMember,faydaConfigured});
     if(path.startsWith("/member/fayda/"))return handleFayda(request,path,{pool,json,authenticatedMember});
     if (path === "/public/catalog" && request.method === "GET") {
@@ -284,6 +286,7 @@ export default {
       if(path==="/admin/local/password" && request.method==="POST")return await changeLocalPassword(pool,json,request,admin);
       const resetLocalMatch=path.match(/^\/admin\/admins\/([0-9a-f-]{36})\/local-password$/i);
       if(resetLocalMatch&&uuidPattern.test(resetLocalMatch[1])&&request.method==="POST")return await resetLocalPassword(pool,json,request,admin,resetLocalMatch[1]);
+      if(path.startsWith("/admin/payment-accounts")||path.startsWith("/admin/payment-requests"))return handlePaymentAdmin(request,path,{pool,json,admin,hasPermission,allowedOrigin});
       if(path==="/admin/special"||path.startsWith("/admin/special/"))return handleSpecialAdmin(request,path,{pool,json,admin,hasPermission,allowedOrigin});
 
       const finalizeMatch=path.match(/^\/admin\/draws\/([0-9a-f-]{36})\/complete$/i);
@@ -347,12 +350,13 @@ export default {
         const db=await pool.connect();
         try{
           await db.query("BEGIN");
+          await verifyUnusedReference(db,ref);
           const access=await db.query("SELECT em.member_id FROM equb_memberships em JOIN members m ON m.id=em.member_id JOIN equb_groups g ON g.id=em.group_id WHERE em.id=$1 AND em.status='active' AND m.status='active' AND g.status='active' AND g.started_at IS NOT NULL AND $2::timestamptz>=g.started_at FOR UPDATE OF g,em,m",[b.membership_id,new Date(when).toISOString()]);
           if(!access.rowCount){await db.query("ROLLBACK");return json({error:"Payment opens only after the Equb has started"},409);}
           const result=await db.query("INSERT INTO payment_records(member_id,membership_id,amount,currency,payment_date,payment_method,reference_no,status,notes) VALUES($1,$2,$3::numeric,'ETB',$4,$5,$6,'pending',$7) RETURNING id,status,amount::text",[access.rows[0].member_id,b.membership_id,amount,new Date(when).toISOString(),b.payment_method,ref,notes]);
           await db.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,'payment_recorded','payment',$2,jsonb_build_object('reference',$3::text,'amount',$4::numeric))",[admin.id,result.rows[0].id,ref,amount]);
           await db.query("COMMIT");return json({payment:result.rows[0]},201);
-        }catch(e){await db.query("ROLLBACK").catch(()=>{});if(e?.code==="23505")return json({error:"Payment reference already exists"},409);return json({error:"Payment recording failed"},503);}finally{db.release();}
+        }catch(e){await db.query("ROLLBACK").catch(()=>{});if(e?.code==="23505"||e?.httpStatus===409)return json({error:"Payment reference already exists"},409);return json({error:"Payment recording failed"},503);}finally{db.release();}
       }
       const paymentMatch=path.match(/^\/admin\/payments\/([0-9a-f-]{36})$/i);
       if(paymentMatch&&uuidPattern.test(paymentMatch[1])&&request.method==="PATCH"){
@@ -556,7 +560,7 @@ export default {
           "(SELECT COUNT(*)::int FROM equb_plans) AS plans_total, " +
           "(SELECT COUNT(*)::int FROM equb_groups) AS groups_total, " +
           "(SELECT COUNT(*)::int FROM equb_memberships WHERE status = 'active') AS memberships_active, " +
-          "(SELECT COUNT(*)::int FROM payment_records WHERE status = 'pending') AS payments_pending, " +
+          "((SELECT COUNT(*)::int FROM payment_records WHERE status = 'pending')+(SELECT COUNT(*)::int FROM tilla_payment.requests WHERE status='pending')) AS payments_pending, " +
           "(SELECT COALESCE(SUM(amount),0)::numeric(14,2)::text FROM payment_records WHERE status = 'approved') AS payments_verified_total, " +
           "(SELECT COALESCE(SUM(amount),0)::numeric(14,2)::text FROM expenses) AS expenses_total, " +
           "(SELECT COUNT(*)::int FROM draws) AS draws_total"
