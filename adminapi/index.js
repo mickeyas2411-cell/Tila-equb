@@ -64,7 +64,7 @@ async function authenticate(request) {
     if (!accepted.has(payload.iss)) throw new Error("unauthorized");
   }
   const result = await pool.query(
-    "SELECT id, auth_user_id, username, full_name, email, role, is_active, parent_admin_id, can_create_admins, permissions FROM admin_users WHERE auth_user_id = $1 LIMIT 1",
+    "SELECT id, auth_user_id, username, full_name, email, role, is_active, parent_admin_id, can_create_admins, permissions FROM admin_users WHERE auth_user_id = $1 AND deleted_at IS NULL LIMIT 1",
     [payload.sub]
   );
   const admin = result.rows[0];
@@ -272,7 +272,7 @@ export default {
         const body = await request.json();
         const username = typeof body.username === "string" ? body.username.trim() : "";
         if (!username) return json({ error: "Invalid login" }, 400);
-        const result = await pool.query("SELECT email FROM admin_users WHERE lower(username)=lower($1) AND is_active=true LIMIT 1", [username]);
+        const result = await pool.query("SELECT email FROM admin_users WHERE lower(username)=lower($1) AND is_active=true AND deleted_at IS NULL LIMIT 1", [username]);
         if (!result.rowCount) return json({ error: "Invalid login" }, 404);
         return json(result.rows[0].email===null?{login:"username"}:{email:result.rows[0].email});
       } catch { return json({ error: "Invalid login" }, 400); }
@@ -432,7 +432,7 @@ export default {
       if (path === "/admin/admins" && request.method === "GET") {
         if (admin.role !== "master_admin" && !(admin.role === "main_admin" && admin.can_create_admins && hasPermission(admin, "admins"))) return json({ error: "Permission denied" }, 403);
         const params = admin.role === "master_admin" ? [] : [admin.id];
-        const where = admin.role === "master_admin" ? "" : "WHERE parent_admin_id=$1";
+        const where = admin.role === "master_admin" ? "WHERE deleted_at IS NULL" : "WHERE deleted_at IS NULL AND parent_admin_id=$1";
         const result = await pool.query(
           "SELECT id,username,full_name,email,role,is_active,parent_admin_id,can_create_admins,permissions,created_at FROM admin_users " + where + " ORDER BY created_at DESC",
           params
@@ -461,7 +461,7 @@ export default {
         } else if (admin.role === "main_admin") {
           parentId = admin.id;
         } else if (body.parent_admin_id) {
-          const parent = await pool.query("SELECT id,role FROM admin_users WHERE id=$1 AND is_active=true",[body.parent_admin_id]);
+          const parent = await pool.query("SELECT id,role FROM admin_users WHERE id=$1 AND is_active=true AND deleted_at IS NULL",[body.parent_admin_id]);
           if (!parent.rowCount || parent.rows[0].role !== "main_admin") return json({ error: "Choose an active Main Admin" }, 400);
           parentId = parent.rows[0].id;
         }
@@ -482,28 +482,69 @@ export default {
       }
 
       const adminMatch = path.match(/^\/admin\/admins\/([0-9a-f-]{36})$/i);
-      if (adminMatch && request.method === "PATCH") {
-        const target = await pool.query("SELECT id,role,parent_admin_id FROM admin_users WHERE id=$1",[adminMatch[1]]);
-        if (!target.rowCount) return json({ error: "Admin not found" }, 404);
-        const row = target.rows[0];
-        const isMaster = admin.role === "master_admin";
-        const managesChild = admin.role === "main_admin" && admin.can_create_admins && hasPermission(admin,"admins") && row.role === "sub_admin" && row.parent_admin_id === admin.id;
-        if (!isMaster && !managesChild) return json({ error: "Permission denied" }, 403);
-        if (row.role === "master_admin") return json({ error: "Master Admin cannot be changed here" }, 403);
-        const body = await request.json();
-        const sets = [], vals = [];
-        if (typeof body.is_active === "boolean") { vals.push(body.is_active); sets.push("is_active=$"+vals.length); }
-        if (isMaster && typeof body.can_create_admins === "boolean" && row.role === "main_admin") { vals.push(body.can_create_admins); sets.push("can_create_admins=$"+vals.length); }
-        if (isMaster && body.permissions && typeof body.permissions === "object" && !Array.isArray(body.permissions)) {
-          const keys=["overview","plans","members","payments","draws","reports","admins","settings"];
-          const clean={}; for (const key of keys) clean[key]=body.permissions[key]===true;
-          vals.push(JSON.stringify(clean)); sets.push("permissions=$"+vals.length+"::jsonb");
-        }
-        if (!sets.length) return json({ error: "No permitted changes supplied" }, 400);
-        vals.push(adminMatch[1]);
-        const updated=await pool.query("UPDATE admin_users SET "+sets.join(", ")+",updated_at=now() WHERE id=$"+vals.length+" RETURNING id,username,full_name,email,role,is_active,parent_admin_id,can_create_admins,permissions",vals);
-        await pool.query("INSERT INTO audit_logs (actor_admin_id,action,entity_type,entity_id,details) VALUES ($1,'admin_updated','admin_user',$2,$3::jsonb)",[admin.id,adminMatch[1],JSON.stringify({fields:Object.keys(body)})]);
-        return json({ admin: updated.rows[0] });
+      if (adminMatch && uuidPattern.test(adminMatch[1]) && request.method === "DELETE") {
+        if(admin.role!=="master_admin")return json({error:"Permission denied"},403);
+        const db=await pool.connect();
+        try{
+          await db.query("BEGIN");
+          const target=await db.query("SELECT id,role FROM admin_users WHERE id=$1 AND deleted_at IS NULL FOR UPDATE",[adminMatch[1]]);
+          if(!target.rowCount){await db.query("ROLLBACK");return json({error:"Admin not found"},404)}
+          const row=target.rows[0];
+          if(!["main_admin","sub_admin"].includes(row.role)){await db.query("ROLLBACK");return json({error:"Master Admin and protected roles cannot be deleted"},403)}
+          const children=await db.query("SELECT count(*)::int AS count FROM admin_users WHERE parent_admin_id=$1 AND deleted_at IS NULL",[row.id]);
+          if(children.rows[0].count>0){await db.query("ROLLBACK");return json({error:"Remove subordinate Admin accounts first"},409)}
+          await db.query("SELECT admin_id FROM admin_local_credentials WHERE admin_id=$1 FOR UPDATE",[row.id]);
+          await db.query("UPDATE admin_users SET is_active=false,deleted_at=now(),deleted_by=$2,updated_at=now() WHERE id=$1 AND deleted_at IS NULL",[row.id,admin.id]);
+          await db.query("DELETE FROM admin_local_sessions WHERE admin_id=$1",[row.id]);
+          await db.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,'admin_deleted','admin_user',$2,jsonb_build_object('role',$3::text,'record_preserved',true))",[admin.id,row.id,row.role]);
+          await db.query("COMMIT");
+          return json({success:true,admin_id:row.id});
+        }catch(e){await db.query("ROLLBACK").catch(()=>{});throw e}finally{db.release()}
+      }
+      if (adminMatch && uuidPattern.test(adminMatch[1]) && request.method === "PATCH") {
+        const db=await pool.connect();
+        try{
+          await db.query("BEGIN");
+          const target=await db.query("SELECT id,role,parent_admin_id,username FROM admin_users WHERE id=$1 AND deleted_at IS NULL FOR UPDATE",[adminMatch[1]]);
+          if (!target.rowCount){await db.query("ROLLBACK");return json({ error: "Admin not found" }, 404)}
+          const row=target.rows[0];
+          const isMaster=admin.role==="master_admin";
+          const managesChild=admin.role==="main_admin"&&admin.can_create_admins&&hasPermission(admin,"admins")&&row.role==="sub_admin"&&row.parent_admin_id===admin.id;
+          if(!isMaster&&!managesChild){await db.query("ROLLBACK");return json({error:"Permission denied"},403)}
+          if(row.role==="master_admin"){await db.query("ROLLBACK");return json({error:"Master Admin cannot be changed here"},403)}
+          const body=await request.json();
+          const sets=[],vals=[],fields=[];
+          const set=(field,val,cast="")=>{vals.push(val);sets.push(field+"=$"+vals.length+cast);fields.push(field)};
+          if(typeof body.is_active==="boolean")set("is_active",body.is_active);
+          if(isMaster&&typeof body.can_create_admins==="boolean"&&row.role==="main_admin")set("can_create_admins",body.can_create_admins);
+          if(isMaster&&body.permissions&&typeof body.permissions==="object"&&!Array.isArray(body.permissions)){
+            const clean={};for(const key of ["overview","plans","members","payments","draws","reports","admins","settings"])clean[key]=body.permissions[key]===true;
+            set("permissions",JSON.stringify(clean),"::jsonb");
+          }
+          if(isMaster&&["main_admin","sub_admin"].includes(row.role)){
+            if(Object.hasOwn(body,"username")){
+              if(typeof body.username!=="string"||(!/^[A-Za-z0-9_.-]{3,64}$/.test(body.username.trim())&&body.username.trim()!==row.username)||body.username.trim().toLowerCase()==="masteradmin"){
+                await db.query("ROLLBACK");return json({error:"Invalid username (3–64 letters, numbers, . _ -)"},400)
+              }
+              set("username",body.username.trim());
+            }
+            if(Object.hasOwn(body,"full_name")){
+              if(typeof body.full_name!=="string"||!body.full_name.trim()||body.full_name.trim().length>160){await db.query("ROLLBACK");return json({error:"Name is required (maximum 160 characters)"},400)}
+              set("full_name",body.full_name.trim());
+            }
+          }
+          if(!sets.length){await db.query("ROLLBACK");return json({error:"No permitted changes supplied"},400)}
+          vals.push(row.id);
+          const updated=await db.query("UPDATE admin_users SET "+sets.join(", ")+",updated_at=now() WHERE id=$"+vals.length+" AND deleted_at IS NULL RETURNING id,username,full_name,email,role,is_active,parent_admin_id,can_create_admins,permissions",vals);
+          if(!updated.rowCount){await db.query("ROLLBACK");return json({error:"Admin not found"},404)}
+          if(body.is_active===false){
+            await db.query("SELECT admin_id FROM admin_local_credentials WHERE admin_id=$1 FOR UPDATE",[row.id]);
+            await db.query("DELETE FROM admin_local_sessions WHERE admin_id=$1",[row.id]);
+          }
+          await db.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,'admin_updated','admin_user',$2,$3::jsonb)",[admin.id,row.id,JSON.stringify({fields})]);
+          await db.query("COMMIT");
+          return json({admin:updated.rows[0]});
+        }catch(e){await db.query("ROLLBACK").catch(()=>{});if(e?.code==="23505")return json({error:"Username is already assigned to an admin"},409);throw e}finally{db.release()}
       }
 
       if (path === "/admin/overview" && request.method === "GET") {

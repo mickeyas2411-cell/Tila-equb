@@ -30,7 +30,7 @@ async function transaction(pool,fn){
 }
 export async function authenticateLocal(pool,token){
  if(!localTokenPattern.test(token))return null;
- const r=await pool.query("SELECT a.id,a.auth_user_id,a.username,a.full_name,a.email,a.role,a.is_active,a.parent_admin_id,a.can_create_admins,a.permissions FROM admin_local_sessions s JOIN admin_users a ON a.id=s.admin_id WHERE s.token_hash=$1 AND s.expires_at>now() AND a.role='main_admin' AND a.auth_user_id IS NULL AND a.email IS NULL LIMIT 1",[hashToken(token)]);
+ const r=await pool.query("SELECT a.id,a.auth_user_id,a.username,a.full_name,a.email,a.role,a.is_active,a.parent_admin_id,a.can_create_admins,a.permissions FROM admin_local_sessions s JOIN admin_users a ON a.id=s.admin_id WHERE s.token_hash=$1 AND s.expires_at>now() AND a.role='main_admin' AND a.auth_user_id IS NULL AND a.email IS NULL AND a.deleted_at IS NULL LIMIT 1",[hashToken(token)]);
  return r.rows[0]||null;
 }
 export async function createLocalMain(pool,json,admin,body){
@@ -57,7 +57,7 @@ export async function localLogin(pool,json,request){
  if(!validUsername(username)||typeof password!=="string"||password.length>128||!password)return json({error:"Invalid login"},401);
  try{
   const result=await transaction(pool,async db=>{
-   const r=await db.query("SELECT c.admin_id,c.password_hash,c.failed_attempts,(c.locked_until>now()) AS locked,a.is_active FROM admin_local_credentials c JOIN admin_users a ON a.id=c.admin_id WHERE lower(a.username)=lower($1) AND a.role='main_admin' AND a.auth_user_id IS NULL AND a.email IS NULL FOR UPDATE OF c",[username.trim()]);
+   const r=await db.query("SELECT c.admin_id,c.password_hash,c.failed_attempts,(c.locked_until>now()) AS locked,a.is_active FROM admin_local_credentials c JOIN admin_users a ON a.id=c.admin_id WHERE lower(a.username)=lower($1) AND a.role='main_admin' AND a.auth_user_id IS NULL AND a.email IS NULL AND a.deleted_at IS NULL FOR UPDATE OF c",[username.trim()]);
    const row=r.rows[0];
    if(!row||!row.is_active||row.locked)return null;
    if(!await checkPassword(password,row.password_hash)){
@@ -100,7 +100,7 @@ export async function resetLocalPassword(pool,json,request,admin,targetId){
  if(!validPassword(password))return json({error:"Password must be 12–128 characters"},400);
  const hash=await hashPassword(password);
  const updated=await transaction(pool,async db=>{
-  const r=await db.query("UPDATE admin_local_credentials c SET password_hash=$2,failed_attempts=0,locked_until=NULL,changed_at=now() FROM admin_users a WHERE c.admin_id=$1 AND a.id=c.admin_id AND a.role='main_admin' AND a.email IS NULL AND a.auth_user_id IS NULL RETURNING c.admin_id",[targetId,hash]);
+  const r=await db.query("UPDATE admin_local_credentials c SET password_hash=$2,failed_attempts=0,locked_until=NULL,changed_at=now() FROM admin_users a WHERE c.admin_id=$1 AND a.id=c.admin_id AND a.role='main_admin' AND a.email IS NULL AND a.auth_user_id IS NULL AND a.deleted_at IS NULL RETURNING c.admin_id",[targetId,hash]);
   if(!r.rowCount)return false;
   await db.query("DELETE FROM admin_local_sessions WHERE admin_id=$1",[targetId]);
   await db.query("INSERT INTO audit_logs(actor_admin_id,action,entity_type,entity_id,details) VALUES($1,'admin_password_reset','admin_user',$2,'{}'::jsonb)",[admin.id,targetId]);
