@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0D5C75">
-<meta name="tilla-theme-version" content="ocean-20261218-expanded-draw">
+<meta name="tilla-theme-version" content="ocean-wheel-near-full-width">
 <title>ጥላ እቁብ | Tilla Equb</title>
 <link rel="icon" type="image/svg+xml" href="assets/tilla-equb-mark.svg?v=official-logo-20261212">
 <style>
@@ -949,6 +949,26 @@ body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1
  #draw .dd-wheel-caption{font-size:15px;padding:7px 19px}
  #draw .dd-controls .dd-line{padding-top:19px}
  #draw .dd-controls .dd-line button{height:42px;min-height:42px}
+}
+/* Enlarge only the circular draw face: preserve the existing blue-card height.
+   The two footer values occupy the open corners rather than consuming wheel space. */
+#draw .draw-stage{padding:15px 3px 32px;flex:1 1 0;min-height:0;width:100%}
+#draw .wheel-wrap{width:min(100cqw,100cqh,900px);max-width:100%;height:auto;aspect-ratio:1}
+#draw .wheel{width:100%;height:100%;aspect-ratio:1}
+#draw .dd-timing{position:absolute;left:0;right:0;bottom:10px;width:100%;margin:0;padding:0 18px;gap:clamp(92px,25%,144px);z-index:4;pointer-events:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#draw .dd-timing>div{min-width:0}
+#draw .dd-timing strong{max-width:100%;overflow-wrap:anywhere}
+#draw .dd-wheel-caption{top:calc(100% + 2px)}
+@media(max-width:759px){
+ #draw .draw-stage{padding:13px 2px 30px}
+ #draw .wheel-wrap{width:min(100cqw,100cqh,900px)}
+ #draw .dd-timing{bottom:9px;padding:0 11px;gap:clamp(90px,27%,118px)}
+ #draw .dd-timing small{font-size:11px}
+ #draw .dd-timing strong{font-size:clamp(16px,4.5vw,24px)}
+}
+@media(min-width:760px){
+ #draw .draw-stage{padding:16px 3px 37px}
+ #draw .dd-timing{bottom:16px;padding:0 22px;gap:130px}
 }
 @media(prefers-reduced-motion:reduce){#draw.is-spinning .pointer{animation:none!important}}
 </style>
