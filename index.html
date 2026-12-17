@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0D5C75">
-<meta name="tilla-theme-version" content="ocean-20261217-premium-wheel">
+<meta name="tilla-theme-version" content="ocean-20261218-expanded-draw">
 <title>ጥላ እቁብ | Tilla Equb</title>
 <link rel="icon" type="image/svg+xml" href="assets/tilla-equb-mark.svg?v=official-logo-20261212">
 <style>
@@ -915,6 +915,41 @@ body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1
 #draw .dd-status button:not(:disabled){background:linear-gradient(145deg,#147d91,#0d5c75);box-shadow:0 2px 5px #0d5c7524}
 #draw .dd-sound{border-color:#d0f0f454;background:#ffffff12}
 @media(max-width:759px){#draw .draw-stage{padding:24px 10px 24px}#draw .wheel-wrap{width:min(95cqw,calc(100cqh - 15px),660px)}}
+/* Expanded wheel; all draw timing lives inside its Ocean Blue card. */
+#draw .draw-content{padding-top:0}
+#draw .draw-hero{position:relative;min-height:0;display:flex;flex-direction:column}
+#draw .draw-stage{flex:1 1 0;min-height:0;padding:24px 14px 40px}
+#draw .wheel-wrap{width:min(98cqw,calc(100cqh - 4px),760px);max-width:100%;aspect-ratio:1;height:auto}
+#draw .dd-wheel-caption{position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;z-index:7;color:#e5f6f8;font-size:14px;font-weight:850;line-height:1.1;white-space:nowrap;padding:6px 14px;border-radius:22px;background:linear-gradient(150deg,#196f84,#0d4c65);border:1px solid #99cbd68c;box-shadow:0 4px 9px #00243545}
+#draw .dd-timing{flex:0 0 auto;width:100%;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:3px 18px 14px;gap:18px;background:transparent;border:0;border-radius:0;box-shadow:none;color:#e6f6f8}
+#draw .dd-timing>div{display:grid;align-content:start;justify-items:start;min-width:0;gap:3px;text-align:left;padding:0}
+#draw .dd-timing>div+div{border:0;text-align:right;justify-items:end}
+#draw .dd-timing small{font-size:12px;font-weight:750;color:#c1e3eb}
+#draw .dd-timing strong{font-size:clamp(18px,4.4vw,27px);line-height:1.1;font-weight:850;color:#f6fdff;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+#draw .dd-controls{display:grid;grid-template-columns:minmax(0,1fr) 32px;align-items:start;column-gap:7px;row-gap:0}
+#draw .dd-controls .dd-line{grid-column:2;grid-row:1;align-self:start;min-height:auto;padding-top:15px;display:flex;justify-content:flex-end}
+#draw .dd-controls .dd-selects{grid-column:1;grid-row:1}
+#draw .dd-controls .dd-line button{width:32px;height:35px;min-height:35px}
+@media(max-width:759px){
+ #draw .draw-hero{flex:0 0 82%;min-height:0}
+ #draw .draw-stage{padding:20px 5px 34px}
+ #draw .wheel-wrap{width:min(100cqw,calc(100cqh - 2px),760px)}
+ #draw .dd-wheel-caption{font-size:13px;top:calc(100% + 2px);padding:5px 13px}
+ #draw .dd-timing{padding:2px 14px 13px;gap:12px}
+ #draw .dd-timing small{font-size:11px}
+ #draw .dd-timing strong{font-size:clamp(17px,4.6vw,25px)}
+}
+@media(min-width:760px){
+ #draw .draw-content{padding:12px 20px;grid-template-areas:"hero controls" "hero status" "hero details" "hero .";grid-template-rows:auto auto auto 1fr}
+ #draw .draw-hero{height:100%;grid-area:hero}
+ #draw .draw-stage{padding:30px 18px 43px}
+ #draw .dd-timing{padding:4px 24px 20px;gap:24px}
+ #draw .dd-timing small{font-size:14px}
+ #draw .dd-timing strong{font-size:25px}
+ #draw .dd-wheel-caption{font-size:15px;padding:7px 19px}
+ #draw .dd-controls .dd-line{padding-top:19px}
+ #draw .dd-controls .dd-line button{height:42px;min-height:42px}
+}
 @media(prefers-reduced-motion:reduce){#draw.is-spinning .pointer{animation:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><style>.notification-settings{padding:18px;margin-bottom:18px}.notification-settings p{margin:8px 0 14px;line-height:1.65}.notification-settings .primary{margin:8px 0 4px}.notification-badge{background:#0d5c75;color:white;border-radius:18px;padding:3px 8px;font-size:11px}.notification-entry{padding:14px;margin:8px 0;text-align:left;width:100%;display:block;border:1px solid #d6e8ee;background:white}.notification-entry.is-unread{border-left:4px solid #0d5c75}.notification-entry strong{display:block;margin-bottom:5px;color:#0d5c75}.notification-entry p{margin:4px 0;line-height:1.55}.fayda-emblem{display:grid;place-items:center;margin:0 0 14px;width:64px;height:64px;border-radius:16px;background:#e4f2f6;color:#0d5c75;font-size:32px}.fayda-scanner-link{display:block;text-align:center;margin:15px 0;color:#0d5c75;font-weight:700}.notification-settings [hidden],#faydaContinue[hidden],.notification-badge[hidden]{display:none!important}</style></head>
@@ -1000,9 +1035,10 @@ body{background:radial-gradient(ellipse at 50% 0%,#ddedf3 0%,#eef3f5 48%,#e7eff1
  <p class="small muted" style="margin-top:10px">የማመልከቻ አገልግሎት ገና አልተከፈተም።</p>
 </div></section>
 
-<section id="draw" class="screen"><div class="topbar draw-top"><h2>የዕጣ ማውጫ</h2><button class="dd-sound" id="ddSound" type="button" onclick="toggleDrawSound()" aria-pressed="true" aria-label="የዕጣ ድምፅ"><span id="ddSoundIcon" aria-hidden="true">♪</span><span id="ddSoundText">ድምፅ ክፍት</span></button></div>
-<div class="draw-content"><div class="draw-hero"><div class="draw-stage"><div class="draw-halo" aria-hidden="true"></div><div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div><div id="wheel" class="wheel"><svg id="ddWheelSvg" viewBox="0 0 320 320" role="img" aria-label="የዕጣ ጎማ"></svg></div></div></div>
-</div><div class="dd-timing"><div><small id="ddTimerLabel">የዕጣ ጊዜ ቀሪ</small><strong id="ddCountdown">—</strong></div><div><small>የዕጣ መጠን (ብር)</small><strong id="ddPrize">—</strong></div></div><div class="dd-controls"><div class="dd-line"><strong id="ddMode">የእኔ እቁብ</strong><button onclick="loadMemberDraws()" aria-label="የዕጣ መረጃ አድስ" title="አድስ">አድስ ↻</button></div>
+<section id="draw" class="screen" aria-label="የዕጣ ማውጫ">
+<div class="draw-content"><div class="draw-hero"><div class="draw-stage"><div class="draw-halo" aria-hidden="true"></div><div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div><div id="wheel" class="wheel"><svg id="ddWheelSvg" viewBox="0 0 320 320" role="img" aria-label="የዕጣ ጎማ"></svg></div><strong id="ddMode" class="dd-wheel-caption">የእኔ እቁብ</strong></div></div>
+<div class="dd-timing"><div><small id="ddTimerLabel">የዕጣ ጊዜ ቀሪ</small><strong id="ddCountdown">—</strong></div><div><small>የዕጣ መጠን (ብር)</small><strong id="ddPrize">—</strong></div></div></div>
+<div class="dd-controls"><div class="dd-line"><button onclick="loadMemberDraws()" aria-label="የዕጣ መረጃ አድስ" title="አድስ">አድስ ↻</button></div>
 <div class="dd-selects"><label>የእቁብ ዓይነት<select id="ddType" onchange="changeDrawType()"><option value="">ሁሉም</option></select></label><label>እቁብ ግሩፕ<select id="ddGroup" onchange="changeDrawGroup()" disabled><option value="">ለማየት ይግቡ</option></select></label><label id="ddRoundLabel" hidden>የዕጣ ዙር<select id="ddRound" onchange="renderMemberRound()"></select></label></div>
 </div><div class="dd-status" role="status" aria-live="polite"><div class="dd-indicator" id="ddIndicator">i</div><div><small>የእኔ የዕጣ ሁኔታ</small><strong id="drawStatusText">ገና አልገቡም</strong><p id="ddPersonal">የግል መረጃዎን ለማየት ይግቡ።</p></div><button class="dd-replay" disabled id="drawSpin" onclick="spinWheel(true)" aria-label="የተመዘገበውን የዕጣ ውጤት ድጋሚ አሳይ"><span id="spinText">ማሳያ</span></button><button id="ddLogin" onclick="go('login')">ግባ →</button></div>
 <details class="dd-details"><summary>የዕጣ ዝርዝር</summary><div class="dd-detail-body"><div class="dd-date"><div><small>የዕጣ ቀን / ሰዓት</small><strong id="ddDate">—</strong></div><div><small>የክፍያ መጨረሻ</small><strong id="ddDeadline">—</strong></div></div><div class="dd-counts"><div><strong id="ddTotal">—</strong><small>የጎማ ክፍሎች</small></div><div><strong id="ddEligible">—</strong><small>ብቁ</small></div><div><strong id="ddBlank">—</strong><small>ባዶ</small></div></div>
@@ -1057,7 +1093,7 @@ async function tillaFull(){try{if(document.fullscreenElement){await document.exi
 document.addEventListener('fullscreenchange',()=>{const b=document.getElementById('td-full');if(b){b.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Fullscreen');b.title=document.fullscreenElement?'Exit fullscreen':'Fullscreen';}});
 const screens=[...document.querySelectorAll('.screen')];
 const tabFor={home:'home',regular:'regular',item:'regular',itemDetails:'regular',special:'regular',packageDetails:'regular',application:'regular',joinShares:'regular',myEqub:'regular',draw:'draw',payments:'payments',profile:'profile',notifications:'profile',fayda:'profile',documents:'profile',digitalId:'profile',login:'profile',signup:'profile',otp:'profile',scanner:'profile',splash:'home'};
-function go(id){if(!screens.some(s=>s.id===id))return;if(id!=='draw'&&document.getElementById('draw')?.classList.contains('active'))stopDrawPlayback(true);screens.forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#tillaNav [data-tab]').forEach(b=>{const selected=b.dataset.tab===tabFor[id];b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);if(id==='draw')loadMemberDraws();if(id==='regular')loadProductionGroups();if(id==='special'||id==='item')loadCategoryCatalog(id);if(window.loadMemberScreen)window.loadMemberScreen(id)}
+function go(id){if(!screens.some(s=>s.id===id))return;if(id!=='draw'&&document.getElementById('draw')?.classList.contains('active'))stopDrawPlayback(true);screens.forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#tillaNav [data-tab]').forEach(b=>{const selected=b.dataset.tab===tabFor[id];b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);if(id==='draw'){loadMemberDraws();primeDrawAudio();}if(id==='regular')loadProductionGroups();if(id==='special'||id==='item')loadCategoryCatalog(id);if(window.loadMemberScreen)window.loadMemberScreen(id)}
 const opening=document.getElementById('tillaOpening');
 if(opening){setTimeout(()=>opening.classList.add('done'),window.matchMedia('(prefers-reduced-motion: reduce)').matches?60:1250)}
 
@@ -1093,11 +1129,13 @@ function populateDrawGroups(previous=''){const list=matchingDrawGroups(),guest=!
 async function changeDrawType(){const previous=dd('ddGroup').value;drawRequest++;const groups=populateDrawGroups(previous);if(groups.length)await changeDrawGroup();else renderDrawPreview(window.tillaMemberAccessToken?'በዚህ ዓይነት የተመዘገቡበት እቁብ የለም':undefined)}
 let wheelReplay=null,wheelMotion=null,drawOutcome=null,drawTiming=null,lastDrawPoll=0,drawAudioPlaying=false;
 const revealedDraws=new Set();
-let drawSoundEnabled=true;try{drawSoundEnabled=localStorage.getItem('tilla.draw.sound')!=='off'}catch{}
 const drawAudio=()=>dd('ddAudio');
-function syncDrawSound(){const b=dd('ddSound');if(!b)return;b.setAttribute('aria-pressed',String(drawSoundEnabled));dd('ddSoundText').textContent=drawSoundEnabled?'ድምፅ ክፍት':'ድምፅ ጠፍቷል';dd('ddSoundIcon').textContent=drawSoundEnabled?'♪':'×'}
-function toggleDrawSound(){drawSoundEnabled=!drawSoundEnabled;try{localStorage.setItem('tilla.draw.sound',drawSoundEnabled?'on':'off')}catch{}syncDrawSound();const a=drawAudio();if(!a)return;if(!drawSoundEnabled){a.pause()}else if(drawAudioPlaying&&drawBusy){a.play().catch(()=>{})}}
-function stopDrawSound(){const a=drawAudio();drawAudioPlaying=false;if(a){a.pause();try{a.currentTime=0}catch{}}}
+let drawAudioPrimed=false,drawAudioPriming=false;
+// Warm up the existing sound silently from the Draw navigation gesture.
+// Mobile browsers can still block automatic media until a user gesture.
+function primeDrawAudio(){const a=drawAudio();if(!a||drawAudioPrimed||drawAudioPriming||drawBusy)return;drawAudioPriming=true;a.muted=true;
+ try{Promise.resolve(a.play()).then(()=>{drawAudioPrimed=true;drawAudioPriming=false;if(!drawBusy){a.pause();try{a.currentTime=0}catch{}}a.muted=false}).catch(()=>{drawAudioPriming=false;a.muted=false})}catch{drawAudioPriming=false;a.muted=false}}
+function stopDrawSound(){const a=drawAudio();drawAudioPlaying=false;if(a){a.pause();a.muted=false;try{a.currentTime=0}catch{}}}
 function setDrawTiming(round,status,prize){
  drawTiming=round?{id:round.id,at:Date.parse(round.draw_date),status:status||round.status}:null;
  dd('ddPrize').textContent=prize!=null&&Number.isFinite(Number(prize))?Number(prize).toLocaleString('en-ET',{maximumFractionDigits:2}):'—';
@@ -1113,7 +1151,7 @@ function updateDrawCountdown(){
  const n=Math.ceil(ms/1000),days=Math.floor(n/86400),hours=Math.floor(n/3600)%24,mins=Math.floor(n/60)%60,secs=n%60;
  label.textContent='የዕጣ ጊዜ ቀሪ';count.textContent=(days?days+'d ':'')+[hours,mins,secs].map(x=>String(x).padStart(2,'0')).join(':')
 }
-setInterval(updateDrawCountdown,1000);syncDrawSound();
+setInterval(updateDrawCountdown,1000);
 function drawWheel(slots,category,preview){
  const wheel=dd('wheel'),screen=dd('draw'),svg=dd('ddWheelSvg'),n=slots.length;
  spinRevision++; if(wheelMotion)wheelMotion.cancel();wheelMotion=null;wheelReplay=null;drawOutcome=null;drawBusy=false;stopDrawSound();
@@ -1192,8 +1230,8 @@ async function spinWheel(manual=false){
  screen.classList.remove('draw-landed');screen.classList.add('is-spinning');
  dd('ddIndicator').textContent='↻';dd('drawStatusText').textContent='ውጤቱ በመታየት ላይ';dd('ddPersonal').textContent='ከሰርቨር የተመዘገበውን ውጤት ብቻ ያሳያል።';dd('ddNotice').textContent='ማሳያውን ለመዝለል ውጤት አሳይ ይጫኑ።';
  let duration=5700;const audio=drawAudio();
- // The supplied audio is played only after an explicit replay gesture.
- if(manual&&drawSoundEnabled&&audio){try{audio.currentTime=0;audio.volume=.7;await audio.play();if(revision!==spinRevision){if(!drawBusy)audio.pause();return}drawAudioPlaying=true;duration=Number.isFinite(audio.duration)&&audio.duration>0?Math.round(audio.duration*1000):29901}catch{stopDrawSound()}}
+ // Always attempt the supplied draw sound for a live result and a replay.
+ if(audio){try{audio.muted=false;audio.currentTime=0;audio.volume=.7;await audio.play();if(revision!==spinRevision){if(!drawBusy)audio.pause();return}drawAudioPlaying=true;duration=Number.isFinite(audio.duration)&&audio.duration>0?Math.round(audio.duration*1000):29901}catch{stopDrawSound()}}
  if(revision!==spinRevision)return;
  const from=Number((wheel.style.transform.match(/rotate\((-?[\d.]+)deg\)/)||[])[1]||0),target=wheelReplay.angle;
  const delta=(target-(from%360)+360)%360,travel=(duration>10000?12:5)*360+delta,to=from+travel,rot=v=>'rotate('+v+'deg)';
