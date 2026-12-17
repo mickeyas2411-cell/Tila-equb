@@ -1,3 +1,4 @@
+import {handlePublicCustom,handleAdminCustom} from "./special-custom.js";
 import {handlePaymentMember,handlePaymentAdmin,verifyUnusedReference} from "./payment-requests.js";
 import {handleSpecialMember,handleSpecialAdmin,enqueueSpecialNotifications} from "./special.js";
 import {authenticateLocal,localTokenPattern,createLocalMain,localLogin,localLogout,changeLocalPassword,resetLocalPassword} from "./admin-local-auth.js";
@@ -193,6 +194,7 @@ export default {
      if(path.startsWith("/member/notifications")||path.startsWith("/member/push-"))return handleNotifications(request,path,{pool,json,authenticatedMember});
     if(path==="/member/special"||path.startsWith("/member/special/"))return handleSpecialMember(request,path,{pool,json,authenticatedMember,faydaConfigured});
     if(path.startsWith("/member/fayda/"))return handleFayda(request,path,{pool,json,authenticatedMember});
+    if(path==="/public/special-custom")return handlePublicCustom(request,{pool,json});
     if (path === "/public/catalog" && request.method === "GET") {
       try {
         const plans = await pool.query("SELECT id,code,name,name_am,category,contribution_amount,interval_days,duration_days,payout_amount,description FROM equb_plans WHERE is_active=true ORDER BY category,contribution_amount NULLS LAST,code");
@@ -287,6 +289,7 @@ export default {
       const resetLocalMatch=path.match(/^\/admin\/admins\/([0-9a-f-]{36})\/local-password$/i);
       if(resetLocalMatch&&uuidPattern.test(resetLocalMatch[1])&&request.method==="POST")return await resetLocalPassword(pool,json,request,admin,resetLocalMatch[1]);
       if(path.startsWith("/admin/payment-accounts")||path.startsWith("/admin/payment-requests"))return handlePaymentAdmin(request,path,{pool,json,admin,hasPermission,allowedOrigin});
+      if(path==="/admin/special-custom")return handleAdminCustom(request,{pool,json,admin,hasPermission});
       if(path==="/admin/special"||path.startsWith("/admin/special/"))return handleSpecialAdmin(request,path,{pool,json,admin,hasPermission,allowedOrigin});
 
       const finalizeMatch=path.match(/^\/admin\/draws\/([0-9a-f-]{36})\/complete$/i);

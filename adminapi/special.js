@@ -1,3 +1,4 @@
+import {customPlan,getCustomSettings} from "./special-custom.js";
 import {verifyUnusedReference} from "./payment-requests.js";
 import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import { randomUUID } from "node:crypto";
@@ -24,14 +25,14 @@ export async function handleSpecialMember(request,path,{pool,json,authenticatedM
   const member=await authenticatedMember(request,false);if(!member)return json({error:"Member required"},401);
   if(path==="/member/special"&&request.method==="GET"){const r=await pool.query("SELECT "+fields+" FROM special_equb_summary WHERE member_id=$1 ORDER BY created_at DESC",[member.id]);return json({enrollments:r.rows})}
   if(path==="/member/special"&&request.method==="POST"){
-   const b=await request.json();if(!uuid.test(b?.plan_id||"")||b.accepted!==true||b.version!==version||!money(b.daily_amount)||!money(b.payout_amount))return json({error:"Agreement required"},400);
+   const b=await request.json();const custom=b?.custom===true;if((custom?b.plan_id!==null:!uuid.test(b?.plan_id||""))||b.accepted!==true||b.version!==version||!money(b.daily_amount)||!money(b.payout_amount))return json({error:"Agreement required"},400);
    if(faydaConfigured()){const v=await pool.query("SELECT 1 FROM member_fayda_verifications WHERE member_id=$1",[member.id]);if(!v.rowCount)return json({error:"Fayda verification required"},428)}
    const result=await transact(pool,async db=>{
-    const p=(await db.query("SELECT id,name_am,contribution_amount,payout_amount FROM equb_plans WHERE id=$1 AND category='special' AND is_active AND interval_days=1 AND contribution_amount>0 AND payout_amount>0 FOR SHARE",[b.plan_id])).rows[0];
+    const p=custom?customPlan(b,await getCustomSettings(db,true)):(await db.query("SELECT id,name_am,contribution_amount,payout_amount FROM equb_plans WHERE id=$1 AND category='special' AND is_active AND interval_days=1 AND contribution_amount>0 AND payout_amount>0 FOR SHARE",[b.plan_id])).rows[0];
     if(!p||Number(p.contribution_amount)!==Number(b.daily_amount)||Number(p.payout_amount)!==Number(b.payout_amount))failure("Plan changed; review agreement again");
-    await db.query("SELECT id FROM members WHERE id=$1 AND status IN ('pending','active') FOR UPDATE",[member.id]);
-    const prev=await db.query("SELECT id FROM special_equb_enrollments WHERE member_id=$1 AND plan_id=$2 AND status IN ('awaiting_payment','active','received')",[member.id,p.id]);if(prev.rowCount)return summary(db,prev.rows[0].id);
-    const ins=await db.query("INSERT INTO special_equb_enrollments(member_id,plan_id,plan_name,daily_amount,payout_amount,agreement_version,agreement) VALUES($1,$2,$3,$4,$5,$6,$7::jsonb) RETURNING id",[member.id,p.id,p.name_am,p.contribution_amount,p.payout_amount,version,JSON.stringify(agreement(p))]);return summary(db,ins.rows[0].id)
+    if(!(await db.query("SELECT id FROM members WHERE id=$1 AND status IN ('pending','active') FOR UPDATE",[member.id])).rowCount)failure("Member not eligible",403);
+    const prev=custom?await db.query("SELECT id FROM special_equb_enrollments WHERE member_id=$1 AND plan_id IS NULL AND daily_amount=$2 AND status IN ('awaiting_payment','active','received')",[member.id,p.contribution_amount]):await db.query("SELECT id FROM special_equb_enrollments WHERE member_id=$1 AND plan_id=$2 AND status IN ('awaiting_payment','active','received')",[member.id,p.id]);if(prev.rowCount)return summary(db,prev.rows[0].id);
+    const ins=await db.query("INSERT INTO special_equb_enrollments(member_id,plan_id,plan_name,daily_amount,payout_amount,agreement_version,agreement) VALUES($1,$2,$3,$4,$5,$6,$7::jsonb) RETURNING id",[member.id,p.id,p.name_am,p.contribution_amount,p.payout_amount,version,JSON.stringify({...agreement(p),...(custom?{custom:true,settings_version:p.settings_version}:{})})]);return summary(db,ins.rows[0].id)
    });return json({enrollment:result},201)
   }
   let match=path.match(/^\/member\/special\/([a-f0-9-]{36})\/(payments|document)$/i);
