@@ -9,7 +9,38 @@ async function perform(fn){if(busy)return;busy=true;try{await fn()}catch(e){noti
 function check(result){if(result?.error)throw Error(err);return result?.data}
 async function token(){const r=await auth.token();const t=check(r)?.token;if(!t)throw Error("እባክዎ ይግቡ።");window.tillaMemberAccessToken=t;return t}
 async function api(path,body){const t=await token();const res=await fetch(base+path,{method:body===undefined?"GET":"POST",headers:{Authorization:"Bearer "+t,...(body===undefined?{}:{"Content-Type":"application/json"})},body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});const data=await res.json();if(!res.ok){const e=new Error(res.status===409?"ጥያቄው አልተሳካም፤ አስተዳደርን ያነጋግሩ።":res.status===403?"አባልነትዎ መጽደቅ አለበት።":err);e.status=res.status;throw e}return data}
-function updateProfile(){const head=document.querySelector("#profile .profile-head");if(!head)return;head.querySelector("h3").textContent=member?.full_name||"እንግዳ ተጠቃሚ";head.querySelector("p").textContent=member?member.member_no+" · "+(member.status==="active"?"ንቁ አባል":"የአድሚን ማጽደቂያ በመጠባበቅ ላይ"):"እቁቦችን ይመልከቱ፤ ለመቀላቀል ይመዝገቡ።";head.querySelector(".pill").textContent=member?member.status.toUpperCase():"GUEST ACCESS";$("memberSignOut").hidden=!member;$("memberSignOut").style.display=member?"":"none";$("memberGuestButtons").hidden=!!member;$("memberGuestButtons").style.display=member?"none":""}
+
+/* Emerald dashboard: read-only member information from the existing authenticated API. */
+let egHomeEpoch=0,egHistoryEpoch=0;
+const egMoney=n=>Number(n).toLocaleString("en-ET",{minimumFractionDigits:2,maximumFractionDigits:2})+" ETB";
+const egApprovedTotal=records=>records.filter(x=>x.status==="approved"&&String(x.currency||"ETB").toUpperCase()==="ETB"&&Number.isFinite(Number(x.amount))&&Number(x.amount)>=0).reduce((sum,x)=>sum+Math.round(Number(x.amount)*100),0)/100;
+async function egRefreshHome(){
+ const seq=++egHomeEpoch,id=member?.id;const number=$("egMember");if(number)number.textContent=member?.member_no?"••••"+String(member.member_no).slice(-4):"—";
+ if(!member){window.egSetBalance?.(null);if($("egHistoryRows"))$("egHistoryRows").replaceChildren(card("ታሪክ ለማየት ይግቡ።"));if($("egHistoryTotal"))$("egHistoryTotal").textContent="—";++egHistoryEpoch;return}
+ window.egSetBalance?.(null);if(member.status!=="active")return;
+ try{const data=await api("/member/payments");if(seq!==egHomeEpoch||member?.id!==id)return;if(Array.isArray(data.payments))window.egSetBalance?.(egApprovedTotal(data.payments))}catch{}
+}
+function egHistoryRow(title,amount,detail){const row=payNode("div",undefined,"card eg-history-row");row.append(payNode("strong",title),payNode("strong",amount),payNode("span",detail,"muted"));return row}
+window.egLoadHistory=async function(kind="all"){
+ const seq=++egHistoryEpoch,id=member?.id,root=$("egHistoryRows"),total=$("egHistoryTotal");if(!root||!total)return;
+ total.textContent="—";root.replaceChildren();
+ if(!member){root.append(card("ታሪክ ለማየት ይግቡ።"));return}
+ if(member.status!=="active"){root.append(card("አባልነትዎ መጽደቅ አለበት።"));return}
+ if(kind==="shop"){root.append(card("የጥላ ሾፕ ምዝገባና ክፍያ ገና አልተከፈተም።"));return}
+ root.append(card("በመጫን ላይ…"));
+ const result=await Promise.allSettled([api("/member/payments"),api("/member/payment-requests"),api("/member/special")]);
+ if(seq!==egHistoryEpoch||member?.id!==id)return;
+ root.replaceChildren();const [p,q,s]=result;
+ const regular=p.status==="fulfilled"&&Array.isArray(p.value.payments)?p.value.payments:null;
+ const requests=q.status==="fulfilled"&&Array.isArray(q.value.requests)?q.value.requests:null;
+ const special=s.status==="fulfilled"&&Array.isArray(s.value.enrollments)?s.value.enrollments:null;
+ if(regular)total.textContent=egMoney(egApprovedTotal(regular));
+ const section=caption=>root.append(payNode("h3",caption,"eg-profile-label"));
+ if(kind==="all"||kind==="regular"){section("መደበኛ እቁብ · የክፍያ መዝገብ");if(!regular)root.append(card("የክፍያ መረጃ አልተገኘም።"));else if(!regular.length)root.append(card("የክፍያ መዝገብ የለም።"));else for(const x of regular.slice().sort((a,b)=>String(b.payment_date||"").localeCompare(String(a.payment_date||"")))){root.append(egHistoryRow((x.group_name||"እቁብ")+" · "+(x.share_no||"—"),String(x.amount)+" "+String(x.currency||"ETB"),([paymentLabels[x.status]||x.status,String(x.payment_date||"").slice(0,10),x.payment_method,x.reference_no].filter(Boolean).join(" · "))))}}
+ if(kind==="all"||kind==="special"){section("ልዩ እቁብ · የዕቅድ ሂሳብ");if(!special)root.append(card("የልዩ እቁብ መረጃ አልተገኘም።"));else if(!special.length)root.append(card("የልዩ እቁብ ዕቅድ የለም።"));else for(const x of special)root.append(egHistoryRow(x.plan_name||"ልዩ እቁብ",egMoney(x.paid||0),"የተከፈለ · "+(specialState[x.status]||x.status)+" · ቀሪ "+egMoney(x.remaining||0)))}
+ if(kind==="all"){section("የክፍያ ጥያቄዎች");if(!requests)root.append(card("የክፍያ ጥያቄ መረጃ አልተገኘም።"));else if(!requests.length)root.append(card("የክፍያ ጥያቄ የለም።"));else for(const x of requests)root.append(egHistoryRow(x.plan_name||"እቁብ",egMoney(x.amount),[paymentLabels[x.status]||x.status,x.account_snapshot?.provider,x.reference_no].filter(Boolean).join(" · ")))}
+};
+function updateProfile(){const head=document.querySelector("#profile .profile-head");if(!head)return;head.querySelector("h3").textContent=member?.full_name||"እንግዳ ተጠቃሚ";head.querySelector("p").textContent=member?member.member_no+" · "+(member.status==="active"?"ንቁ አባል":"የአድሚን ማጽደቂያ በመጠባበቅ ላይ"):"እቁቦችን ይመልከቱ፤ ለመቀላቀል ይመዝገቡ።";head.querySelector(".pill").textContent=member?member.status.toUpperCase():"GUEST ACCESS";$("memberSignOut").hidden=!member;$("memberSignOut").style.display=member?"":"none";$("memberGuestButtons").hidden=!!member;$("memberGuestButtons").style.display=member?"none":"";egRefreshHome()}
 async function finish(phone){try{member=(await api("/member/me")).member}catch(e){if(e.status!==401)throw e;if(!phone){identitySession=check(await auth.getSession())?.user;if(!identitySession?.email)throw Error("እባክዎ በኢሜይልዎ ይግቡ።");$("signupName").value=identitySession.name||"";$("signupEmail").value=identitySession.email;$("signupPassword").value="";$("signupName").readOnly=true;$("signupEmail").readOnly=true;$("signupPassword").hidden=true;window.go("signup");notice("የስልክ ቁጥርዎን በማስገባት ምዝገባዎን ያጠናቅቁ።");return}member=(await api("/member/register",{phone})).member}updateProfile();if(pendingSpecialId()){await openSpecialPlan(pendingSpecialId())}else if(pendingJoinId()){await continueAfterAuth()}else{window.go("home");if(member.status==="pending")notice("ምዝገባዎ ተመዝግቧል። የአድሚን ማጽደቂያ ይጠብቁ።")}}
 window.startRegistration=()=>perform(async()=>{const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),password=$("signupPassword").value,phone=$("signupPhone").value.replace(/\D/g,"");if(identitySession){if(!/^[79]\d{8}$/.test(phone))throw Error("ትክክለኛ ስልክ ያስገቡ።");await finish("+251"+phone);identitySession=null;$("signupName").readOnly=false;$("signupEmail").readOnly=false;$("signupPassword").hidden=false;return}if(name.length<2||!/^\S+@\S+\.\S+$/.test(email)||!/^[79]\d{8}$/.test(phone)||password.length<12)throw Error("ስም፣ ስልክ፣ ኢሜይል እና ቢያንስ 12 ቁምፊ ፓስወርድ ያስገቡ።");pendingEmail=email;pendingPhone="+251"+phone;check(await auth.signUp.email({email,password,name}));$("otpPhone").textContent=email;window.go("otp")});
 window.sendOTP=()=>perform(async()=>{const email=$("memberEmail").value.trim(),password=$("memberPassword").value;if(!email||!password)throw Error("ኢሜይልና ፓስወርድ ያስገቡ።");const result=await auth.signIn.email({email,password});if(result?.error){if(result.error.code==="EMAIL_NOT_VERIFIED"){pendingEmail=email;check(await auth.emailOtp.sendVerificationOtp({email,type:"email-verification"}));$("otpPhone").textContent=email;window.go("otp");return}throw Error("መግባት አልተሳካም።")}await finish("")});
@@ -140,7 +171,7 @@ async function refreshNotifications(){if(!member||refreshBusy)return;refreshBusy
  }catch{if($("notifications")?.classList.contains("active"))$("notificationList").replaceChildren(card(err))}finally{refreshBusy=false}}
 window.readTillaNotifications=()=>perform(async()=>{if(!member)return;await api("/member/notifications/read",{});await refreshNotifications()});
 const previousMemberScreen=window.loadMemberScreen;
-window.loadMemberScreen=async id=>{await previousMemberScreen(id);if(id==="fayda")await renderFayda();if(id==="notifications"){if(!member)$("notificationList").replaceChildren(card("ማሳወቂያዎችን ለማየት ይግቡ።"));await updatePushControl();await refreshNotifications()}if(id==="profile")await refreshNotifications()};
+window.loadMemberScreen=async id=>{await previousMemberScreen(id);if(id==="home")await egRefreshHome();if(id==="history"){const buttons=document.querySelectorAll("#egHistoryTabs button");buttons.forEach((b,i)=>b.classList.toggle("on",i===0));await window.egLoadHistory("all")}if(id==="fayda")await renderFayda();if(id==="notifications"){if(!member)$("notificationList").replaceChildren(card("ማሳወቂያዎችን ለማየት ይግቡ።"));await updatePushControl();await refreshNotifications()}if(id==="profile")await refreshNotifications()};
 if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{if(e.data?.type==="tilla-notifications")window.go("notifications")});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshNotifications()});
 setInterval(()=>{if(!document.hidden&&member)refreshNotifications()},60000);
