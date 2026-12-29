@@ -1,0 +1,6 @@
+Payment provider marks used solely for identification. No endorsement or integration is claimed.
+Bank marks and Telebirr icon: https://github.com/Chapa-Et/ethiopianlogos (Chapa's open logo collection).
+E-birr mark: https://ebirr.com/img/logo.webp (provider's website).
+M-PESA mark: https://commons.wikimedia.org/wiki/File:M-PESA.png (Vodafone mark, matched to Safaricom brand toolkit at https://safaricom-staging.scanad.com/corporate-upgrade/about/brand-toolkit/logos).
+
+ZamZam mark: https://zamzambank.com/wp-content/uploads/2024/07/Untitled-design-2024-07-23T153756.815.png (official site header).
